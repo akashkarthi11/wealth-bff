@@ -111,7 +111,8 @@ public final class GmailValidator {
 	// The statement whose rows are accepted: its id only.
 	public static void validateStatementAccept(com.wealth.common.model.dto.admin.StatementAcceptRequestDto request) {
 		if (request == null || blankOrLong(request.getId(), WealthConstants.GMAIL_ID_EDGE_MAX) || !ID_SHAPE.matcher(request.getId()).matches()
-				|| (request.getAccountId() != null && !request.getAccountId().isBlank() && (request.getAccountId().length() > WealthConstants.GMAIL_ID_EDGE_MAX || !ID_SHAPE.matcher(request.getAccountId()).matches()))) {
+				|| (request.getAccountId() != null && !request.getAccountId().isBlank() && (request.getAccountId().length() > WealthConstants.GMAIL_ID_EDGE_MAX || !ID_SHAPE.matcher(request.getAccountId()).matches()))
+				|| (request.getCardAccountId() != null && !request.getCardAccountId().isBlank() && (request.getCardAccountId().length() > WealthConstants.GMAIL_ID_EDGE_MAX || !ID_SHAPE.matcher(request.getCardAccountId()).matches()))) {
 			throw new KarthiException(BaseError.GMAIL_REQUEST_INVALID);
 		}
 	}
