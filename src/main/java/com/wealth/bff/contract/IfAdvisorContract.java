@@ -23,6 +23,9 @@ public interface IfAdvisorContract {
 	@PostMapping(WealthConstants.ADVISOR_RUN)
 	ResponseEntity<ApiResponse<AdvisorRunDto, Void>> run(@RequestHeader(WealthConstants.HEADER_AUTHORIZATION) String authorization, @RequestBody AdvisorRequestDto request) throws KarthiException;
 
+	@PostMapping(WealthConstants.ADVISOR_RUN_ALL)
+	ResponseEntity<ApiResponse<AdvisorListDto, Void>> runAll(@RequestHeader(WealthConstants.HEADER_AUTHORIZATION) String authorization) throws KarthiException;
+
 	@PostMapping(WealthConstants.ADVISOR_DETAIL)
 	ResponseEntity<ApiResponse<AdvisorRunDto, Void>> detail(@RequestHeader(WealthConstants.HEADER_AUTHORIZATION) String authorization, @RequestBody AdvisorRequestDto request) throws KarthiException;
 }

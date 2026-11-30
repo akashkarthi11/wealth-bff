@@ -37,6 +37,12 @@ public class AdvisorController extends WealthBaseController implements IfAdvisor
 	}
 
 	@Override
+	public ResponseEntity<ApiResponse<AdvisorListDto, Void>> runAll(String authorization) throws KarthiException {
+		LOGGER.info("Entering stock advisor run all BFF");
+		return handleResponse(feignClient.advisorRunAll(authorization, RequestHeaderUtil.getIp()));
+	}
+
+	@Override
 	public ResponseEntity<ApiResponse<AdvisorRunDto, Void>> detail(String authorization, AdvisorRequestDto request) throws KarthiException {
 		LOGGER.info("Entering stock advisor detail BFF");
 		return handleResponse(feignClient.advisorDetail(authorization, RequestHeaderUtil.getIp(), request));

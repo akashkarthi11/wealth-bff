@@ -37,11 +37,13 @@ class AdvisorControllerTest {
 		when(feign.advisorList("Bearer t", "203.0.113.5")).thenReturn(ResponseEntity.ok(list));
 		when(feign.advisorRun("Bearer t", "203.0.113.5", start)).thenReturn(ResponseEntity.ok(run));
 		when(feign.advisorDetail("Bearer t", "203.0.113.5", read)).thenReturn(ResponseEntity.ok(run));
+		when(feign.advisorRunAll("Bearer t", "203.0.113.5")).thenReturn(ResponseEntity.ok(list));
 		AdvisorController controller = new AdvisorController(feign);
 
 		assertEquals(list, controller.list("Bearer t").getBody());
 		assertEquals(run, controller.run("Bearer t", start).getBody());
 		assertEquals(run, controller.detail("Bearer t", read).getBody());
+		assertEquals(list, controller.runAll("Bearer t").getBody());
 		verify(feign).advisorRun("Bearer t", "203.0.113.5", start);
 	}
 
