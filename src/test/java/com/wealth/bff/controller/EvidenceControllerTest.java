@@ -54,6 +54,12 @@ class EvidenceControllerTest {
 		assertEquals(12, row.getAnnouncements());
 		assertEquals("Dividend", row.getNewestAnnouncementCategory());
 		assertEquals(java.time.Instant.parse("2026-11-30T10:08:00Z"), row.getNewestAnnouncementAt().toInstant());
+		com.wealth.common.model.dto.advisor.EvidenceStatementDto tech = mapper.readValue("{\"symbol\":\"HAL\",\"rsi14\":58.12,\"sma50\":441.2,\"macd\":1.2345,\"technicalAsOf\":\"2026-11-27T10:00:00.000+00:00\"}", com.wealth.common.model.dto.advisor.EvidenceStatementDto.class);
+		assertEquals(new java.math.BigDecimal("58.12"), tech.getRsi14());
+		assertEquals(new java.math.BigDecimal("1.2345"), tech.getMacd());
+		assertNull(tech.getSma200());
+		assertEquals(java.time.Instant.parse("2026-11-27T10:00:00Z"), tech.getTechnicalAsOf().toInstant());
+		assertEquals(3, mapper.readValue("{\"technicals\":3,\"technicalsSkipped\":1}", EvidenceRunDto.class).getTechnicals());
 		assertNull(mapper.readValue("{\"symbol\":\"BEL\"}", com.wealth.common.model.dto.advisor.EvidenceStatementDto.class).getNewestAnnouncementAt());
 	}
 }
