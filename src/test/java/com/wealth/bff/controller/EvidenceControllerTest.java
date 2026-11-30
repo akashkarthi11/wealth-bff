@@ -1,10 +1,12 @@
 package com.wealth.bff.controller;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertNull;
 import static org.mockito.Mockito.mock;
 import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
 
+import com.fasterxml.jackson.databind.ObjectMapper;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.Test;
 import org.springframework.http.ResponseEntity;
@@ -37,5 +39,21 @@ class EvidenceControllerTest {
 		assertEquals(run, controller.status("Bearer t").getBody());
 		assertEquals(list, controller.list("Bearer t").getBody());
 		verify(feign).evidenceCollect("Bearer t", "203.0.113.5");
+	}
+
+	// The BSS answer is passed on as the common DTOs: the announcement counts must survive a JSON round trip.
+	@Test
+	void theAnnouncementFiguresSurviveTheJsonPassThrough() throws Exception {
+		ObjectMapper mapper = new ObjectMapper();
+		EvidenceRunDto run = mapper.readValue("{\"running\":false,\"stocks\":2,\"announcements\":14,\"announcementsFailed\":1,\"note\":\"n\"}", EvidenceRunDto.class);
+		assertEquals(14, run.getAnnouncements());
+		assertEquals(1, run.getAnnouncementsFailed());
+		com.wealth.common.model.dto.advisor.EvidenceStatementDto row = mapper.readValue(
+				"{\"symbol\":\"HAL\",\"status\":\"stored\",\"announcements\":12,\"newestAnnouncementAt\":\"2026-11-30T10:08:00.000+00:00\",\"newestAnnouncementCategory\":\"Dividend\"}",
+				com.wealth.common.model.dto.advisor.EvidenceStatementDto.class);
+		assertEquals(12, row.getAnnouncements());
+		assertEquals("Dividend", row.getNewestAnnouncementCategory());
+		assertEquals(java.time.Instant.parse("2026-11-30T10:08:00Z"), row.getNewestAnnouncementAt().toInstant());
+		assertNull(mapper.readValue("{\"symbol\":\"BEL\"}", com.wealth.common.model.dto.advisor.EvidenceStatementDto.class).getNewestAnnouncementAt());
 	}
 }
