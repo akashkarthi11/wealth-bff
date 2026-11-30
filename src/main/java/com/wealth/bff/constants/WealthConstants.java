@@ -211,6 +211,7 @@ public final class WealthConstants {
 	public static final int SMS_BODY_MAX_LENGTH = 1000;
 	public static final int SMS_SENDER_MAX_LENGTH = 40;
 	public static final int SMS_TOKEN_MAX_LENGTH = 64;
+	public static final int SMS_STATUS_LINE_MAX_LENGTH = 200;
 	public static final int SHARE_TOKEN_MIN_LENGTH = 32;
 	public static final int SHARE_TOKEN_MAX_LENGTH = 64;
 	public static final int PEOPLE_RATE_MAX_LENGTH = 12;

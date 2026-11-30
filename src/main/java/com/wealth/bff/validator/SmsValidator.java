@@ -6,6 +6,7 @@ import com.wealth.common.generic.KarthiException;
 import com.wealth.common.model.dto.IdRequestDto;
 import com.wealth.common.model.dto.sms.SmsDeviceCreateRequestDto;
 import com.wealth.common.model.dto.sms.SmsMessageDto;
+import com.wealth.common.model.dto.sms.SmsPhoneStatusDto;
 import com.wealth.common.model.dto.sms.SmsPushRequestDto;
 
 // Edge checks only: field lengths and a bounded list. The BSS checks the token, reads the messages and decides what each one is.
@@ -24,6 +25,21 @@ public final class SmsValidator {
 		if (request == null || request.getId() == null || request.getId().length() != WealthConstants.USAGE_USER_ID_LENGTH) {
 			throw new KarthiException(BaseError.SMS_DEVICE_NOT_FOUND);
 		}
+	}
+
+	// The phone's own status lines are short; anything longer is not from the app.
+	public static void validateStatus(SmsPhoneStatusDto status) {
+		if (status == null) {
+			return;
+		}
+		if (tooLong(status.getAppVersion(), WealthConstants.SMS_STATUS_LINE_MAX_LENGTH) || tooLong(status.getAutoSending(), WealthConstants.SMS_STATUS_LINE_MAX_LENGTH)
+				|| tooLong(status.getLastSeen(), WealthConstants.SMS_STATUS_LINE_MAX_LENGTH) || tooLong(status.getLastSync(), WealthConstants.SMS_STATUS_LINE_MAX_LENGTH)) {
+			throw new KarthiException(BaseError.SMS_PUSH_INVALID);
+		}
+	}
+
+	private static boolean tooLong(String value, int max) {
+		return value != null && value.length() > max;
 	}
 
 	// A wrong token shape gets the same refusal as an unknown token.
@@ -45,6 +61,7 @@ public final class SmsValidator {
 
 	public static void validatePush(SmsPushRequestDto request) {
 		validateToken(request == null ? null : request.getToken());
+		validateStatus(request.getStatus());
 		if (request.getMessages() == null || request.getMessages().isEmpty() || request.getMessages().size() > WealthConstants.SMS_PUSH_MAX) {
 			throw new KarthiException(BaseError.SMS_PUSH_INVALID);
 		}

@@ -69,6 +69,7 @@ public class SmsController extends WealthBaseController implements IfSmsContract
 	public ResponseEntity<ApiResponse<List<SmsBankDto>, Void>> banks(SmsTokenRequestDto request) throws KarthiException {
 		LOGGER.info("Entering sms banks BFF");
 		SmsValidator.validateToken(request == null ? null : request.getToken());
+		SmsValidator.validateStatus(request.getStatus());
 		return handleResponse(feignClient.smsBanks(RequestHeaderUtil.getIp(), request));
 	}
 
@@ -76,6 +77,7 @@ public class SmsController extends WealthBaseController implements IfSmsContract
 	public ResponseEntity<ApiResponse<SmsBankDto, Void>> suggest(SmsSuggestRequestDto request) throws KarthiException {
 		LOGGER.info("Entering sms suggest BFF");
 		SmsValidator.validateToken(request == null ? null : request.getToken());
+		SmsValidator.validateStatus(request.getStatus());
 		SmsValidator.validateSender(request.getBank(), request.getSender());
 		return handleResponse(feignClient.smsSuggest(RequestHeaderUtil.getIp(), request));
 	}
