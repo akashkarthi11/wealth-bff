@@ -50,8 +50,10 @@ import com.wealth.common.model.dto.admin.BrokerHistoryResultDto;
 import com.wealth.common.model.dto.admin.BrokerUserSaveRequestDto;
 import com.wealth.common.model.dto.admin.BrokerUserStatusDto;
 import com.wealth.common.model.dto.admin.IndstocksSaveRequestDto;
+import com.wealth.common.model.dto.admin.EvidenceJobSettingsDto;
 import com.wealth.common.model.dto.admin.GmailAutoSaveRequestDto;
 import com.wealth.common.model.dto.admin.GmailJobSettingsDto;
+import com.wealth.common.model.dto.admin.GmailMailboxRequestDto;
 import com.wealth.common.model.dto.admin.JobSettingsDto;
 import com.wealth.common.model.dto.admin.IndstocksStatusDto;
 import com.wealth.common.model.dto.admin.GmailStatementResultDto;
@@ -267,6 +269,26 @@ public interface WealthFeignClient {
 	ResponseEntity<ApiResponse<Integer, Void>> internalGmailSyncDue(
 			@RequestHeader(value = WealthConstants.HEADER_SERVICE_KEY, required = false) String serviceKey);
 
+	// Service to service: the BFF's once-a-minute tick for the daily stock evidence job (shared service key, no user token). Returns 1 when today's run was started.
+	@PostMapping(WealthConstants.BSS_INTERNAL_EVIDENCE_BASE + WealthConstants.INTERNAL_EVIDENCE_RUN_DUE)
+	ResponseEntity<ApiResponse<Integer, Void>> internalEvidenceRunDue(
+			@RequestHeader(value = WealthConstants.HEADER_SERVICE_KEY, required = false) String serviceKey);
+
+	@PostMapping(WealthConstants.BSS_ENVIRONMENT_BASE + WealthConstants.ENV_EVIDENCE_JOBS_GET)
+	ResponseEntity<ApiResponse<EvidenceJobSettingsDto, Void>> environmentEvidenceJobGet(
+			@RequestHeader(WealthConstants.HEADER_AUTHORIZATION) String authorization,
+			@RequestHeader(value = WealthConstants.HEADER_FORWARDED_FOR, required = false) String ip);
+
+	@PostMapping(WealthConstants.BSS_ENVIRONMENT_BASE + WealthConstants.ENV_EVIDENCE_JOBS_UPDATE)
+	ResponseEntity<ApiResponse<EvidenceJobSettingsDto, Void>> environmentEvidenceJobUpdate(
+			@RequestHeader(WealthConstants.HEADER_AUTHORIZATION) String authorization,
+			@RequestHeader(value = WealthConstants.HEADER_FORWARDED_FOR, required = false) String ip, @RequestBody EvidenceJobSettingsDto request);
+
+	@PostMapping(WealthConstants.BSS_ENVIRONMENT_BASE + WealthConstants.ENV_EVIDENCE_JOBS_RESET)
+	ResponseEntity<ApiResponse<EvidenceJobSettingsDto, Void>> environmentEvidenceJobReset(
+			@RequestHeader(WealthConstants.HEADER_AUTHORIZATION) String authorization,
+			@RequestHeader(value = WealthConstants.HEADER_FORWARDED_FOR, required = false) String ip);
+
 	@PostMapping(WealthConstants.BSS_GMAIL_BASE + WealthConstants.GMAIL_AUTO_SAVE)
 	ResponseEntity<ApiResponse<GmailStatusDto, Void>> gmailAutoSave(
 			@RequestHeader(WealthConstants.HEADER_AUTHORIZATION) String authorization,
@@ -351,6 +373,16 @@ public interface WealthFeignClient {
 	ResponseEntity<ApiResponse<GmailStatusDto, Void>> gmailTest(
 			@RequestHeader(WealthConstants.HEADER_AUTHORIZATION) String authorization,
 			@RequestHeader(value = WealthConstants.HEADER_FORWARDED_FOR, required = false) String ip);
+
+	@PostMapping(WealthConstants.BSS_GMAIL_BASE + WealthConstants.GMAIL_TEST_MAILBOX)
+	ResponseEntity<ApiResponse<GmailStatusDto, Void>> gmailTestMailbox(
+			@RequestHeader(WealthConstants.HEADER_AUTHORIZATION) String authorization,
+			@RequestHeader(value = WealthConstants.HEADER_FORWARDED_FOR, required = false) String ip, @RequestBody GmailMailboxRequestDto request);
+
+	@PostMapping(WealthConstants.BSS_GMAIL_BASE + WealthConstants.GMAIL_DISCONNECT_MAILBOX)
+	ResponseEntity<ApiResponse<GmailStatusDto, Void>> gmailDisconnectMailbox(
+			@RequestHeader(WealthConstants.HEADER_AUTHORIZATION) String authorization,
+			@RequestHeader(value = WealthConstants.HEADER_FORWARDED_FOR, required = false) String ip, @RequestBody GmailMailboxRequestDto request);
 
 	@PostMapping(WealthConstants.BSS_GMAIL_BASE + WealthConstants.GMAIL_DISCONNECT)
 	ResponseEntity<ApiResponse<Boolean, Void>> gmailDisconnect(

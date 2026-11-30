@@ -23,6 +23,7 @@ import com.wealth.common.model.dto.admin.GmailReviewRequestDto;
 import com.wealth.common.model.dto.admin.GmailStatementResultDto;
 import com.wealth.common.model.dto.admin.GmailStatementRowDto;
 import com.wealth.common.model.dto.admin.GmailAutoSaveRequestDto;
+import com.wealth.common.model.dto.admin.GmailMailboxRequestDto;
 import com.wealth.common.model.dto.admin.GmailStatementSettingsRequestDto;
 import com.wealth.common.model.dto.admin.StatementHistoryDto;
 import com.wealth.common.model.dto.admin.StatementDownloadRequestDto;
@@ -117,6 +118,20 @@ public class GmailController extends WealthBaseController implements IfGmailCont
 		LOGGER.info("Entering review BFF");
 		GmailValidator.validateReview(request);
 		return handleResponse(feignClient.gmailReview(authorization, RequestHeaderUtil.getIp(), request));
+	}
+
+	@Override
+	public ResponseEntity<ApiResponse<GmailStatusDto, Void>> testMailbox(String authorization, GmailMailboxRequestDto request) throws KarthiException {
+		LOGGER.info("Entering testMailbox BFF");
+		GmailValidator.validateMailbox(request);
+		return handleResponse(feignClient.gmailTestMailbox(authorization, RequestHeaderUtil.getIp(), request));
+	}
+
+	@Override
+	public ResponseEntity<ApiResponse<GmailStatusDto, Void>> disconnectMailbox(String authorization, GmailMailboxRequestDto request) throws KarthiException {
+		LOGGER.info("Entering disconnectMailbox BFF");
+		GmailValidator.validateMailbox(request);
+		return handleResponse(feignClient.gmailDisconnectMailbox(authorization, RequestHeaderUtil.getIp(), request));
 	}
 
 	@Override

@@ -6,6 +6,7 @@ import com.wealth.bff.constants.WealthConstants;
 import com.wealth.common.generic.BaseError;
 import com.wealth.common.generic.KarthiException;
 import com.wealth.common.model.dto.admin.ConnectionRequestDto;
+import com.wealth.common.model.dto.admin.EvidenceJobSettingsDto;
 import com.wealth.common.model.dto.admin.GmailJobSettingsDto;
 import com.wealth.common.model.dto.admin.JobSettingsDto;
 
@@ -48,6 +49,13 @@ public final class EnvironmentValidator {
 	public static void validateJobs(JobSettingsDto request) {
 		if (request == null || request.getMinutes() == null || request.getMinutes().isEmpty() || request.getMinutes().size() > WealthConstants.JOB_MINUTES_LIST_MAX
 				|| request.getMinutes().stream().anyMatch(java.util.Objects::isNull)) {
+			throw new KarthiException(BaseError.INVALID_REQUEST);
+		}
+	}
+
+	// The evidence job settings: a body is there. The BSS decides which start times are allowed. The read-only last-run fields are ignored.
+	public static void validateEvidenceJob(EvidenceJobSettingsDto request) {
+		if (request == null) {
 			throw new KarthiException(BaseError.INVALID_REQUEST);
 		}
 	}

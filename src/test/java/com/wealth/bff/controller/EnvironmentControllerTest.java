@@ -103,6 +103,24 @@ class EnvironmentControllerTest {
 	}
 
 	@Test
+	void theEvidenceJobSettingsAreForwardedWithTheTokenAndAMissingBodyIsRefusedAtTheEdge() {
+		ApiResponse<com.wealth.common.model.dto.admin.EvidenceJobSettingsDto, Void> body = new ApiResponse<>();
+		com.wealth.common.model.dto.admin.EvidenceJobSettingsDto ok = new com.wealth.common.model.dto.admin.EvidenceJobSettingsDto();
+		ok.setEnabled(true);
+		ok.setRunHour(17);
+		when(feign.environmentEvidenceJobGet("Bearer t", "203.0.113.5")).thenReturn(ResponseEntity.ok(body));
+		when(feign.environmentEvidenceJobUpdate("Bearer t", "203.0.113.5", ok)).thenReturn(ResponseEntity.ok(body));
+		when(feign.environmentEvidenceJobReset("Bearer t", "203.0.113.5")).thenReturn(ResponseEntity.status(HttpStatus.ACCEPTED).body(body));
+
+		assertEquals(body, controller.evidenceJobGet("Bearer t").getBody());
+		assertEquals(body, controller.evidenceJobUpdate("Bearer t", ok).getBody());
+		assertEquals(HttpStatus.ACCEPTED, controller.evidenceJobReset("Bearer t").getStatusCode());
+
+		assertEquals(BaseError.INVALID_REQUEST, assertThrows(KarthiException.class, () -> controller.evidenceJobUpdate("Bearer t", null)).getMessage());
+		verify(feign, times(1)).environmentEvidenceJobUpdate(any(), any(), any());
+	}
+
+	@Test
 	void readsAndResetsForwardTheTokenAndTheCallerIp() {
 		ApiResponse<ConnectionDto, Void> body = new ApiResponse<>();
 		when(feign.environmentRedisGet("Bearer t", "203.0.113.5")).thenReturn(ResponseEntity.ok(body));

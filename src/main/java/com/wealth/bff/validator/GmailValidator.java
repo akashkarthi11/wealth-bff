@@ -9,6 +9,7 @@ import com.wealth.common.model.dto.admin.GmailAppSaveRequestDto;
 import com.wealth.common.model.dto.admin.GmailAutoSaveRequestDto;
 import com.wealth.common.model.dto.admin.GmailConnectRequestDto;
 import com.wealth.common.model.dto.admin.GmailFinishRequestDto;
+import com.wealth.common.model.dto.admin.GmailMailboxRequestDto;
 import com.wealth.common.model.dto.admin.GmailReviewRequestDto;
 import com.wealth.common.model.dto.admin.GmailStatementSettingsRequestDto;
 import com.wealth.common.model.dto.admin.StatementDownloadRequestDto;
@@ -28,9 +29,20 @@ public final class GmailValidator {
 	}
 
 	public static void validateConnect(GmailConnectRequestDto request) {
-		if (request == null || !validRedirect(request.getRedirectUri())) {
+		if (request == null || !validRedirect(request.getRedirectUri()) || !validSlot(request.getSlot())) {
 			throw new KarthiException(BaseError.GMAIL_REQUEST_INVALID);
 		}
+	}
+
+	// One of the user's mailboxes: a body, and a slot from 1 to 5 or none. The BSS decides whether that mailbox is connected.
+	public static void validateMailbox(GmailMailboxRequestDto request) {
+		if (request == null || !validSlot(request.getSlot())) {
+			throw new KarthiException(BaseError.GMAIL_REQUEST_INVALID);
+		}
+	}
+
+	private static boolean validSlot(Integer slot) {
+		return slot == null || (slot >= 1 && slot <= WealthConstants.GMAIL_MAILBOX_MAX);
 	}
 
 	public static void validateFinish(GmailFinishRequestDto request) {

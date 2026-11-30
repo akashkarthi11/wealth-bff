@@ -199,6 +199,28 @@ class GmailControllerTest {
 	}
 
 	@Test
+	void aMailboxTestOrDisconnectIsCheckedAtTheEdgeThenForwardedWithTheToken() {
+		ApiResponse<GmailStatusDto, Void> body = new ApiResponse<>();
+		com.wealth.common.model.dto.admin.GmailMailboxRequestDto second = new com.wealth.common.model.dto.admin.GmailMailboxRequestDto();
+		second.setSlot(2);
+		com.wealth.common.model.dto.admin.GmailMailboxRequestDto first = new com.wealth.common.model.dto.admin.GmailMailboxRequestDto();
+		when(feign.gmailTestMailbox("Bearer t", "203.0.113.5", second)).thenReturn(ResponseEntity.ok(body));
+		when(feign.gmailDisconnectMailbox("Bearer t", "203.0.113.5", first)).thenReturn(ResponseEntity.ok(body));
+		assertEquals(body, controller.testMailbox("Bearer t", second).getBody());
+		assertEquals(body, controller.disconnectMailbox("Bearer t", first).getBody(), "no slot means the first mailbox");
+
+		for (Integer bad : new Integer[] { 0, 6, -1, 99 }) {
+			com.wealth.common.model.dto.admin.GmailMailboxRequestDto request = new com.wealth.common.model.dto.admin.GmailMailboxRequestDto();
+			request.setSlot(bad);
+			assertEquals(BaseError.GMAIL_REQUEST_INVALID, assertThrows(KarthiException.class, () -> controller.testMailbox("Bearer t", request)).getMessage(), "slot " + bad);
+			assertEquals(BaseError.GMAIL_REQUEST_INVALID, assertThrows(KarthiException.class, () -> controller.disconnectMailbox("Bearer t", request)).getMessage(), "slot " + bad);
+		}
+		assertThrows(KarthiException.class, () -> controller.testMailbox("Bearer t", null));
+		verify(feign, org.mockito.Mockito.times(1)).gmailTestMailbox(any(), any(), any());
+		verify(feign, org.mockito.Mockito.times(1)).gmailDisconnectMailbox(any(), any(), any());
+	}
+
+	@Test
 	void theTimedReadSettingIsCheckedAtTheEdgeThenForwarded() {
 		ApiResponse<GmailStatusDto, Void> body = new ApiResponse<>();
 		com.wealth.common.model.dto.admin.GmailAutoSaveRequestDto on = new com.wealth.common.model.dto.admin.GmailAutoSaveRequestDto();

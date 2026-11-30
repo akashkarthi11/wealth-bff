@@ -11,6 +11,7 @@ import com.wealth.common.generic.KarthiException;
 import com.wealth.common.logger.KarthiLogger;
 import com.wealth.common.model.dto.admin.ConnectionDto;
 import com.wealth.common.model.dto.admin.ConnectionRequestDto;
+import com.wealth.common.model.dto.admin.EvidenceJobSettingsDto;
 import com.wealth.common.model.dto.admin.GmailJobSettingsDto;
 import com.wealth.common.model.dto.admin.JobSettingsDto;
 import com.wealth.common.utils.generic.RequestHeaderUtil;
@@ -24,6 +25,25 @@ public class EnvironmentController extends WealthBaseController implements IfEnv
 
 	public EnvironmentController(WealthFeignClient feignClient) {
 		this.feignClient = feignClient;
+	}
+
+	@Override
+	public ResponseEntity<ApiResponse<EvidenceJobSettingsDto, Void>> evidenceJobGet(String authorization) throws KarthiException {
+		LOGGER.info("Entering evidenceJobGet BFF");
+		return handleResponse(feignClient.environmentEvidenceJobGet(authorization, RequestHeaderUtil.getIp()));
+	}
+
+	@Override
+	public ResponseEntity<ApiResponse<EvidenceJobSettingsDto, Void>> evidenceJobUpdate(String authorization, EvidenceJobSettingsDto request) throws KarthiException {
+		LOGGER.info("Entering evidenceJobUpdate BFF");
+		EnvironmentValidator.validateEvidenceJob(request);
+		return handleResponse(feignClient.environmentEvidenceJobUpdate(authorization, RequestHeaderUtil.getIp(), request));
+	}
+
+	@Override
+	public ResponseEntity<ApiResponse<EvidenceJobSettingsDto, Void>> evidenceJobReset(String authorization) throws KarthiException {
+		LOGGER.info("Entering evidenceJobReset BFF");
+		return handleResponse(feignClient.environmentEvidenceJobReset(authorization, RequestHeaderUtil.getIp()));
 	}
 
 	@Override

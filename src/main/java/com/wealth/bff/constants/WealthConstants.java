@@ -75,6 +75,11 @@ public final class WealthConstants {
 	public static final String ENV_JOBS_GET = "/jobs/get";
 	public static final String ENV_JOBS_UPDATE = "/jobs/update";
 	public static final String ENV_JOBS_RESET = "/jobs/reset";
+	public static final String ENV_EVIDENCE_JOBS_GET = "/jobs/evidence/get";
+	public static final String ENV_EVIDENCE_JOBS_UPDATE = "/jobs/evidence/update";
+	public static final String ENV_EVIDENCE_JOBS_RESET = "/jobs/evidence/reset";
+	public static final String BSS_INTERNAL_EVIDENCE_BASE = "/wealth-service/api/v1/internal/evidence";
+	public static final String INTERNAL_EVIDENCE_RUN_DUE = "/run-due";
 	public static final String ENV_GMAIL_JOBS_GET = "/jobs/gmail/get";
 	public static final String ENV_GMAIL_JOBS_UPDATE = "/jobs/gmail/update";
 	public static final String ENV_GMAIL_JOBS_RESET = "/jobs/gmail/reset";
@@ -270,6 +275,9 @@ public final class WealthConstants {
 	public static final String GMAIL_CONNECT_FINISH = "/connect-finish";
 	public static final String GMAIL_TEST = "/test";
 	public static final String GMAIL_DISCONNECT = "/disconnect";
+	public static final int GMAIL_MAILBOX_MAX = 5;
+	public static final String GMAIL_TEST_MAILBOX = "/test-mailbox";
+	public static final String GMAIL_DISCONNECT_MAILBOX = "/disconnect-mailbox";
 	public static final String GMAIL_APP_SAVE = "/app-save";
 	public static final String GMAIL_APP_REMOVE = "/app-remove";
 	public static final String GMAIL_FETCH = "/fetch";

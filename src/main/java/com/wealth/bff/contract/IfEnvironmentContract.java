@@ -11,6 +11,7 @@ import com.wealth.common.generic.ApiResponse;
 import com.wealth.common.generic.KarthiException;
 import com.wealth.common.model.dto.admin.ConnectionDto;
 import com.wealth.common.model.dto.admin.ConnectionRequestDto;
+import com.wealth.common.model.dto.admin.EvidenceJobSettingsDto;
 import com.wealth.common.model.dto.admin.GmailJobSettingsDto;
 import com.wealth.common.model.dto.admin.JobSettingsDto;
 
@@ -83,6 +84,19 @@ public interface IfEnvironmentContract {
 
 	@PostMapping(WealthConstants.ENV_JOBS_RESET)
 	ResponseEntity<ApiResponse<JobSettingsDto, Void>> jobsReset(@RequestHeader(WealthConstants.HEADER_AUTHORIZATION) String authorization)
+			throws KarthiException;
+
+	// Admin: the daily stock evidence job settings (on or off and the start time, IST). Decided and kept in the BSS; the answer also shows how the last run ended.
+	@PostMapping(WealthConstants.ENV_EVIDENCE_JOBS_GET)
+	ResponseEntity<ApiResponse<EvidenceJobSettingsDto, Void>> evidenceJobGet(@RequestHeader(WealthConstants.HEADER_AUTHORIZATION) String authorization)
+			throws KarthiException;
+
+	@PostMapping(WealthConstants.ENV_EVIDENCE_JOBS_UPDATE)
+	ResponseEntity<ApiResponse<EvidenceJobSettingsDto, Void>> evidenceJobUpdate(@RequestHeader(WealthConstants.HEADER_AUTHORIZATION) String authorization,
+			@RequestBody EvidenceJobSettingsDto request) throws KarthiException;
+
+	@PostMapping(WealthConstants.ENV_EVIDENCE_JOBS_RESET)
+	ResponseEntity<ApiResponse<EvidenceJobSettingsDto, Void>> evidenceJobReset(@RequestHeader(WealthConstants.HEADER_AUTHORIZATION) String authorization)
 			throws KarthiException;
 
 	// Admin: the Gmail timed read settings (on or off, default and allowed intervals). Decided and kept in the BSS.

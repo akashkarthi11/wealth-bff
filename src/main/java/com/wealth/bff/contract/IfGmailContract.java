@@ -23,6 +23,7 @@ import com.wealth.common.model.dto.admin.GmailReviewRequestDto;
 import com.wealth.common.model.dto.admin.GmailStatementResultDto;
 import com.wealth.common.model.dto.admin.GmailStatementRowDto;
 import com.wealth.common.model.dto.admin.GmailAutoSaveRequestDto;
+import com.wealth.common.model.dto.admin.GmailMailboxRequestDto;
 import com.wealth.common.model.dto.admin.GmailStatementSettingsRequestDto;
 import com.wealth.common.model.dto.admin.StatementHistoryDto;
 import com.wealth.common.model.dto.admin.StatementDownloadRequestDto;
@@ -48,6 +49,15 @@ public interface IfGmailContract {
 
 	@PostMapping(WealthConstants.GMAIL_TEST)
 	ResponseEntity<ApiResponse<GmailStatusDto, Void>> test(@RequestHeader(WealthConstants.HEADER_AUTHORIZATION) String authorization) throws KarthiException;
+
+	// One of the user's Gmail mailboxes (a user can connect up to five): test it, or disconnect only that one. The slot left out is the first.
+	@PostMapping(WealthConstants.GMAIL_TEST_MAILBOX)
+	ResponseEntity<ApiResponse<GmailStatusDto, Void>> testMailbox(@RequestHeader(WealthConstants.HEADER_AUTHORIZATION) String authorization,
+			@RequestBody GmailMailboxRequestDto request) throws KarthiException;
+
+	@PostMapping(WealthConstants.GMAIL_DISCONNECT_MAILBOX)
+	ResponseEntity<ApiResponse<GmailStatusDto, Void>> disconnectMailbox(@RequestHeader(WealthConstants.HEADER_AUTHORIZATION) String authorization,
+			@RequestBody GmailMailboxRequestDto request) throws KarthiException;
 
 	@PostMapping(WealthConstants.GMAIL_DISCONNECT)
 	ResponseEntity<ApiResponse<Boolean, Void>> disconnect(@RequestHeader(WealthConstants.HEADER_AUTHORIZATION) String authorization) throws KarthiException;
