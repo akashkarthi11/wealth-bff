@@ -64,4 +64,14 @@ class InvestmentsControllerTest {
 		org.junit.jupiter.api.Assertions.assertEquals(com.wealth.common.generic.BaseError.INVALID_REQUEST,
 				org.junit.jupiter.api.Assertions.assertThrows(com.wealth.common.generic.KarthiException.class, () -> controller.saveHolding("Bearer t", holding)).getMessage());
 	}
+
+	@Test
+	void thePriceHistoryIsForwardedWithTheTokenAndTheCallersAddress() {
+		WealthFeignClient feign = mock(WealthFeignClient.class);
+		RequestHeaderUtil.setIp("203.0.113.5");
+		ApiResponse<com.wealth.common.model.dto.invest.PriceHistoryDto, Void> body = new ApiResponse<>();
+		when(feign.investmentsPriceHistory("Bearer t", "203.0.113.5")).thenReturn(ResponseEntity.ok(body));
+
+		assertEquals(body, new InvestmentsController(feign).priceHistory("Bearer t").getBody());
+	}
 }

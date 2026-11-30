@@ -12,6 +12,7 @@ import com.wealth.common.generic.KarthiException;
 import com.wealth.common.model.dto.invest.HoldingDto;
 import com.wealth.common.model.dto.invest.HoldingSaveRequestDto;
 import com.wealth.common.model.dto.invest.InvestmentsDto;
+import com.wealth.common.model.dto.invest.PriceHistoryDto;
 
 // Signed-in users; the call needs the token and the BSS returns only that user's holdings.
 @RequestMapping(WealthConstants.INVESTMENTS_BASE)
@@ -23,6 +24,9 @@ public interface IfInvestmentsContract {
 	@PostMapping(WealthConstants.INVESTMENTS_HOLDING_SAVE)
 	ResponseEntity<ApiResponse<HoldingDto, Void>> saveHolding(@RequestHeader(WealthConstants.HEADER_AUTHORIZATION) String authorization, @RequestBody HoldingSaveRequestDto request)
 			throws KarthiException;
+
+	@PostMapping(WealthConstants.INVESTMENTS_PRICE_HISTORY)
+	ResponseEntity<ApiResponse<PriceHistoryDto, Void>> priceHistory(@RequestHeader(WealthConstants.HEADER_AUTHORIZATION) String authorization) throws KarthiException;
 
 	@PostMapping(WealthConstants.INVESTMENTS_LIST)
 	ResponseEntity<ApiResponse<InvestmentsDto, Void>> list(@RequestHeader(WealthConstants.HEADER_AUTHORIZATION) String authorization) throws KarthiException;

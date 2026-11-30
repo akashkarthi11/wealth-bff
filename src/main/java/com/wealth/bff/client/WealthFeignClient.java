@@ -23,6 +23,7 @@ import com.wealth.common.model.dto.account.AccountDto;
 import com.wealth.common.model.dto.invest.HoldingDto;
 import com.wealth.common.model.dto.invest.HoldingSaveRequestDto;
 import com.wealth.common.model.dto.invest.InvestmentsDto;
+import com.wealth.common.model.dto.invest.PriceHistoryDto;
 import com.wealth.common.model.dto.people.PeopleOverviewDto;
 import com.wealth.common.model.dto.transaction.TransactionCreateRequestDto;
 import com.wealth.common.model.dto.transaction.TransactionDto;
@@ -484,6 +485,11 @@ public interface WealthFeignClient {
 			@RequestHeader(WealthConstants.HEADER_AUTHORIZATION) String authorization,
 			@RequestHeader(value = WealthConstants.HEADER_FORWARDED_FOR, required = false) String ip,
 			@RequestBody HoldingSaveRequestDto request);
+
+	@PostMapping(WealthConstants.BSS_INVESTMENTS_BASE + WealthConstants.INVESTMENTS_PRICE_HISTORY)
+	ResponseEntity<ApiResponse<PriceHistoryDto, Void>> investmentsPriceHistory(
+			@RequestHeader(WealthConstants.HEADER_AUTHORIZATION) String authorization,
+			@RequestHeader(value = WealthConstants.HEADER_FORWARDED_FOR, required = false) String ip);
 
 	@PostMapping(WealthConstants.BSS_INVESTMENTS_BASE + WealthConstants.INVESTMENTS_LIST)
 	ResponseEntity<ApiResponse<InvestmentsDto, Void>> investmentsList(
