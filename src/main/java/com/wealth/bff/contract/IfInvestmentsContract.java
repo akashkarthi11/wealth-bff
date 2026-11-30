@@ -28,6 +28,10 @@ public interface IfInvestmentsContract {
 	@PostMapping(WealthConstants.INVESTMENTS_PRICE_HISTORY)
 	ResponseEntity<ApiResponse<PriceHistoryDto, Void>> priceHistory(@RequestHeader(WealthConstants.HEADER_AUTHORIZATION) String authorization) throws KarthiException;
 
+	@PostMapping(WealthConstants.INVESTMENTS_PRICE_CLOSES)
+	ResponseEntity<ApiResponse<com.wealth.common.model.dto.invest.PriceChartDto, Void>> priceCloses(@RequestHeader(WealthConstants.HEADER_AUTHORIZATION) String authorization,
+			@RequestBody com.wealth.common.model.dto.invest.PriceChartRequestDto request) throws KarthiException;
+
 	@PostMapping(WealthConstants.INVESTMENTS_LIST)
 	ResponseEntity<ApiResponse<InvestmentsDto, Void>> list(@RequestHeader(WealthConstants.HEADER_AUTHORIZATION) String authorization) throws KarthiException;
 }

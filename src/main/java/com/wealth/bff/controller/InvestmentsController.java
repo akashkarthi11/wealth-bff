@@ -39,6 +39,14 @@ public class InvestmentsController extends WealthBaseController implements IfInv
 	}
 
 	@Override
+	public ResponseEntity<ApiResponse<com.wealth.common.model.dto.invest.PriceChartDto, Void>> priceCloses(String authorization, com.wealth.common.model.dto.invest.PriceChartRequestDto request)
+			throws KarthiException {
+		LOGGER.info("Entering priceCloses BFF");
+		InvestmentsValidator.validatePriceChart(request);
+		return handleResponse(feignClient.investmentsPriceCloses(authorization, RequestHeaderUtil.getIp(), request));
+	}
+
+	@Override
 	public ResponseEntity<ApiResponse<HoldingDto, Void>> saveHolding(String authorization, HoldingSaveRequestDto request) throws KarthiException {
 		LOGGER.info("Entering saveHolding BFF");
 		InvestmentsValidator.validateHolding(request);

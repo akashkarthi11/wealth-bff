@@ -157,6 +157,8 @@ public final class WealthConstants {
 	public static final String INVESTMENTS_LIST = "/list";
 	public static final String INVESTMENTS_REFRESH = "/refresh";
 	public static final String INVESTMENTS_PRICE_HISTORY = "/price-history";
+	public static final String INVESTMENTS_PRICE_CLOSES = "/price-closes";
+	public static final int PRICE_CHART_SYMBOL_MAX_LENGTH = 40;
 	public static final String EVIDENCE_BASE = API_BASE + "/advisor/evidence";
 	public static final String BSS_EVIDENCE_BASE = "/wealth-service/api/v1/advisor/evidence";
 	public static final String EVIDENCE_COLLECT = "/collect";

@@ -12,6 +12,8 @@ public final class InvestmentsValidator {
 
 	private static final Pattern UUID = Pattern.compile("^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$");
 
+	private static final Pattern SYMBOL = Pattern.compile("^[A-Za-z0-9&._-]+$");
+
 	private InvestmentsValidator() {
 	}
 
@@ -19,6 +21,13 @@ public final class InvestmentsValidator {
 		if (request == null || request.getAccountId() == null || !UUID.matcher(request.getAccountId()).matches() || blankOrLong(request.getName(), WealthConstants.HOLDING_TEXT_MAX_LENGTH)
 				|| blankOrLong(request.getAssetClass(), WealthConstants.HOLDING_CLASS_MAX_LENGTH) || blankOrLong(request.getUnit(), WealthConstants.HOLDING_UNIT_MAX_LENGTH)
 				|| (request.getSymbol() != null && request.getSymbol().length() > WealthConstants.HOLDING_TEXT_MAX_LENGTH) || request.getQuantity() == null) {
+			throw new KarthiException(BaseError.INVALID_REQUEST);
+		}
+	}
+
+	// A stock symbol only: letters, digits and & . _ -, of sane length. The BSS decides whether the caller may see that stock.
+	public static void validatePriceChart(com.wealth.common.model.dto.invest.PriceChartRequestDto request) {
+		if (request == null || blankOrLong(request.getSymbol(), WealthConstants.PRICE_CHART_SYMBOL_MAX_LENGTH) || !SYMBOL.matcher(request.getSymbol().trim()).matches()) {
 			throw new KarthiException(BaseError.INVALID_REQUEST);
 		}
 	}

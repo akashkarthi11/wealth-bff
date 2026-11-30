@@ -74,4 +74,33 @@ class InvestmentsControllerTest {
 
 		assertEquals(body, new InvestmentsController(feign).priceHistory("Bearer t").getBody());
 	}
+
+	private static com.wealth.common.model.dto.invest.PriceChartRequestDto chartFor(String symbol) {
+		com.wealth.common.model.dto.invest.PriceChartRequestDto request = new com.wealth.common.model.dto.invest.PriceChartRequestDto();
+		request.setSymbol(symbol);
+		return request;
+	}
+
+	@Test
+	void thePriceChartIsForwardedWithTheTokenTheCallersAddressAndTheSymbol() {
+		WealthFeignClient feign = mock(WealthFeignClient.class);
+		RequestHeaderUtil.setIp("203.0.113.5");
+		com.wealth.common.model.dto.invest.PriceChartRequestDto request = chartFor("M&M");
+		ApiResponse<com.wealth.common.model.dto.invest.PriceChartDto, Void> body = new ApiResponse<>();
+		when(feign.investmentsPriceCloses("Bearer t", "203.0.113.5", request)).thenReturn(ResponseEntity.ok(body));
+
+		assertEquals(body, new InvestmentsController(feign).priceCloses("Bearer t", request).getBody());
+	}
+
+	@Test
+	void aBadSymbolIsRefusedAtTheEdgeAndNeverReachesTheBss() {
+		WealthFeignClient feign = mock(WealthFeignClient.class);
+		InvestmentsController controller = new InvestmentsController(feign);
+		for (String bad : new String[] { null, "", "  ", "HAL; DROP", "A/B", "X".repeat(41) }) {
+			com.wealth.common.generic.KarthiException refused = org.junit.jupiter.api.Assertions.assertThrows(com.wealth.common.generic.KarthiException.class, () -> controller.priceCloses("Bearer t", chartFor(bad)));
+			assertEquals(com.wealth.common.generic.BaseError.INVALID_REQUEST, refused.getMessage());
+		}
+		org.junit.jupiter.api.Assertions.assertThrows(com.wealth.common.generic.KarthiException.class, () -> controller.priceCloses("Bearer t", null));
+		org.mockito.Mockito.verifyNoInteractions(feign);
+	}
 }
