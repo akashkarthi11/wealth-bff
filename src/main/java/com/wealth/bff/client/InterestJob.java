@@ -7,7 +7,7 @@ import org.springframework.stereotype.Component;
 import com.wealth.bff.constants.WealthConstants;
 import com.wealth.common.logger.KarthiLogger;
 
-// Once a minute, asks the BSS to run the nightly interest job when it is due. The BSS decides (01:30 India time has passed and today's run is not taken yet) and accrues the interest of every user's accounts
+// Once a minute, asks the BSS to run the nightly interest job when it is due. The BSS decides (02:00 India time has passed and today's run is not taken yet) and accrues the interest of every user's accounts
 // through yesterday. The BFF only starts the tick with the shared service key. fixedDelay means a slow BSS never gets two ticks at once. Without WEALTH_SERVICE_KEY it does nothing.
 @Component
 public class InterestJob {
