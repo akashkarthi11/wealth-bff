@@ -121,6 +121,24 @@ class EnvironmentControllerTest {
 	}
 
 	@Test
+	void theInterestJobSettingsAreForwardedWithTheTokenAndAMissingBodyIsRefusedAtTheEdge() {
+		ApiResponse<com.wealth.common.model.dto.admin.InterestJobSettingsDto, Void> body = new ApiResponse<>();
+		com.wealth.common.model.dto.admin.InterestJobSettingsDto ok = new com.wealth.common.model.dto.admin.InterestJobSettingsDto();
+		ok.setEnabled(true);
+		ok.setRunHour(2);
+		when(feign.environmentInterestJobGet("Bearer t", "203.0.113.5")).thenReturn(ResponseEntity.ok(body));
+		when(feign.environmentInterestJobUpdate("Bearer t", "203.0.113.5", ok)).thenReturn(ResponseEntity.ok(body));
+		when(feign.environmentInterestJobReset("Bearer t", "203.0.113.5")).thenReturn(ResponseEntity.status(HttpStatus.ACCEPTED).body(body));
+
+		assertEquals(body, controller.interestJobGet("Bearer t").getBody());
+		assertEquals(body, controller.interestJobUpdate("Bearer t", ok).getBody());
+		assertEquals(HttpStatus.ACCEPTED, controller.interestJobReset("Bearer t").getStatusCode());
+
+		assertEquals(BaseError.INVALID_REQUEST, assertThrows(KarthiException.class, () -> controller.interestJobUpdate("Bearer t", null)).getMessage());
+		verify(feign, times(1)).environmentInterestJobUpdate(any(), any(), any());
+	}
+
+	@Test
 	void readsAndResetsForwardTheTokenAndTheCallerIp() {
 		ApiResponse<ConnectionDto, Void> body = new ApiResponse<>();
 		when(feign.environmentRedisGet("Bearer t", "203.0.113.5")).thenReturn(ResponseEntity.ok(body));

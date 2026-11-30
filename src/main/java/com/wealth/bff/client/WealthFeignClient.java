@@ -54,6 +54,7 @@ import com.wealth.common.model.dto.admin.EvidenceJobSettingsDto;
 import com.wealth.common.model.dto.admin.GmailAutoSaveRequestDto;
 import com.wealth.common.model.dto.admin.GmailJobSettingsDto;
 import com.wealth.common.model.dto.admin.GmailMailboxRequestDto;
+import com.wealth.common.model.dto.admin.InterestJobSettingsDto;
 import com.wealth.common.model.dto.admin.JobSettingsDto;
 import com.wealth.common.model.dto.admin.IndstocksStatusDto;
 import com.wealth.common.model.dto.admin.GmailStatementResultDto;
@@ -302,6 +303,21 @@ public interface WealthFeignClient {
 
 	@PostMapping(WealthConstants.BSS_ENVIRONMENT_BASE + WealthConstants.ENV_EVIDENCE_JOBS_RESET)
 	ResponseEntity<ApiResponse<EvidenceJobSettingsDto, Void>> environmentEvidenceJobReset(
+			@RequestHeader(WealthConstants.HEADER_AUTHORIZATION) String authorization,
+			@RequestHeader(value = WealthConstants.HEADER_FORWARDED_FOR, required = false) String ip);
+
+	@PostMapping(WealthConstants.BSS_ENVIRONMENT_BASE + WealthConstants.ENV_INTEREST_JOBS_GET)
+	ResponseEntity<ApiResponse<InterestJobSettingsDto, Void>> environmentInterestJobGet(
+			@RequestHeader(WealthConstants.HEADER_AUTHORIZATION) String authorization,
+			@RequestHeader(value = WealthConstants.HEADER_FORWARDED_FOR, required = false) String ip);
+
+	@PostMapping(WealthConstants.BSS_ENVIRONMENT_BASE + WealthConstants.ENV_INTEREST_JOBS_UPDATE)
+	ResponseEntity<ApiResponse<InterestJobSettingsDto, Void>> environmentInterestJobUpdate(
+			@RequestHeader(WealthConstants.HEADER_AUTHORIZATION) String authorization,
+			@RequestHeader(value = WealthConstants.HEADER_FORWARDED_FOR, required = false) String ip, @RequestBody InterestJobSettingsDto request);
+
+	@PostMapping(WealthConstants.BSS_ENVIRONMENT_BASE + WealthConstants.ENV_INTEREST_JOBS_RESET)
+	ResponseEntity<ApiResponse<InterestJobSettingsDto, Void>> environmentInterestJobReset(
 			@RequestHeader(WealthConstants.HEADER_AUTHORIZATION) String authorization,
 			@RequestHeader(value = WealthConstants.HEADER_FORWARDED_FOR, required = false) String ip);
 
