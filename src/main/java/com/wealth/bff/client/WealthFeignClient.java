@@ -470,6 +470,11 @@ public interface WealthFeignClient {
 			@RequestHeader(value = WealthConstants.HEADER_FORWARDED_FOR, required = false) String ip,
 			@RequestBody com.wealth.common.model.dto.admin.StatementAcceptRequestDto request);
 
+	@PostMapping(WealthConstants.BSS_GMAIL_BASE + WealthConstants.GMAIL_STATEMENT_AI)
+	ResponseEntity<ApiResponse<com.wealth.common.model.dto.admin.GmailStatementResultDto, Void>> gmailStatementAi(
+			@RequestHeader(WealthConstants.HEADER_AUTHORIZATION) String authorization,
+			@RequestHeader(value = WealthConstants.HEADER_FORWARDED_FOR, required = false) String ip, @RequestBody StatementDownloadRequestDto request);
+
 	@PostMapping(WealthConstants.BSS_GMAIL_BASE + WealthConstants.GMAIL_STATEMENT_DOWNLOAD)
 	ResponseEntity<ApiResponse<StatementFileDto, Void>> gmailStatementDownload(
 			@RequestHeader(WealthConstants.HEADER_AUTHORIZATION) String authorization,

@@ -111,6 +111,10 @@ public interface IfGmailContract {
 	ResponseEntity<ApiResponse<GmailStatementResultDto, Void>> statementUpload(@RequestHeader(WealthConstants.HEADER_AUTHORIZATION) String authorization,
 			@RequestBody StatementUploadRequestDto request) throws KarthiException;
 
+	@PostMapping(WealthConstants.GMAIL_STATEMENT_AI)
+	ResponseEntity<ApiResponse<GmailStatementResultDto, Void>> statementAi(@RequestHeader(WealthConstants.HEADER_AUTHORIZATION) String authorization,
+			@RequestBody StatementDownloadRequestDto request) throws KarthiException;
+
 	@PostMapping(WealthConstants.GMAIL_STATEMENT_DOWNLOAD)
 	ResponseEntity<ApiResponse<StatementFileDto, Void>> statementDownload(@RequestHeader(WealthConstants.HEADER_AUTHORIZATION) String authorization,
 			@RequestBody StatementDownloadRequestDto request) throws KarthiException;

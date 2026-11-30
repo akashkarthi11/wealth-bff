@@ -297,6 +297,7 @@ public final class WealthConstants {
 	public static final String GMAIL_STATEMENT_UPLOAD = "/statement-upload";
 	public static final String GMAIL_STATEMENT_RETRY = "/statement-retry";
 	public static final String GMAIL_STATEMENT_DOWNLOAD = "/statement-download";
+	public static final String GMAIL_STATEMENT_AI = "/statement-ai";
 	public static final String GMAIL_STATEMENT_ROWS = "/statement-rows";
 	public static final String GMAIL_STATEMENT_ACCEPT = "/statement-accept";
 	public static final int GMAIL_UPLOAD_DATA_EDGE_MAX = 7_000_000;

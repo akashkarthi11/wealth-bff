@@ -180,6 +180,13 @@ public class GmailController extends WealthBaseController implements IfGmailCont
 	}
 
 	@Override
+	public ResponseEntity<ApiResponse<GmailStatementResultDto, Void>> statementAi(String authorization, StatementDownloadRequestDto request) throws KarthiException {
+		LOGGER.info("Entering statementAi BFF");
+		GmailValidator.validateStatementDownload(request);
+		return handleResponse(feignClient.gmailStatementAi(authorization, RequestHeaderUtil.getIp(), request));
+	}
+
+	@Override
 	public ResponseEntity<ApiResponse<StatementFileDto, Void>> statementDownload(String authorization, StatementDownloadRequestDto request) throws KarthiException {
 		LOGGER.info("Entering statementDownload BFF");
 		GmailValidator.validateStatementDownload(request);
