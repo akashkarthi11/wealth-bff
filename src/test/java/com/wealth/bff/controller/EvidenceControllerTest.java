@@ -59,6 +59,9 @@ class EvidenceControllerTest {
 		assertEquals(new java.math.BigDecimal("1.2345"), tech.getMacd());
 		assertNull(tech.getSma200());
 		assertEquals(java.time.Instant.parse("2026-11-27T10:00:00Z"), tech.getTechnicalAsOf().toInstant());
+		com.wealth.common.model.dto.advisor.EvidenceStatementDto gate = mapper.readValue("{\"symbol\":\"HAL\",\"gate\":\"DATA_REQUIRED\",\"missing\":\"financial_statement, technical_indicator\"}", com.wealth.common.model.dto.advisor.EvidenceStatementDto.class);
+		assertEquals("DATA_REQUIRED", gate.getGate());
+		assertEquals("financial_statement, technical_indicator", gate.getMissing());
 		assertEquals(3, mapper.readValue("{\"technicals\":3,\"technicalsSkipped\":1}", EvidenceRunDto.class).getTechnicals());
 		assertNull(mapper.readValue("{\"symbol\":\"BEL\"}", com.wealth.common.model.dto.advisor.EvidenceStatementDto.class).getNewestAnnouncementAt());
 	}
