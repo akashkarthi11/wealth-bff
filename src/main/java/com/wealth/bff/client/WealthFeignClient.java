@@ -274,6 +274,22 @@ public interface WealthFeignClient {
 	ResponseEntity<ApiResponse<Integer, Void>> internalEvidenceRunDue(
 			@RequestHeader(value = WealthConstants.HEADER_SERVICE_KEY, required = false) String serviceKey);
 
+	// Service to service: the BFF's once-a-minute tick for the nightly interest job (shared service key, no user token). Returns 1 when today's run was started.
+	@PostMapping(WealthConstants.BSS_INTERNAL_INTEREST_BASE + WealthConstants.INTERNAL_INTEREST_RUN_DUE)
+	ResponseEntity<ApiResponse<Integer, Void>> internalInterestRunDue(
+			@RequestHeader(value = WealthConstants.HEADER_SERVICE_KEY, required = false) String serviceKey);
+
+	@PostMapping(WealthConstants.BSS_INTEREST_BASE + WealthConstants.INTEREST_VIEW)
+	ResponseEntity<ApiResponse<com.wealth.common.model.dto.interest.InterestViewDto, Void>> interestView(
+			@RequestHeader(WealthConstants.HEADER_AUTHORIZATION) String authorization,
+			@RequestHeader(value = WealthConstants.HEADER_FORWARDED_FOR, required = false) String ip);
+
+	@PostMapping(WealthConstants.BSS_INTEREST_BASE + WealthConstants.INTEREST_ACCOUNT_UPDATE)
+	ResponseEntity<ApiResponse<com.wealth.common.model.dto.interest.InterestAccountResultDto, Void>> interestUpdateAccount(
+			@RequestHeader(WealthConstants.HEADER_AUTHORIZATION) String authorization,
+			@RequestHeader(value = WealthConstants.HEADER_FORWARDED_FOR, required = false) String ip,
+			@RequestBody com.wealth.common.model.dto.interest.InterestAccountRequestDto request);
+
 	@PostMapping(WealthConstants.BSS_ENVIRONMENT_BASE + WealthConstants.ENV_EVIDENCE_JOBS_GET)
 	ResponseEntity<ApiResponse<EvidenceJobSettingsDto, Void>> environmentEvidenceJobGet(
 			@RequestHeader(WealthConstants.HEADER_AUTHORIZATION) String authorization,

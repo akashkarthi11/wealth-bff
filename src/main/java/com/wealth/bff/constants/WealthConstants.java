@@ -80,6 +80,12 @@ public final class WealthConstants {
 	public static final String ENV_EVIDENCE_JOBS_RESET = "/jobs/evidence/reset";
 	public static final String BSS_INTERNAL_EVIDENCE_BASE = "/wealth-service/api/v1/internal/evidence";
 	public static final String INTERNAL_EVIDENCE_RUN_DUE = "/run-due";
+	public static final String BSS_INTERNAL_INTEREST_BASE = "/wealth-service/api/v1/internal/interest";
+	public static final String INTERNAL_INTEREST_RUN_DUE = "/run-due";
+	public static final String INTEREST_BASE = API_BASE + "/interest";
+	public static final String BSS_INTEREST_BASE = "/wealth-service/api/v1/interest";
+	public static final String INTEREST_VIEW = "/view";
+	public static final String INTEREST_ACCOUNT_UPDATE = "/accounts/update";
 	public static final String ENV_GMAIL_JOBS_GET = "/jobs/gmail/get";
 	public static final String ENV_GMAIL_JOBS_UPDATE = "/jobs/gmail/update";
 	public static final String ENV_GMAIL_JOBS_RESET = "/jobs/gmail/reset";
