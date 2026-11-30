@@ -549,6 +549,21 @@ public interface WealthFeignClient {
 			@RequestHeader(WealthConstants.HEADER_AUTHORIZATION) String authorization,
 			@RequestHeader(value = WealthConstants.HEADER_FORWARDED_FOR, required = false) String ip);
 
+	@PostMapping(WealthConstants.BSS_ADVISOR_BASE + WealthConstants.ADVISOR_LIST)
+	ResponseEntity<ApiResponse<com.wealth.common.model.dto.advisor.AdvisorListDto, Void>> advisorList(
+			@RequestHeader(WealthConstants.HEADER_AUTHORIZATION) String authorization,
+			@RequestHeader(value = WealthConstants.HEADER_FORWARDED_FOR, required = false) String ip);
+
+	@PostMapping(WealthConstants.BSS_ADVISOR_BASE + WealthConstants.ADVISOR_RUN)
+	ResponseEntity<ApiResponse<com.wealth.common.model.dto.advisor.AdvisorRunDto, Void>> advisorRun(
+			@RequestHeader(WealthConstants.HEADER_AUTHORIZATION) String authorization,
+			@RequestHeader(value = WealthConstants.HEADER_FORWARDED_FOR, required = false) String ip, @RequestBody com.wealth.common.model.dto.advisor.AdvisorRequestDto request);
+
+	@PostMapping(WealthConstants.BSS_ADVISOR_BASE + WealthConstants.ADVISOR_DETAIL)
+	ResponseEntity<ApiResponse<com.wealth.common.model.dto.advisor.AdvisorRunDto, Void>> advisorDetail(
+			@RequestHeader(WealthConstants.HEADER_AUTHORIZATION) String authorization,
+			@RequestHeader(value = WealthConstants.HEADER_FORWARDED_FOR, required = false) String ip, @RequestBody com.wealth.common.model.dto.advisor.AdvisorRequestDto request);
+
 	@PostMapping(WealthConstants.BSS_INVESTMENTS_BASE + WealthConstants.INVESTMENTS_PRICE_HISTORY)
 	ResponseEntity<ApiResponse<PriceHistoryDto, Void>> investmentsPriceHistory(
 			@RequestHeader(WealthConstants.HEADER_AUTHORIZATION) String authorization,
