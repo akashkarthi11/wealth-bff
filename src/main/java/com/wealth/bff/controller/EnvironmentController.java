@@ -11,6 +11,7 @@ import com.wealth.common.generic.KarthiException;
 import com.wealth.common.logger.KarthiLogger;
 import com.wealth.common.model.dto.admin.ConnectionDto;
 import com.wealth.common.model.dto.admin.ConnectionRequestDto;
+import com.wealth.common.model.dto.admin.GmailJobSettingsDto;
 import com.wealth.common.model.dto.admin.JobSettingsDto;
 import com.wealth.common.utils.generic.RequestHeaderUtil;
 
@@ -23,6 +24,25 @@ public class EnvironmentController extends WealthBaseController implements IfEnv
 
 	public EnvironmentController(WealthFeignClient feignClient) {
 		this.feignClient = feignClient;
+	}
+
+	@Override
+	public ResponseEntity<ApiResponse<GmailJobSettingsDto, Void>> gmailJobsGet(String authorization) throws KarthiException {
+		LOGGER.info("Entering gmailJobsGet BFF");
+		return handleResponse(feignClient.environmentGmailJobsGet(authorization, RequestHeaderUtil.getIp()));
+	}
+
+	@Override
+	public ResponseEntity<ApiResponse<GmailJobSettingsDto, Void>> gmailJobsUpdate(String authorization, GmailJobSettingsDto request) throws KarthiException {
+		LOGGER.info("Entering gmailJobsUpdate BFF");
+		EnvironmentValidator.validateGmailJobs(request);
+		return handleResponse(feignClient.environmentGmailJobsUpdate(authorization, RequestHeaderUtil.getIp(), request));
+	}
+
+	@Override
+	public ResponseEntity<ApiResponse<GmailJobSettingsDto, Void>> gmailJobsReset(String authorization) throws KarthiException {
+		LOGGER.info("Entering gmailJobsReset BFF");
+		return handleResponse(feignClient.environmentGmailJobsReset(authorization, RequestHeaderUtil.getIp()));
 	}
 
 	@Override

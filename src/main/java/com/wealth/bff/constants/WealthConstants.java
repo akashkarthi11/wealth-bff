@@ -75,6 +75,12 @@ public final class WealthConstants {
 	public static final String ENV_JOBS_GET = "/jobs/get";
 	public static final String ENV_JOBS_UPDATE = "/jobs/update";
 	public static final String ENV_JOBS_RESET = "/jobs/reset";
+	public static final String ENV_GMAIL_JOBS_GET = "/jobs/gmail/get";
+	public static final String ENV_GMAIL_JOBS_UPDATE = "/jobs/gmail/update";
+	public static final String ENV_GMAIL_JOBS_RESET = "/jobs/gmail/reset";
+	public static final String GMAIL_AUTO_SAVE = "/auto-save";
+	public static final String BSS_INTERNAL_GMAIL_BASE = "/wealth-service/api/v1/internal/gmail";
+	public static final String INTERNAL_GMAIL_SYNC_DUE = "/sync-due";
 	public static final int JOB_MINUTES_LIST_MAX = 10;
 	public static final String MENUS_BASE = API_BASE + "/menus";
 	public static final String BSS_MENUS_BASE = "/wealth-service/api/v1/menus";

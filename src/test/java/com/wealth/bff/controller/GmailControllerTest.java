@@ -199,6 +199,23 @@ class GmailControllerTest {
 	}
 
 	@Test
+	void theTimedReadSettingIsCheckedAtTheEdgeThenForwarded() {
+		ApiResponse<GmailStatusDto, Void> body = new ApiResponse<>();
+		com.wealth.common.model.dto.admin.GmailAutoSaveRequestDto on = new com.wealth.common.model.dto.admin.GmailAutoSaveRequestDto();
+		on.setAutoFetch(true);
+		com.wealth.common.model.dto.admin.GmailAutoSaveRequestDto interval = new com.wealth.common.model.dto.admin.GmailAutoSaveRequestDto();
+		interval.setIntervalMinutes(30);
+		when(feign.gmailAutoSave("Bearer t", "203.0.113.5", on)).thenReturn(ResponseEntity.ok(body));
+		when(feign.gmailAutoSave("Bearer t", "203.0.113.5", interval)).thenReturn(ResponseEntity.ok(body));
+		assertEquals(body, controller.autoSave("Bearer t", on).getBody());
+		assertEquals(body, controller.autoSave("Bearer t", interval).getBody());
+
+		assertEquals(BaseError.GMAIL_REQUEST_INVALID, assertThrows(KarthiException.class, () -> controller.autoSave("Bearer t", null)).getMessage());
+		assertEquals(BaseError.GMAIL_REQUEST_INVALID, assertThrows(KarthiException.class, () -> controller.autoSave("Bearer t", new com.wealth.common.model.dto.admin.GmailAutoSaveRequestDto())).getMessage());
+		verify(feign, org.mockito.Mockito.times(2)).gmailAutoSave(any(), any(), any());
+	}
+
+	@Test
 	void anExtraStatementPasswordIsCheckedAtTheEdgeThenForwarded() {
 		ApiResponse<GmailStatusDto, Void> body = new ApiResponse<>();
 		GmailStatementSettingsRequestDto add = passwords(null, null);

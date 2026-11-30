@@ -11,6 +11,7 @@ import com.wealth.common.generic.ApiResponse;
 import com.wealth.common.generic.KarthiException;
 import com.wealth.common.model.dto.admin.ConnectionDto;
 import com.wealth.common.model.dto.admin.ConnectionRequestDto;
+import com.wealth.common.model.dto.admin.GmailJobSettingsDto;
 import com.wealth.common.model.dto.admin.JobSettingsDto;
 
 // Environment settings (Redis and Kafka addresses). Admin only, decided in the BSS, which owns both.
@@ -82,6 +83,19 @@ public interface IfEnvironmentContract {
 
 	@PostMapping(WealthConstants.ENV_JOBS_RESET)
 	ResponseEntity<ApiResponse<JobSettingsDto, Void>> jobsReset(@RequestHeader(WealthConstants.HEADER_AUTHORIZATION) String authorization)
+			throws KarthiException;
+
+	// Admin: the Gmail timed read settings (on or off, default and allowed intervals). Decided and kept in the BSS.
+	@PostMapping(WealthConstants.ENV_GMAIL_JOBS_GET)
+	ResponseEntity<ApiResponse<GmailJobSettingsDto, Void>> gmailJobsGet(@RequestHeader(WealthConstants.HEADER_AUTHORIZATION) String authorization)
+			throws KarthiException;
+
+	@PostMapping(WealthConstants.ENV_GMAIL_JOBS_UPDATE)
+	ResponseEntity<ApiResponse<GmailJobSettingsDto, Void>> gmailJobsUpdate(@RequestHeader(WealthConstants.HEADER_AUTHORIZATION) String authorization,
+			@RequestBody GmailJobSettingsDto request) throws KarthiException;
+
+	@PostMapping(WealthConstants.ENV_GMAIL_JOBS_RESET)
+	ResponseEntity<ApiResponse<GmailJobSettingsDto, Void>> gmailJobsReset(@RequestHeader(WealthConstants.HEADER_AUTHORIZATION) String authorization)
 			throws KarthiException;
 
 	// Admin: the sign-up access code. get shows the state only (never the code); update saves a new code; close stops sign-up; reset goes back to the deployed key.

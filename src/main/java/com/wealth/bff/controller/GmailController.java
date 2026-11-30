@@ -22,6 +22,7 @@ import com.wealth.common.model.dto.admin.GmailPendingItemDto;
 import com.wealth.common.model.dto.admin.GmailReviewRequestDto;
 import com.wealth.common.model.dto.admin.GmailStatementResultDto;
 import com.wealth.common.model.dto.admin.GmailStatementRowDto;
+import com.wealth.common.model.dto.admin.GmailAutoSaveRequestDto;
 import com.wealth.common.model.dto.admin.GmailStatementSettingsRequestDto;
 import com.wealth.common.model.dto.admin.StatementHistoryDto;
 import com.wealth.common.model.dto.admin.StatementDownloadRequestDto;
@@ -116,6 +117,13 @@ public class GmailController extends WealthBaseController implements IfGmailCont
 		LOGGER.info("Entering review BFF");
 		GmailValidator.validateReview(request);
 		return handleResponse(feignClient.gmailReview(authorization, RequestHeaderUtil.getIp(), request));
+	}
+
+	@Override
+	public ResponseEntity<ApiResponse<GmailStatusDto, Void>> autoSave(String authorization, GmailAutoSaveRequestDto request) throws KarthiException {
+		LOGGER.info("Entering autoSave BFF");
+		GmailValidator.validateAutoSave(request);
+		return handleResponse(feignClient.gmailAutoSave(authorization, RequestHeaderUtil.getIp(), request));
 	}
 
 	@Override

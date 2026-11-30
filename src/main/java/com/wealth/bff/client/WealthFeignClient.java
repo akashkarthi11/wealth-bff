@@ -50,6 +50,8 @@ import com.wealth.common.model.dto.admin.BrokerHistoryResultDto;
 import com.wealth.common.model.dto.admin.BrokerUserSaveRequestDto;
 import com.wealth.common.model.dto.admin.BrokerUserStatusDto;
 import com.wealth.common.model.dto.admin.IndstocksSaveRequestDto;
+import com.wealth.common.model.dto.admin.GmailAutoSaveRequestDto;
+import com.wealth.common.model.dto.admin.GmailJobSettingsDto;
 import com.wealth.common.model.dto.admin.JobSettingsDto;
 import com.wealth.common.model.dto.admin.IndstocksStatusDto;
 import com.wealth.common.model.dto.admin.GmailStatementResultDto;
@@ -259,6 +261,31 @@ public interface WealthFeignClient {
 	@PostMapping(WealthConstants.BSS_INTERNAL_BROKER_BASE + WealthConstants.INTERNAL_BROKER_SYNC_DUE)
 	ResponseEntity<ApiResponse<Integer, Void>> internalBrokerSyncDue(
 			@RequestHeader(value = WealthConstants.HEADER_SERVICE_KEY, required = false) String serviceKey);
+
+	// Service to service: the BFF's once-a-minute tick for the Gmail timed read (shared service key, no user token). Returns how many reads were started.
+	@PostMapping(WealthConstants.BSS_INTERNAL_GMAIL_BASE + WealthConstants.INTERNAL_GMAIL_SYNC_DUE)
+	ResponseEntity<ApiResponse<Integer, Void>> internalGmailSyncDue(
+			@RequestHeader(value = WealthConstants.HEADER_SERVICE_KEY, required = false) String serviceKey);
+
+	@PostMapping(WealthConstants.BSS_GMAIL_BASE + WealthConstants.GMAIL_AUTO_SAVE)
+	ResponseEntity<ApiResponse<GmailStatusDto, Void>> gmailAutoSave(
+			@RequestHeader(WealthConstants.HEADER_AUTHORIZATION) String authorization,
+			@RequestHeader(value = WealthConstants.HEADER_FORWARDED_FOR, required = false) String ip, @RequestBody GmailAutoSaveRequestDto request);
+
+	@PostMapping(WealthConstants.BSS_ENVIRONMENT_BASE + WealthConstants.ENV_GMAIL_JOBS_GET)
+	ResponseEntity<ApiResponse<GmailJobSettingsDto, Void>> environmentGmailJobsGet(
+			@RequestHeader(WealthConstants.HEADER_AUTHORIZATION) String authorization,
+			@RequestHeader(value = WealthConstants.HEADER_FORWARDED_FOR, required = false) String ip);
+
+	@PostMapping(WealthConstants.BSS_ENVIRONMENT_BASE + WealthConstants.ENV_GMAIL_JOBS_UPDATE)
+	ResponseEntity<ApiResponse<GmailJobSettingsDto, Void>> environmentGmailJobsUpdate(
+			@RequestHeader(WealthConstants.HEADER_AUTHORIZATION) String authorization,
+			@RequestHeader(value = WealthConstants.HEADER_FORWARDED_FOR, required = false) String ip, @RequestBody GmailJobSettingsDto request);
+
+	@PostMapping(WealthConstants.BSS_ENVIRONMENT_BASE + WealthConstants.ENV_GMAIL_JOBS_RESET)
+	ResponseEntity<ApiResponse<GmailJobSettingsDto, Void>> environmentGmailJobsReset(
+			@RequestHeader(WealthConstants.HEADER_AUTHORIZATION) String authorization,
+			@RequestHeader(value = WealthConstants.HEADER_FORWARDED_FOR, required = false) String ip);
 
 	@PostMapping(WealthConstants.BSS_ADMIN_BASE + WealthConstants.ROLES_CREATE)
 	ResponseEntity<ApiResponse<RoleDto, Void>> adminCreateRole(

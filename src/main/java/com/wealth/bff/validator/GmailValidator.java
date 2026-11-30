@@ -6,6 +6,7 @@ import com.wealth.bff.constants.WealthConstants;
 import com.wealth.common.generic.BaseError;
 import com.wealth.common.generic.KarthiException;
 import com.wealth.common.model.dto.admin.GmailAppSaveRequestDto;
+import com.wealth.common.model.dto.admin.GmailAutoSaveRequestDto;
 import com.wealth.common.model.dto.admin.GmailConnectRequestDto;
 import com.wealth.common.model.dto.admin.GmailFinishRequestDto;
 import com.wealth.common.model.dto.admin.GmailReviewRequestDto;
@@ -53,6 +54,13 @@ public final class GmailValidator {
 	public static void validateReview(GmailReviewRequestDto request) {
 		if (request == null || request.getId() == null || request.getId().length() > WealthConstants.GMAIL_ID_EDGE_MAX || !ID_SHAPE.matcher(request.getId()).matches()
 				|| !(WealthConstants.GMAIL_DECISION_ACCEPT.equals(request.getDecision()) || WealthConstants.GMAIL_DECISION_DISMISS.equals(request.getDecision()))) {
+			throw new KarthiException(BaseError.GMAIL_REQUEST_INVALID);
+		}
+	}
+
+	// The timed read: at least the switch or the interval. The BSS decides which intervals an admin allows.
+	public static void validateAutoSave(GmailAutoSaveRequestDto request) {
+		if (request == null || (request.getAutoFetch() == null && request.getIntervalMinutes() == null)) {
 			throw new KarthiException(BaseError.GMAIL_REQUEST_INVALID);
 		}
 	}

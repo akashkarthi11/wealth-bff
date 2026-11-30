@@ -22,6 +22,7 @@ import com.wealth.common.model.dto.admin.GmailPendingItemDto;
 import com.wealth.common.model.dto.admin.GmailReviewRequestDto;
 import com.wealth.common.model.dto.admin.GmailStatementResultDto;
 import com.wealth.common.model.dto.admin.GmailStatementRowDto;
+import com.wealth.common.model.dto.admin.GmailAutoSaveRequestDto;
 import com.wealth.common.model.dto.admin.GmailStatementSettingsRequestDto;
 import com.wealth.common.model.dto.admin.StatementHistoryDto;
 import com.wealth.common.model.dto.admin.StatementDownloadRequestDto;
@@ -74,6 +75,10 @@ public interface IfGmailContract {
 	@PostMapping(WealthConstants.GMAIL_REVIEW)
 	ResponseEntity<ApiResponse<Boolean, Void>> review(@RequestHeader(WealthConstants.HEADER_AUTHORIZATION) String authorization,
 			@RequestBody GmailReviewRequestDto request) throws KarthiException;
+
+	@PostMapping(WealthConstants.GMAIL_AUTO_SAVE)
+	ResponseEntity<ApiResponse<GmailStatusDto, Void>> autoSave(@RequestHeader(WealthConstants.HEADER_AUTHORIZATION) String authorization,
+			@RequestBody GmailAutoSaveRequestDto request) throws KarthiException;
 
 	@PostMapping(WealthConstants.GMAIL_STATEMENT_SAVE)
 	ResponseEntity<ApiResponse<GmailStatusDto, Void>> statementSave(@RequestHeader(WealthConstants.HEADER_AUTHORIZATION) String authorization,

@@ -75,6 +75,33 @@ class EnvironmentControllerTest {
 		verify(feign, times(1)).environmentJobsUpdate(any(), any(), any());
 	}
 
+	private com.wealth.common.model.dto.admin.GmailJobSettingsDto gmailJobs(java.util.List<Integer> minutes) {
+		com.wealth.common.model.dto.admin.GmailJobSettingsDto r = new com.wealth.common.model.dto.admin.GmailJobSettingsDto();
+		r.setEnabled(true);
+		r.setDefaultMinutes(15);
+		r.setMinutes(minutes);
+		return r;
+	}
+
+	@Test
+	void theGmailJobSettingsAreForwardedWithTheTokenAndAnUnusableBodyIsRefusedAtTheEdge() {
+		ApiResponse<com.wealth.common.model.dto.admin.GmailJobSettingsDto, Void> body = new ApiResponse<>();
+		com.wealth.common.model.dto.admin.GmailJobSettingsDto ok = gmailJobs(java.util.List.of(15, 30));
+		when(feign.environmentGmailJobsGet("Bearer t", "203.0.113.5")).thenReturn(ResponseEntity.ok(body));
+		when(feign.environmentGmailJobsUpdate("Bearer t", "203.0.113.5", ok)).thenReturn(ResponseEntity.ok(body));
+		when(feign.environmentGmailJobsReset("Bearer t", "203.0.113.5")).thenReturn(ResponseEntity.status(HttpStatus.ACCEPTED).body(body));
+
+		assertEquals(body, controller.gmailJobsGet("Bearer t").getBody());
+		assertEquals(body, controller.gmailJobsUpdate("Bearer t", ok).getBody());
+		assertEquals(HttpStatus.ACCEPTED, controller.gmailJobsReset("Bearer t").getStatusCode());
+
+		for (com.wealth.common.model.dto.admin.GmailJobSettingsDto bad : java.util.Arrays.asList(null, gmailJobs(null), gmailJobs(java.util.List.of()), gmailJobs(java.util.Arrays.asList(5, null)),
+				gmailJobs(java.util.List.of(1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11)))) {
+			assertEquals(BaseError.INVALID_REQUEST, assertThrows(KarthiException.class, () -> controller.gmailJobsUpdate("Bearer t", bad)).getMessage());
+		}
+		verify(feign, times(1)).environmentGmailJobsUpdate(any(), any(), any());
+	}
+
 	@Test
 	void readsAndResetsForwardTheTokenAndTheCallerIp() {
 		ApiResponse<ConnectionDto, Void> body = new ApiResponse<>();
