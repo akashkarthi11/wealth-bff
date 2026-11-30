@@ -45,6 +45,29 @@ public final class AccountsValidator {
 		}
 	}
 
+	// Edge check only: an id, and each day (when sent) from 1 to 31. The BSS checks that the account is the caller's card or loan.
+	public static void validateBilling(com.wealth.common.model.dto.account.AccountBillingRequestDto request) {
+		if (request == null || request.getAccountId() == null || !UUID.matcher(request.getAccountId()).matches() || outside(request.getBillDay()) || outside(request.getDueDay())) {
+			throw new KarthiException(BaseError.INVALID_REQUEST);
+		}
+	}
+
+	// Edge check only: an id, and each amount (when sent) from 0 up to the largest the screen takes. The BSS checks that the account is the caller's credit card.
+	public static void validateCard(com.wealth.common.model.dto.account.AccountCardRequestDto request) {
+		if (request == null || request.getAccountId() == null || !UUID.matcher(request.getAccountId()).matches() || badAmount(request.getCreditLimit()) || badAmount(request.getBilledAmount())
+				|| badAmount(request.getUnbilledAmount())) {
+			throw new KarthiException(BaseError.INVALID_REQUEST);
+		}
+	}
+
+	private static boolean badAmount(java.math.BigDecimal amount) {
+		return amount != null && (amount.signum() < 0 || amount.compareTo(java.math.BigDecimal.valueOf(WealthConstants.CARD_AMOUNT_MAX)) > 0);
+	}
+
+	private static boolean outside(Integer day) {
+		return day != null && (day < 1 || day > WealthConstants.BILLING_DAY_MAX);
+	}
+
 	public static void validateFdTerms(FdTermsRequestDto request) {
 		if (request == null || request.getFdTerms() == null || request.getAccountId() == null || !UUID.matcher(request.getAccountId()).matches()) {
 			throw new KarthiException(BaseError.INVALID_REQUEST);

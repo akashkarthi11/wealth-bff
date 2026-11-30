@@ -62,6 +62,20 @@ public class AccountsController extends WealthBaseController implements IfAccoun
 	}
 
 	@Override
+	public ResponseEntity<ApiResponse<AccountDto, Void>> updateCard(String authorization, com.wealth.common.model.dto.account.AccountCardRequestDto request) throws KarthiException {
+		LOGGER.info("Entering updateCard BFF");
+		AccountsValidator.validateCard(request);
+		return handleResponse(feignClient.accountsUpdateCard(authorization, RequestHeaderUtil.getIp(), request));
+	}
+
+	@Override
+	public ResponseEntity<ApiResponse<AccountDto, Void>> updateBilling(String authorization, com.wealth.common.model.dto.account.AccountBillingRequestDto request) throws KarthiException {
+		LOGGER.info("Entering updateBilling BFF");
+		AccountsValidator.validateBilling(request);
+		return handleResponse(feignClient.accountsUpdateBilling(authorization, RequestHeaderUtil.getIp(), request));
+	}
+
+	@Override
 	public ResponseEntity<ApiResponse<AccountDto, Void>> updateFdTerms(String authorization, FdTermsRequestDto request) throws KarthiException {
 		LOGGER.info("Entering updateFdTerms BFF");
 		AccountsValidator.validateFdTerms(request);

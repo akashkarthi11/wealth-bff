@@ -152,6 +152,10 @@ public final class WealthConstants {
 	public static final String ACCOUNTS_CREATE = "/create";
 	public static final String ACCOUNTS_BALANCE_RECORD = "/balances/record";
 	public static final String ACCOUNTS_FD_TERMS_UPDATE = "/fd-terms/update";
+	public static final String ACCOUNTS_BILLING_UPDATE = "/billing/update";
+	public static final int BILLING_DAY_MAX = 31;
+	public static final String ACCOUNTS_CARD_UPDATE = "/card/update";
+	public static final long CARD_AMOUNT_MAX = 10_000_000_000L;
 	public static final int BALANCE_STATUS_MAX_LENGTH = 30;
 	public static final int BALANCE_NOTE_MAX_LENGTH = 300;
 	public static final int ACCOUNT_TEXT_MAX_LENGTH = 80;

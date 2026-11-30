@@ -45,6 +45,16 @@ public interface IfAccountsContract {
 			@RequestHeader(WealthConstants.HEADER_AUTHORIZATION) String authorization, @RequestBody BalanceRecordRequestDto request)
 			throws KarthiException;
 
+	@PostMapping(WealthConstants.ACCOUNTS_CARD_UPDATE)
+	ResponseEntity<ApiResponse<AccountDto, Void>> updateCard(
+			@RequestHeader(WealthConstants.HEADER_AUTHORIZATION) String authorization, @RequestBody com.wealth.common.model.dto.account.AccountCardRequestDto request)
+			throws KarthiException;
+
+	@PostMapping(WealthConstants.ACCOUNTS_BILLING_UPDATE)
+	ResponseEntity<ApiResponse<AccountDto, Void>> updateBilling(
+			@RequestHeader(WealthConstants.HEADER_AUTHORIZATION) String authorization, @RequestBody com.wealth.common.model.dto.account.AccountBillingRequestDto request)
+			throws KarthiException;
+
 	@PostMapping(WealthConstants.ACCOUNTS_FD_TERMS_UPDATE)
 	ResponseEntity<ApiResponse<AccountDto, Void>> updateFdTerms(
 			@RequestHeader(WealthConstants.HEADER_AUTHORIZATION) String authorization, @RequestBody FdTermsRequestDto request)

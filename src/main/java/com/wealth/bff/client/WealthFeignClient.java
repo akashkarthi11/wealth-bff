@@ -827,6 +827,18 @@ public interface WealthFeignClient {
 			@RequestHeader(value = WealthConstants.HEADER_FORWARDED_FOR, required = false) String ip,
 			@RequestBody BalanceRecordRequestDto request);
 
+	@PostMapping(WealthConstants.BSS_ACCOUNTS_BASE + WealthConstants.ACCOUNTS_CARD_UPDATE)
+	ResponseEntity<ApiResponse<AccountDto, Void>> accountsUpdateCard(
+			@RequestHeader(WealthConstants.HEADER_AUTHORIZATION) String authorization,
+			@RequestHeader(value = WealthConstants.HEADER_FORWARDED_FOR, required = false) String ip,
+			@RequestBody com.wealth.common.model.dto.account.AccountCardRequestDto request);
+
+	@PostMapping(WealthConstants.BSS_ACCOUNTS_BASE + WealthConstants.ACCOUNTS_BILLING_UPDATE)
+	ResponseEntity<ApiResponse<AccountDto, Void>> accountsUpdateBilling(
+			@RequestHeader(WealthConstants.HEADER_AUTHORIZATION) String authorization,
+			@RequestHeader(value = WealthConstants.HEADER_FORWARDED_FOR, required = false) String ip,
+			@RequestBody com.wealth.common.model.dto.account.AccountBillingRequestDto request);
+
 	@PostMapping(WealthConstants.BSS_ACCOUNTS_BASE + WealthConstants.ACCOUNTS_FD_TERMS_UPDATE)
 	ResponseEntity<ApiResponse<AccountDto, Void>> accountsUpdateFdTerms(
 			@RequestHeader(WealthConstants.HEADER_AUTHORIZATION) String authorization,
