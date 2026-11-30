@@ -50,6 +50,7 @@ import com.wealth.common.model.dto.admin.BrokerHistoryResultDto;
 import com.wealth.common.model.dto.admin.BrokerUserSaveRequestDto;
 import com.wealth.common.model.dto.admin.BrokerUserStatusDto;
 import com.wealth.common.model.dto.admin.IndstocksSaveRequestDto;
+import com.wealth.common.model.dto.admin.JobSettingsDto;
 import com.wealth.common.model.dto.admin.IndstocksStatusDto;
 import com.wealth.common.model.dto.admin.GmailStatementResultDto;
 import com.wealth.common.model.dto.admin.StatementHistoryDto;
@@ -209,6 +210,21 @@ public interface WealthFeignClient {
 			@RequestHeader(WealthConstants.HEADER_AUTHORIZATION) String authorization,
 			@RequestHeader(value = WealthConstants.HEADER_FORWARDED_FOR, required = false) String ip, @RequestBody ConnectionRequestDto request);
 
+	@PostMapping(WealthConstants.BSS_ENVIRONMENT_BASE + WealthConstants.ENV_JOBS_GET)
+	ResponseEntity<ApiResponse<JobSettingsDto, Void>> environmentJobsGet(
+			@RequestHeader(WealthConstants.HEADER_AUTHORIZATION) String authorization,
+			@RequestHeader(value = WealthConstants.HEADER_FORWARDED_FOR, required = false) String ip);
+
+	@PostMapping(WealthConstants.BSS_ENVIRONMENT_BASE + WealthConstants.ENV_JOBS_UPDATE)
+	ResponseEntity<ApiResponse<JobSettingsDto, Void>> environmentJobsUpdate(
+			@RequestHeader(WealthConstants.HEADER_AUTHORIZATION) String authorization,
+			@RequestHeader(value = WealthConstants.HEADER_FORWARDED_FOR, required = false) String ip, @RequestBody JobSettingsDto request);
+
+	@PostMapping(WealthConstants.BSS_ENVIRONMENT_BASE + WealthConstants.ENV_JOBS_RESET)
+	ResponseEntity<ApiResponse<JobSettingsDto, Void>> environmentJobsReset(
+			@RequestHeader(WealthConstants.HEADER_AUTHORIZATION) String authorization,
+			@RequestHeader(value = WealthConstants.HEADER_FORWARDED_FOR, required = false) String ip);
+
 	@PostMapping(WealthConstants.BSS_ENVIRONMENT_BASE + WealthConstants.ENV_SIGNUP_GET)
 	ResponseEntity<ApiResponse<ConnectionDto, Void>> environmentSignupGet(
 			@RequestHeader(WealthConstants.HEADER_AUTHORIZATION) String authorization,
@@ -238,6 +254,11 @@ public interface WealthFeignClient {
 	@PostMapping(WealthConstants.BSS_INTERNAL_USAGE_BASE + WealthConstants.INTERNAL_USAGE_RECORD)
 	ResponseEntity<ApiResponse<Integer, Void>> internalUsageRecord(
 			@RequestHeader(value = WealthConstants.HEADER_SERVICE_KEY, required = false) String serviceKey, @RequestBody UsageBatchDto batch);
+
+	// Service to service: the BFF's once-a-minute tick for the Angel One fetch (shared service key, no user token). Returns how many users were fetched.
+	@PostMapping(WealthConstants.BSS_INTERNAL_BROKER_BASE + WealthConstants.INTERNAL_BROKER_SYNC_DUE)
+	ResponseEntity<ApiResponse<Integer, Void>> internalBrokerSyncDue(
+			@RequestHeader(value = WealthConstants.HEADER_SERVICE_KEY, required = false) String serviceKey);
 
 	@PostMapping(WealthConstants.BSS_ADMIN_BASE + WealthConstants.ROLES_CREATE)
 	ResponseEntity<ApiResponse<RoleDto, Void>> adminCreateRole(
@@ -486,11 +507,6 @@ public interface WealthFeignClient {
 			@RequestHeader(value = WealthConstants.HEADER_FORWARDED_FOR, required = false) String ip,
 			@RequestBody HoldingSaveRequestDto request);
 
-	@PostMapping(WealthConstants.BSS_INVESTMENTS_BASE + WealthConstants.INVESTMENTS_PRICE_HISTORY)
-	ResponseEntity<ApiResponse<PriceHistoryDto, Void>> investmentsPriceHistory(
-			@RequestHeader(WealthConstants.HEADER_AUTHORIZATION) String authorization,
-			@RequestHeader(value = WealthConstants.HEADER_FORWARDED_FOR, required = false) String ip);
-
 	@PostMapping(WealthConstants.BSS_EVIDENCE_BASE + WealthConstants.EVIDENCE_COLLECT)
 	ResponseEntity<ApiResponse<com.wealth.common.model.dto.advisor.EvidenceRunDto, Void>> evidenceCollect(
 			@RequestHeader(WealthConstants.HEADER_AUTHORIZATION) String authorization,
@@ -503,6 +519,11 @@ public interface WealthFeignClient {
 
 	@PostMapping(WealthConstants.BSS_EVIDENCE_BASE + WealthConstants.EVIDENCE_LIST)
 	ResponseEntity<ApiResponse<com.wealth.common.model.dto.advisor.EvidenceDto, Void>> evidenceList(
+			@RequestHeader(WealthConstants.HEADER_AUTHORIZATION) String authorization,
+			@RequestHeader(value = WealthConstants.HEADER_FORWARDED_FOR, required = false) String ip);
+
+	@PostMapping(WealthConstants.BSS_INVESTMENTS_BASE + WealthConstants.INVESTMENTS_PRICE_HISTORY)
+	ResponseEntity<ApiResponse<PriceHistoryDto, Void>> investmentsPriceHistory(
 			@RequestHeader(WealthConstants.HEADER_AUTHORIZATION) String authorization,
 			@RequestHeader(value = WealthConstants.HEADER_FORWARDED_FOR, required = false) String ip);
 

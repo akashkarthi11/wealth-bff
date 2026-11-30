@@ -46,6 +46,35 @@ class EnvironmentControllerTest {
 		return r;
 	}
 
+	private com.wealth.common.model.dto.admin.JobSettingsDto jobs(java.util.List<Integer> minutes) {
+		com.wealth.common.model.dto.admin.JobSettingsDto r = new com.wealth.common.model.dto.admin.JobSettingsDto();
+		r.setEnabled(true);
+		r.setDefaultMinutes(10);
+		r.setMinutes(minutes);
+		r.setHolidayRuns(3);
+		r.setHolidayMinutes(30);
+		return r;
+	}
+
+	@Test
+	void theJobSettingsAreForwardedWithTheTokenAndAnUnusableBodyIsRefusedAtTheEdge() {
+		ApiResponse<com.wealth.common.model.dto.admin.JobSettingsDto, Void> body = new ApiResponse<>();
+		com.wealth.common.model.dto.admin.JobSettingsDto ok = jobs(java.util.List.of(5, 10));
+		when(feign.environmentJobsGet("Bearer t", "203.0.113.5")).thenReturn(ResponseEntity.ok(body));
+		when(feign.environmentJobsUpdate("Bearer t", "203.0.113.5", ok)).thenReturn(ResponseEntity.ok(body));
+		when(feign.environmentJobsReset("Bearer t", "203.0.113.5")).thenReturn(ResponseEntity.status(HttpStatus.ACCEPTED).body(body));
+
+		assertEquals(body, controller.jobsGet("Bearer t").getBody());
+		assertEquals(body, controller.jobsUpdate("Bearer t", ok).getBody());
+		assertEquals(HttpStatus.ACCEPTED, controller.jobsReset("Bearer t").getStatusCode());
+
+		for (com.wealth.common.model.dto.admin.JobSettingsDto bad : java.util.Arrays.asList(null, jobs(null), jobs(java.util.List.of()), jobs(java.util.Arrays.asList(5, null)),
+				jobs(java.util.List.of(1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11)))) {
+			assertEquals(BaseError.INVALID_REQUEST, assertThrows(KarthiException.class, () -> controller.jobsUpdate("Bearer t", bad)).getMessage());
+		}
+		verify(feign, times(1)).environmentJobsUpdate(any(), any(), any());
+	}
+
 	@Test
 	void readsAndResetsForwardTheTokenAndTheCallerIp() {
 		ApiResponse<ConnectionDto, Void> body = new ApiResponse<>();

@@ -72,6 +72,10 @@ public final class WealthConstants {
 	public static final String ENV_SIGNUP_UPDATE = "/signup/update";
 	public static final String ENV_SIGNUP_CLOSE = "/signup/close";
 	public static final String ENV_SIGNUP_RESET = "/signup/reset";
+	public static final String ENV_JOBS_GET = "/jobs/get";
+	public static final String ENV_JOBS_UPDATE = "/jobs/update";
+	public static final String ENV_JOBS_RESET = "/jobs/reset";
+	public static final int JOB_MINUTES_LIST_MAX = 10;
 	public static final String MENUS_BASE = API_BASE + "/menus";
 	public static final String BSS_MENUS_BASE = "/wealth-service/api/v1/menus";
 	public static final String MENUS_LIST = "/list";
@@ -81,6 +85,11 @@ public final class WealthConstants {
 	public static final int API_USAGE_DAYS_MAX = 30;
 	public static final String BSS_INTERNAL_USAGE_BASE = "/wealth-service/api/v1/internal/usage";
 	public static final String INTERNAL_USAGE_RECORD = "/record";
+	public static final String BSS_INTERNAL_BROKER_BASE = "/wealth-service/api/v1/internal/broker";
+	public static final String INTERNAL_BROKER_SYNC_DUE = "/sync-due";
+	// Once a minute (after the last call ends) the BFF asks the BSS to fetch the Angel One users who are due; the BSS decides who, and when the market is open.
+	public static final long BROKER_TICK_MILLIS = 60_000;
+	public static final long BROKER_TICK_FIRST_DELAY_MILLIS = 30_000;
 	// The BFF reports its API usage to the BSS every 15 seconds: at most 500 names per report (the BSS refuses more), 2,000 names held while the BSS is away.
 	public static final long USAGE_REPORT_MILLIS = 15_000;
 	public static final int USAGE_REPORT_NAMES_MAX = 500;
@@ -137,16 +146,16 @@ public final class WealthConstants {
 	public static final String INVESTMENTS_LIST = "/list";
 	public static final String INVESTMENTS_REFRESH = "/refresh";
 	public static final String INVESTMENTS_PRICE_HISTORY = "/price-history";
-	public static final String TRANSACTIONS_BASE = API_BASE + "/transactions";
-	public static final String BSS_TRANSACTIONS_BASE = "/wealth-service/api/v1/transactions";
-	public static final String TRANSACTIONS_LIST = "/list";
-	public static final String TRANSACTIONS_REFRESH = "/refresh";
-	public static final String TRANSACTIONS_SUMMARY = "/summary";
 	public static final String EVIDENCE_BASE = API_BASE + "/advisor/evidence";
 	public static final String BSS_EVIDENCE_BASE = "/wealth-service/api/v1/advisor/evidence";
 	public static final String EVIDENCE_COLLECT = "/collect";
 	public static final String EVIDENCE_STATUS = "/status";
 	public static final String EVIDENCE_LIST = "/list";
+	public static final String TRANSACTIONS_BASE = API_BASE + "/transactions";
+	public static final String BSS_TRANSACTIONS_BASE = "/wealth-service/api/v1/transactions";
+	public static final String TRANSACTIONS_LIST = "/list";
+	public static final String TRANSACTIONS_REFRESH = "/refresh";
+	public static final String TRANSACTIONS_SUMMARY = "/summary";
 	public static final String TRANSACTIONS_CREATE = "/create";
 	public static final String TRANSACTIONS_DELETE = "/delete";
 	public static final String TRANSACTIONS_WORKFLOW_LIST = "/workflow/list";

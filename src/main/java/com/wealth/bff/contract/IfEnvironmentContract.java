@@ -11,6 +11,7 @@ import com.wealth.common.generic.ApiResponse;
 import com.wealth.common.generic.KarthiException;
 import com.wealth.common.model.dto.admin.ConnectionDto;
 import com.wealth.common.model.dto.admin.ConnectionRequestDto;
+import com.wealth.common.model.dto.admin.JobSettingsDto;
 
 // Environment settings (Redis and Kafka addresses). Admin only, decided in the BSS, which owns both.
 @RequestMapping(WealthConstants.ENVIRONMENT_BASE)
@@ -69,6 +70,19 @@ public interface IfEnvironmentContract {
 	@PostMapping(WealthConstants.ENV_ADDRESS_SAVE)
 	ResponseEntity<ApiResponse<ConnectionDto, Void>> addressSave(@RequestHeader(WealthConstants.HEADER_AUTHORIZATION) String authorization,
 			@RequestBody ConnectionRequestDto request) throws KarthiException;
+
+	// Admin: the Angel One fetch job settings (on or off, intervals, holiday guard). Decided and kept in the BSS.
+	@PostMapping(WealthConstants.ENV_JOBS_GET)
+	ResponseEntity<ApiResponse<JobSettingsDto, Void>> jobsGet(@RequestHeader(WealthConstants.HEADER_AUTHORIZATION) String authorization)
+			throws KarthiException;
+
+	@PostMapping(WealthConstants.ENV_JOBS_UPDATE)
+	ResponseEntity<ApiResponse<JobSettingsDto, Void>> jobsUpdate(@RequestHeader(WealthConstants.HEADER_AUTHORIZATION) String authorization,
+			@RequestBody JobSettingsDto request) throws KarthiException;
+
+	@PostMapping(WealthConstants.ENV_JOBS_RESET)
+	ResponseEntity<ApiResponse<JobSettingsDto, Void>> jobsReset(@RequestHeader(WealthConstants.HEADER_AUTHORIZATION) String authorization)
+			throws KarthiException;
 
 	// Admin: the sign-up access code. get shows the state only (never the code); update saves a new code; close stops sign-up; reset goes back to the deployed key.
 	@PostMapping(WealthConstants.ENV_SIGNUP_GET)

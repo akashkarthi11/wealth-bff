@@ -6,6 +6,7 @@ import com.wealth.bff.constants.WealthConstants;
 import com.wealth.common.generic.BaseError;
 import com.wealth.common.generic.KarthiException;
 import com.wealth.common.model.dto.admin.ConnectionRequestDto;
+import com.wealth.common.model.dto.admin.JobSettingsDto;
 
 // Edge check only: the text looks like host:port (a Kafka list may have commas and spaces) and the username and password are not too long.
 // The BSS checks the real rules and that the address answers.
@@ -39,6 +40,14 @@ public final class EnvironmentValidator {
 	public static void validateRefreshTime(ConnectionRequestDto request) {
 		if (request == null || request.getRefreshSeconds() == null) {
 			throw new KarthiException(BaseError.REFRESH_TIME_INVALID);
+		}
+	}
+
+	// The job settings: a body with a short list of intervals. The BSS decides which numbers are allowed.
+	public static void validateJobs(JobSettingsDto request) {
+		if (request == null || request.getMinutes() == null || request.getMinutes().isEmpty() || request.getMinutes().size() > WealthConstants.JOB_MINUTES_LIST_MAX
+				|| request.getMinutes().stream().anyMatch(java.util.Objects::isNull)) {
+			throw new KarthiException(BaseError.INVALID_REQUEST);
 		}
 	}
 

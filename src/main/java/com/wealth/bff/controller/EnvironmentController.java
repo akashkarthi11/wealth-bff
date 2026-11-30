@@ -11,6 +11,7 @@ import com.wealth.common.generic.KarthiException;
 import com.wealth.common.logger.KarthiLogger;
 import com.wealth.common.model.dto.admin.ConnectionDto;
 import com.wealth.common.model.dto.admin.ConnectionRequestDto;
+import com.wealth.common.model.dto.admin.JobSettingsDto;
 import com.wealth.common.utils.generic.RequestHeaderUtil;
 
 @RestController
@@ -22,6 +23,25 @@ public class EnvironmentController extends WealthBaseController implements IfEnv
 
 	public EnvironmentController(WealthFeignClient feignClient) {
 		this.feignClient = feignClient;
+	}
+
+	@Override
+	public ResponseEntity<ApiResponse<JobSettingsDto, Void>> jobsGet(String authorization) throws KarthiException {
+		LOGGER.info("Entering jobsGet BFF");
+		return handleResponse(feignClient.environmentJobsGet(authorization, RequestHeaderUtil.getIp()));
+	}
+
+	@Override
+	public ResponseEntity<ApiResponse<JobSettingsDto, Void>> jobsUpdate(String authorization, JobSettingsDto request) throws KarthiException {
+		LOGGER.info("Entering jobsUpdate BFF");
+		EnvironmentValidator.validateJobs(request);
+		return handleResponse(feignClient.environmentJobsUpdate(authorization, RequestHeaderUtil.getIp(), request));
+	}
+
+	@Override
+	public ResponseEntity<ApiResponse<JobSettingsDto, Void>> jobsReset(String authorization) throws KarthiException {
+		LOGGER.info("Entering jobsReset BFF");
+		return handleResponse(feignClient.environmentJobsReset(authorization, RequestHeaderUtil.getIp()));
 	}
 
 	@Override
