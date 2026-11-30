@@ -491,6 +491,21 @@ public interface WealthFeignClient {
 			@RequestHeader(WealthConstants.HEADER_AUTHORIZATION) String authorization,
 			@RequestHeader(value = WealthConstants.HEADER_FORWARDED_FOR, required = false) String ip);
 
+	@PostMapping(WealthConstants.BSS_EVIDENCE_BASE + WealthConstants.EVIDENCE_COLLECT)
+	ResponseEntity<ApiResponse<com.wealth.common.model.dto.advisor.EvidenceRunDto, Void>> evidenceCollect(
+			@RequestHeader(WealthConstants.HEADER_AUTHORIZATION) String authorization,
+			@RequestHeader(value = WealthConstants.HEADER_FORWARDED_FOR, required = false) String ip);
+
+	@PostMapping(WealthConstants.BSS_EVIDENCE_BASE + WealthConstants.EVIDENCE_STATUS)
+	ResponseEntity<ApiResponse<com.wealth.common.model.dto.advisor.EvidenceRunDto, Void>> evidenceStatus(
+			@RequestHeader(WealthConstants.HEADER_AUTHORIZATION) String authorization,
+			@RequestHeader(value = WealthConstants.HEADER_FORWARDED_FOR, required = false) String ip);
+
+	@PostMapping(WealthConstants.BSS_EVIDENCE_BASE + WealthConstants.EVIDENCE_LIST)
+	ResponseEntity<ApiResponse<com.wealth.common.model.dto.advisor.EvidenceDto, Void>> evidenceList(
+			@RequestHeader(WealthConstants.HEADER_AUTHORIZATION) String authorization,
+			@RequestHeader(value = WealthConstants.HEADER_FORWARDED_FOR, required = false) String ip);
+
 	@PostMapping(WealthConstants.BSS_INVESTMENTS_BASE + WealthConstants.INVESTMENTS_LIST)
 	ResponseEntity<ApiResponse<InvestmentsDto, Void>> investmentsList(
 			@RequestHeader(WealthConstants.HEADER_AUTHORIZATION) String authorization,

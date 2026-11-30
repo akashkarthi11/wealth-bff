@@ -142,6 +142,11 @@ public final class WealthConstants {
 	public static final String TRANSACTIONS_LIST = "/list";
 	public static final String TRANSACTIONS_REFRESH = "/refresh";
 	public static final String TRANSACTIONS_SUMMARY = "/summary";
+	public static final String EVIDENCE_BASE = API_BASE + "/advisor/evidence";
+	public static final String BSS_EVIDENCE_BASE = "/wealth-service/api/v1/advisor/evidence";
+	public static final String EVIDENCE_COLLECT = "/collect";
+	public static final String EVIDENCE_STATUS = "/status";
+	public static final String EVIDENCE_LIST = "/list";
 	public static final String TRANSACTIONS_CREATE = "/create";
 	public static final String TRANSACTIONS_DELETE = "/delete";
 	public static final String TRANSACTIONS_WORKFLOW_LIST = "/workflow/list";
