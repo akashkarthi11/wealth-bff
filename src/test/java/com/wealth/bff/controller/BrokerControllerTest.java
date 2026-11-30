@@ -3,6 +3,7 @@ package com.wealth.bff.controller;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.mockito.ArgumentMatchers.any;
+import static org.mockito.ArgumentMatchers.eq;
 import static org.mockito.Mockito.mock;
 import static org.mockito.Mockito.never;
 import static org.mockito.Mockito.verify;
@@ -15,6 +16,7 @@ import org.springframework.http.ResponseEntity;
 import com.wealth.bff.client.WealthFeignClient;
 import com.wealth.common.generic.ApiResponse;
 import com.wealth.common.generic.KarthiException;
+import com.wealth.common.model.dto.admin.BrokerHistoryResultDto;
 import com.wealth.common.model.dto.admin.BrokerUserSaveRequestDto;
 import com.wealth.common.model.dto.admin.BrokerUserStatusDto;
 
@@ -41,6 +43,13 @@ class BrokerControllerTest {
 		assertEquals(status, controller.status("Bearer t").getBody());
 		assertEquals(status, controller.test("Bearer t").getBody());
 		assertEquals(status, controller.fetch("Bearer t").getBody());
+		ApiResponse<BrokerHistoryResultDto, Void> history = new ApiResponse<>();
+		when(feign.brokerHistory(any(), any())).thenReturn(ResponseEntity.ok(history));
+		assertEquals(history, controller.history("Bearer t").getBody());
+		verify(feign).brokerHistory(eq("Bearer t"), any());
+		when(feign.brokerHistoryStatus(any(), any())).thenReturn(ResponseEntity.ok(history));
+		assertEquals(history, controller.historyStatus("Bearer t").getBody());
+		verify(feign).brokerHistoryStatus(eq("Bearer t"), any());
 		controller.remove("Bearer t");
 
 		BrokerUserSaveRequestDto login = new BrokerUserSaveRequestDto();

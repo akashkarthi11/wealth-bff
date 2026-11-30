@@ -9,6 +9,7 @@ import com.wealth.bff.validator.BrokerValidator;
 import com.wealth.common.generic.ApiResponse;
 import com.wealth.common.generic.KarthiException;
 import com.wealth.common.logger.KarthiLogger;
+import com.wealth.common.model.dto.admin.BrokerHistoryResultDto;
 import com.wealth.common.model.dto.admin.BrokerUserSaveRequestDto;
 import com.wealth.common.model.dto.admin.BrokerUserStatusDto;
 import com.wealth.common.utils.generic.RequestHeaderUtil;
@@ -47,6 +48,18 @@ public class BrokerController extends WealthBaseController implements IfBrokerCo
 	public ResponseEntity<ApiResponse<BrokerUserStatusDto, Void>> fetch(String authorization) throws KarthiException {
 		LOGGER.info("Entering broker fetch BFF");
 		return handleResponse(feignClient.brokerFetch(authorization, RequestHeaderUtil.getIp()));
+	}
+
+	@Override
+	public ResponseEntity<ApiResponse<BrokerHistoryResultDto, Void>> historyStatus(String authorization) throws KarthiException {
+		LOGGER.info("Entering broker history status BFF");
+		return handleResponse(feignClient.brokerHistoryStatus(authorization, RequestHeaderUtil.getIp()));
+	}
+
+	@Override
+	public ResponseEntity<ApiResponse<BrokerHistoryResultDto, Void>> history(String authorization) throws KarthiException {
+		LOGGER.info("Entering broker history BFF");
+		return handleResponse(feignClient.brokerHistory(authorization, RequestHeaderUtil.getIp()));
 	}
 
 	@Override

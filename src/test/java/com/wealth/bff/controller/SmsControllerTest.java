@@ -19,6 +19,7 @@ import com.wealth.bff.client.WealthFeignClient;
 import com.wealth.common.generic.ApiResponse;
 import com.wealth.common.generic.BaseError;
 import com.wealth.common.generic.KarthiException;
+import com.wealth.common.model.dto.IdRequestDto;
 import com.wealth.common.model.dto.sms.SmsDeviceCreateRequestDto;
 import com.wealth.common.model.dto.sms.SmsMessageDto;
 import com.wealth.common.model.dto.sms.SmsPushRequestDto;
@@ -27,6 +28,7 @@ import com.wealth.common.model.dto.sms.SmsBankDto;
 import com.wealth.common.model.dto.sms.SmsSenderAddRequestDto;
 import com.wealth.common.model.dto.sms.SmsSenderDecideRequestDto;
 import com.wealth.common.model.dto.sms.SmsSenderDto;
+import com.wealth.common.model.dto.sms.SmsSenderUpdateRequestDto;
 import com.wealth.common.model.dto.sms.SmsSuggestRequestDto;
 import com.wealth.common.model.dto.sms.SmsTokenRequestDto;
 import com.wealth.common.utils.generic.RequestHeaderUtil;
@@ -113,6 +115,33 @@ class SmsControllerTest {
 		decide.setId("short");
 		assertEquals(BaseError.SMS_SENDER_NOT_FOUND, assertThrows(KarthiException.class, () -> controller.decideSender("Bearer t", decide)).getMessage());
 		verify(feign, never()).smsSendersDecide(any(), any(), any());
+	}
+
+	@Test
+	void anEditAndARemoveAreCheckedAtTheEdge() {
+		WealthFeignClient feign = mock(WealthFeignClient.class);
+		RequestHeaderUtil.setIp("203.0.113.5");
+		SmsController controller = new SmsController(feign);
+		SmsSenderUpdateRequestDto edit = new SmsSenderUpdateRequestDto();
+		edit.setId("81111111-1111-4111-8111-111111111111");
+		edit.setBank("Kotak");
+		edit.setSender("KOTAKM");
+		ApiResponse<SmsSenderDto, Void> edited = new ApiResponse<>();
+		when(feign.smsSendersUpdate("Bearer t", "203.0.113.5", edit)).thenReturn(ResponseEntity.ok(edited));
+		assertEquals(edited, controller.updateSender("Bearer t", edit).getBody());
+		edit.setSender("x".repeat(21));
+		assertEquals(BaseError.SMS_SENDER_INVALID, assertThrows(KarthiException.class, () -> controller.updateSender("Bearer t", edit)).getMessage());
+		edit.setId("short");
+		assertEquals(BaseError.SMS_SENDER_NOT_FOUND, assertThrows(KarthiException.class, () -> controller.updateSender("Bearer t", edit)).getMessage());
+
+		IdRequestDto remove = new IdRequestDto();
+		remove.setId("81111111-1111-4111-8111-111111111111");
+		ApiResponse<Void, Void> removed = new ApiResponse<>();
+		when(feign.smsSendersDelete("Bearer t", "203.0.113.5", remove)).thenReturn(ResponseEntity.ok(removed));
+		assertEquals(removed, controller.deleteSender("Bearer t", remove).getBody());
+		remove.setId("short");
+		assertEquals(BaseError.SMS_SENDER_NOT_FOUND, assertThrows(KarthiException.class, () -> controller.deleteSender("Bearer t", remove)).getMessage());
+		verify(feign).smsSendersDelete("Bearer t", "203.0.113.5", remove);
 	}
 
 	@Test

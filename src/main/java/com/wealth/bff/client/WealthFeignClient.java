@@ -45,6 +45,7 @@ import com.wealth.common.model.dto.admin.GmailSyncStatusDto;
 import com.wealth.common.model.dto.admin.GmailFinishRequestDto;
 import com.wealth.common.model.dto.admin.GmailPendingItemDto;
 import com.wealth.common.model.dto.admin.GmailReviewRequestDto;
+import com.wealth.common.model.dto.admin.BrokerHistoryResultDto;
 import com.wealth.common.model.dto.admin.BrokerUserSaveRequestDto;
 import com.wealth.common.model.dto.admin.BrokerUserStatusDto;
 import com.wealth.common.model.dto.admin.IndstocksSaveRequestDto;
@@ -418,6 +419,16 @@ public interface WealthFeignClient {
 			@RequestHeader(WealthConstants.HEADER_AUTHORIZATION) String authorization,
 			@RequestHeader(value = WealthConstants.HEADER_FORWARDED_FOR, required = false) String ip);
 
+	@PostMapping(WealthConstants.BSS_BROKER_BASE + WealthConstants.BROKER_HISTORY_STATUS)
+	ResponseEntity<ApiResponse<BrokerHistoryResultDto, Void>> brokerHistoryStatus(
+			@RequestHeader(WealthConstants.HEADER_AUTHORIZATION) String authorization,
+			@RequestHeader(value = WealthConstants.HEADER_FORWARDED_FOR, required = false) String ip);
+
+	@PostMapping(WealthConstants.BSS_BROKER_BASE + WealthConstants.BROKER_HISTORY)
+	ResponseEntity<ApiResponse<BrokerHistoryResultDto, Void>> brokerHistory(
+			@RequestHeader(WealthConstants.HEADER_AUTHORIZATION) String authorization,
+			@RequestHeader(value = WealthConstants.HEADER_FORWARDED_FOR, required = false) String ip);
+
 	@PostMapping(WealthConstants.BSS_BROKER_BASE + WealthConstants.BROKER_REMOVE)
 	ResponseEntity<ApiResponse<Boolean, Void>> brokerRemove(
 			@RequestHeader(WealthConstants.HEADER_AUTHORIZATION) String authorization,
@@ -628,6 +639,18 @@ public interface WealthFeignClient {
 			@RequestHeader(WealthConstants.HEADER_AUTHORIZATION) String authorization,
 			@RequestHeader(value = WealthConstants.HEADER_FORWARDED_FOR, required = false) String ip,
 			@RequestBody com.wealth.common.model.dto.sms.SmsSenderAddRequestDto request);
+
+	@PostMapping(WealthConstants.BSS_SMS_SENDERS_UPDATE)
+	ResponseEntity<ApiResponse<com.wealth.common.model.dto.sms.SmsSenderDto, Void>> smsSendersUpdate(
+			@RequestHeader(WealthConstants.HEADER_AUTHORIZATION) String authorization,
+			@RequestHeader(value = WealthConstants.HEADER_FORWARDED_FOR, required = false) String ip,
+			@RequestBody com.wealth.common.model.dto.sms.SmsSenderUpdateRequestDto request);
+
+	@PostMapping(WealthConstants.BSS_SMS_SENDERS_DELETE)
+	ResponseEntity<ApiResponse<Void, Void>> smsSendersDelete(
+			@RequestHeader(WealthConstants.HEADER_AUTHORIZATION) String authorization,
+			@RequestHeader(value = WealthConstants.HEADER_FORWARDED_FOR, required = false) String ip,
+			@RequestBody com.wealth.common.model.dto.IdRequestDto request);
 
 	@PostMapping(WealthConstants.BSS_ACCOUNTS_BASE + WealthConstants.ACCOUNTS_CREATE)
 	ResponseEntity<ApiResponse<AccountDto, Void>> accountsCreate(

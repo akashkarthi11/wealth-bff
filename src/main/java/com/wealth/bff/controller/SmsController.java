@@ -22,6 +22,7 @@ import com.wealth.common.model.dto.sms.SmsBankDto;
 import com.wealth.common.model.dto.sms.SmsSenderAddRequestDto;
 import com.wealth.common.model.dto.sms.SmsSenderDecideRequestDto;
 import com.wealth.common.model.dto.sms.SmsSenderDto;
+import com.wealth.common.model.dto.sms.SmsSenderUpdateRequestDto;
 import com.wealth.common.model.dto.sms.SmsSuggestRequestDto;
 import com.wealth.common.model.dto.sms.SmsTokenRequestDto;
 import com.wealth.common.utils.generic.RequestHeaderUtil;
@@ -99,5 +100,24 @@ public class SmsController extends WealthBaseController implements IfSmsContract
 		LOGGER.info("Entering sms senders add BFF");
 		SmsValidator.validateSender(request == null ? null : request.getBank(), request == null ? null : request.getSender());
 		return handleResponse(feignClient.smsSendersAdd(authorization, RequestHeaderUtil.getIp(), request));
+	}
+
+	@Override
+	public ResponseEntity<ApiResponse<SmsSenderDto, Void>> updateSender(String authorization, SmsSenderUpdateRequestDto request) throws KarthiException {
+		LOGGER.info("Entering sms senders update BFF");
+		if (request == null || request.getId() == null || request.getId().length() != WealthConstants.USAGE_USER_ID_LENGTH) {
+			throw new KarthiException(BaseError.SMS_SENDER_NOT_FOUND);
+		}
+		SmsValidator.validateSender(request.getBank(), request.getSender());
+		return handleResponse(feignClient.smsSendersUpdate(authorization, RequestHeaderUtil.getIp(), request));
+	}
+
+	@Override
+	public ResponseEntity<ApiResponse<Void, Void>> deleteSender(String authorization, IdRequestDto request) throws KarthiException {
+		LOGGER.info("Entering sms senders delete BFF");
+		if (request == null || request.getId() == null || request.getId().length() != WealthConstants.USAGE_USER_ID_LENGTH) {
+			throw new KarthiException(BaseError.SMS_SENDER_NOT_FOUND);
+		}
+		return handleResponse(feignClient.smsSendersDelete(authorization, RequestHeaderUtil.getIp(), request));
 	}
 }
