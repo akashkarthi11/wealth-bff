@@ -15,6 +15,11 @@ import com.wealth.common.model.dto.sms.SmsDeviceCreateRequestDto;
 import com.wealth.common.model.dto.sms.SmsDeviceDto;
 import com.wealth.common.model.dto.sms.SmsPushRequestDto;
 import com.wealth.common.model.dto.sms.SmsPushResultDto;
+import com.wealth.common.model.dto.sms.SmsBankDto;
+import com.wealth.common.model.dto.sms.SmsSenderAddRequestDto;
+import com.wealth.common.model.dto.sms.SmsSenderDecideRequestDto;
+import com.wealth.common.model.dto.sms.SmsSenderDto;
+import com.wealth.common.model.dto.sms.SmsSuggestRequestDto;
 import com.wealth.common.model.dto.sms.SmsTokenRequestDto;
 
 // The device calls need a sign-in. The push is public (the interceptor lets the /sms-ingest prefix through): the phone's token is in the body, never in an address.
@@ -34,5 +39,19 @@ public interface IfSmsContract {
 	ResponseEntity<ApiResponse<SmsPushResultDto, Void>> push(@RequestBody SmsPushRequestDto request) throws KarthiException;
 
 	@PostMapping(WealthConstants.SMS_BANKS)
-	ResponseEntity<ApiResponse<List<String>, Void>> banks(@RequestBody SmsTokenRequestDto request) throws KarthiException;
+	ResponseEntity<ApiResponse<List<SmsBankDto>, Void>> banks(@RequestBody SmsTokenRequestDto request) throws KarthiException;
+
+	@PostMapping(WealthConstants.SMS_SUGGEST)
+	ResponseEntity<ApiResponse<SmsBankDto, Void>> suggest(@RequestBody SmsSuggestRequestDto request) throws KarthiException;
+
+	@PostMapping(WealthConstants.SMS_SENDERS_LIST)
+	ResponseEntity<ApiResponse<List<SmsSenderDto>, Void>> listSenders(@RequestHeader(WealthConstants.HEADER_AUTHORIZATION) String authorization) throws KarthiException;
+
+	@PostMapping(WealthConstants.SMS_SENDERS_DECIDE)
+	ResponseEntity<ApiResponse<SmsSenderDto, Void>> decideSender(@RequestHeader(WealthConstants.HEADER_AUTHORIZATION) String authorization, @RequestBody SmsSenderDecideRequestDto request)
+			throws KarthiException;
+
+	@PostMapping(WealthConstants.SMS_SENDERS_ADD)
+	ResponseEntity<ApiResponse<SmsSenderDto, Void>> addSender(@RequestHeader(WealthConstants.HEADER_AUTHORIZATION) String authorization, @RequestBody SmsSenderAddRequestDto request)
+			throws KarthiException;
 }

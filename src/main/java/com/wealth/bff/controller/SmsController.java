@@ -16,6 +16,13 @@ import com.wealth.common.model.dto.sms.SmsDeviceCreateRequestDto;
 import com.wealth.common.model.dto.sms.SmsDeviceDto;
 import com.wealth.common.model.dto.sms.SmsPushRequestDto;
 import com.wealth.common.model.dto.sms.SmsPushResultDto;
+import com.wealth.bff.constants.WealthConstants;
+import com.wealth.common.generic.BaseError;
+import com.wealth.common.model.dto.sms.SmsBankDto;
+import com.wealth.common.model.dto.sms.SmsSenderAddRequestDto;
+import com.wealth.common.model.dto.sms.SmsSenderDecideRequestDto;
+import com.wealth.common.model.dto.sms.SmsSenderDto;
+import com.wealth.common.model.dto.sms.SmsSuggestRequestDto;
 import com.wealth.common.model.dto.sms.SmsTokenRequestDto;
 import com.wealth.common.utils.generic.RequestHeaderUtil;
 
@@ -58,9 +65,39 @@ public class SmsController extends WealthBaseController implements IfSmsContract
 	}
 
 	@Override
-	public ResponseEntity<ApiResponse<List<String>, Void>> banks(SmsTokenRequestDto request) throws KarthiException {
+	public ResponseEntity<ApiResponse<List<SmsBankDto>, Void>> banks(SmsTokenRequestDto request) throws KarthiException {
 		LOGGER.info("Entering sms banks BFF");
 		SmsValidator.validateToken(request == null ? null : request.getToken());
 		return handleResponse(feignClient.smsBanks(RequestHeaderUtil.getIp(), request));
+	}
+
+	@Override
+	public ResponseEntity<ApiResponse<SmsBankDto, Void>> suggest(SmsSuggestRequestDto request) throws KarthiException {
+		LOGGER.info("Entering sms suggest BFF");
+		SmsValidator.validateToken(request == null ? null : request.getToken());
+		SmsValidator.validateSender(request.getBank(), request.getSender());
+		return handleResponse(feignClient.smsSuggest(RequestHeaderUtil.getIp(), request));
+	}
+
+	@Override
+	public ResponseEntity<ApiResponse<List<SmsSenderDto>, Void>> listSenders(String authorization) throws KarthiException {
+		LOGGER.info("Entering sms senders list BFF");
+		return handleResponse(feignClient.smsSendersList(authorization, RequestHeaderUtil.getIp()));
+	}
+
+	@Override
+	public ResponseEntity<ApiResponse<SmsSenderDto, Void>> decideSender(String authorization, SmsSenderDecideRequestDto request) throws KarthiException {
+		LOGGER.info("Entering sms senders decide BFF");
+		if (request == null || request.getId() == null || request.getId().length() != WealthConstants.USAGE_USER_ID_LENGTH) {
+			throw new KarthiException(BaseError.SMS_SENDER_NOT_FOUND);
+		}
+		return handleResponse(feignClient.smsSendersDecide(authorization, RequestHeaderUtil.getIp(), request));
+	}
+
+	@Override
+	public ResponseEntity<ApiResponse<SmsSenderDto, Void>> addSender(String authorization, SmsSenderAddRequestDto request) throws KarthiException {
+		LOGGER.info("Entering sms senders add BFF");
+		SmsValidator.validateSender(request == null ? null : request.getBank(), request == null ? null : request.getSender());
+		return handleResponse(feignClient.smsSendersAdd(authorization, RequestHeaderUtil.getIp(), request));
 	}
 }

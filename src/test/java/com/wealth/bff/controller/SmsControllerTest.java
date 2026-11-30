@@ -23,6 +23,11 @@ import com.wealth.common.model.dto.sms.SmsDeviceCreateRequestDto;
 import com.wealth.common.model.dto.sms.SmsMessageDto;
 import com.wealth.common.model.dto.sms.SmsPushRequestDto;
 import com.wealth.common.model.dto.sms.SmsPushResultDto;
+import com.wealth.common.model.dto.sms.SmsBankDto;
+import com.wealth.common.model.dto.sms.SmsSenderAddRequestDto;
+import com.wealth.common.model.dto.sms.SmsSenderDecideRequestDto;
+import com.wealth.common.model.dto.sms.SmsSenderDto;
+import com.wealth.common.model.dto.sms.SmsSuggestRequestDto;
 import com.wealth.common.model.dto.sms.SmsTokenRequestDto;
 import com.wealth.common.utils.generic.RequestHeaderUtil;
 
@@ -67,7 +72,7 @@ class SmsControllerTest {
 		RequestHeaderUtil.setIp("203.0.113.5");
 		SmsTokenRequestDto request = new SmsTokenRequestDto();
 		request.setToken(TOKEN);
-		ApiResponse<List<String>, Void> body = new ApiResponse<>();
+		ApiResponse<List<SmsBankDto>, Void> body = new ApiResponse<>();
 		when(feign.smsBanks("203.0.113.5", request)).thenReturn(ResponseEntity.ok(body));
 		SmsController controller = new SmsController(feign);
 
@@ -76,6 +81,38 @@ class SmsControllerTest {
 		assertEquals(BaseError.SMS_TOKEN_INVALID, assertThrows(KarthiException.class, () -> controller.banks(request)).getMessage());
 		assertEquals(BaseError.SMS_TOKEN_INVALID, assertThrows(KarthiException.class, () -> controller.banks(null)).getMessage());
 		verify(feign).smsBanks(any(), any(SmsTokenRequestDto.class));
+	}
+
+	@Test
+	void aSuggestionAndAnAdminAddAreCheckedAtTheEdge() {
+		WealthFeignClient feign = mock(WealthFeignClient.class);
+		RequestHeaderUtil.setIp("203.0.113.5");
+		SmsController controller = new SmsController(feign);
+		SmsSuggestRequestDto suggest = new SmsSuggestRequestDto();
+		suggest.setToken(TOKEN);
+		suggest.setBank("Slice");
+		suggest.setSender("SLICEIT");
+		ApiResponse<SmsBankDto, Void> body = new ApiResponse<>();
+		when(feign.smsSuggest("203.0.113.5", suggest)).thenReturn(ResponseEntity.ok(body));
+		assertEquals(body, controller.suggest(suggest).getBody());
+		suggest.setSender("x".repeat(21));
+		assertEquals(BaseError.SMS_SENDER_INVALID, assertThrows(KarthiException.class, () -> controller.suggest(suggest)).getMessage());
+		suggest.setSender("SLICEIT");
+		suggest.setBank(" ");
+		assertEquals(BaseError.SMS_BANK_UNKNOWN, assertThrows(KarthiException.class, () -> controller.suggest(suggest)).getMessage());
+
+		SmsSenderAddRequestDto add = new SmsSenderAddRequestDto();
+		add.setBank("Kotak");
+		add.setSender("KOTAKB");
+		ApiResponse<SmsSenderDto, Void> added = new ApiResponse<>();
+		when(feign.smsSendersAdd("Bearer t", "203.0.113.5", add)).thenReturn(ResponseEntity.ok(added));
+		assertEquals(added, controller.addSender("Bearer t", add).getBody());
+		assertEquals(BaseError.SMS_BANK_UNKNOWN, assertThrows(KarthiException.class, () -> controller.addSender("Bearer t", null)).getMessage());
+
+		SmsSenderDecideRequestDto decide = new SmsSenderDecideRequestDto();
+		decide.setId("short");
+		assertEquals(BaseError.SMS_SENDER_NOT_FOUND, assertThrows(KarthiException.class, () -> controller.decideSender("Bearer t", decide)).getMessage());
+		verify(feign, never()).smsSendersDecide(any(), any(), any());
 	}
 
 	@Test

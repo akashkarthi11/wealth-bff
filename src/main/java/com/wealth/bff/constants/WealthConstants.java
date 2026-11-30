@@ -187,6 +187,16 @@ public final class WealthConstants {
 	public static final String SMS_PUSH = API_BASE + "/sms-ingest/push";
 	public static final String SMS_BANKS = API_BASE + "/sms-ingest/banks";
 	public static final String BSS_SMS_BANKS = "/wealth-service/api/v1/sms-ingest/banks";
+	public static final String SMS_SUGGEST = API_BASE + "/sms-ingest/suggest";
+	public static final String BSS_SMS_SUGGEST = "/wealth-service/api/v1/sms-ingest/suggest";
+	public static final String SMS_SENDERS_LIST = API_BASE + "/sms/senders/list";
+	public static final String SMS_SENDERS_DECIDE = API_BASE + "/sms/senders/decide";
+	public static final String SMS_SENDERS_ADD = API_BASE + "/sms/senders/add";
+	public static final String BSS_SMS_SENDERS_LIST = "/wealth-service/api/v1/sms/senders/list";
+	public static final String BSS_SMS_SENDERS_DECIDE = "/wealth-service/api/v1/sms/senders/decide";
+	public static final String BSS_SMS_SENDERS_ADD = "/wealth-service/api/v1/sms/senders/add";
+	public static final int SMS_SENDER_NAME_MAX_LENGTH = 20;
+	public static final int SMS_BANK_WORD_MAX_LENGTH = 60;
 	public static final String BSS_SMS_DEVICE_CREATE = "/wealth-service/api/v1/sms/device/create";
 	public static final String BSS_SMS_DEVICE_LIST = "/wealth-service/api/v1/sms/device/list";
 	public static final String BSS_SMS_DEVICE_REVOKE = "/wealth-service/api/v1/sms/device/revoke";

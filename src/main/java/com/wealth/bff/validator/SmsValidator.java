@@ -33,6 +33,16 @@ public final class SmsValidator {
 		}
 	}
 
+	// Edge check of a bank word and a sender name; the BSS decides whether the bank is the owner's and whether the name is new.
+	public static void validateSender(String bank, String sender) {
+		if (bank == null || bank.isBlank() || bank.length() > WealthConstants.SMS_BANK_WORD_MAX_LENGTH) {
+			throw new KarthiException(BaseError.SMS_BANK_UNKNOWN);
+		}
+		if (sender == null || sender.isBlank() || sender.length() > WealthConstants.SMS_SENDER_NAME_MAX_LENGTH) {
+			throw new KarthiException(BaseError.SMS_SENDER_INVALID);
+		}
+	}
+
 	public static void validatePush(SmsPushRequestDto request) {
 		validateToken(request == null ? null : request.getToken());
 		if (request.getMessages() == null || request.getMessages().isEmpty() || request.getMessages().size() > WealthConstants.SMS_PUSH_MAX) {

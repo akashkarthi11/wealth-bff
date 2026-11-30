@@ -600,11 +600,34 @@ public interface WealthFeignClient {
 			@RequestHeader(value = WealthConstants.HEADER_FORWARDED_FOR, required = false) String ip,
 			@RequestBody com.wealth.common.model.dto.sms.SmsPushRequestDto request);
 
-	// Public: no token. The bank names of the phone owner's accounts, for the app's sender list.
+	// Public: no token. The phone owner's banks with the shared sender names to read.
 	@PostMapping(WealthConstants.BSS_SMS_BANKS)
-	ResponseEntity<ApiResponse<List<String>, Void>> smsBanks(
+	ResponseEntity<ApiResponse<List<com.wealth.common.model.dto.sms.SmsBankDto>, Void>> smsBanks(
 			@RequestHeader(value = WealthConstants.HEADER_FORWARDED_FOR, required = false) String ip,
 			@RequestBody com.wealth.common.model.dto.sms.SmsTokenRequestDto request);
+
+	// Public: no token. The phone suggests a sender name for one of its owner's banks.
+	@PostMapping(WealthConstants.BSS_SMS_SUGGEST)
+	ResponseEntity<ApiResponse<com.wealth.common.model.dto.sms.SmsBankDto, Void>> smsSuggest(
+			@RequestHeader(value = WealthConstants.HEADER_FORWARDED_FOR, required = false) String ip,
+			@RequestBody com.wealth.common.model.dto.sms.SmsSuggestRequestDto request);
+
+	@PostMapping(WealthConstants.BSS_SMS_SENDERS_LIST)
+	ResponseEntity<ApiResponse<List<com.wealth.common.model.dto.sms.SmsSenderDto>, Void>> smsSendersList(
+			@RequestHeader(WealthConstants.HEADER_AUTHORIZATION) String authorization,
+			@RequestHeader(value = WealthConstants.HEADER_FORWARDED_FOR, required = false) String ip);
+
+	@PostMapping(WealthConstants.BSS_SMS_SENDERS_DECIDE)
+	ResponseEntity<ApiResponse<com.wealth.common.model.dto.sms.SmsSenderDto, Void>> smsSendersDecide(
+			@RequestHeader(WealthConstants.HEADER_AUTHORIZATION) String authorization,
+			@RequestHeader(value = WealthConstants.HEADER_FORWARDED_FOR, required = false) String ip,
+			@RequestBody com.wealth.common.model.dto.sms.SmsSenderDecideRequestDto request);
+
+	@PostMapping(WealthConstants.BSS_SMS_SENDERS_ADD)
+	ResponseEntity<ApiResponse<com.wealth.common.model.dto.sms.SmsSenderDto, Void>> smsSendersAdd(
+			@RequestHeader(WealthConstants.HEADER_AUTHORIZATION) String authorization,
+			@RequestHeader(value = WealthConstants.HEADER_FORWARDED_FOR, required = false) String ip,
+			@RequestBody com.wealth.common.model.dto.sms.SmsSenderAddRequestDto request);
 
 	@PostMapping(WealthConstants.BSS_ACCOUNTS_BASE + WealthConstants.ACCOUNTS_CREATE)
 	ResponseEntity<ApiResponse<AccountDto, Void>> accountsCreate(
