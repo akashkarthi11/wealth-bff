@@ -15,6 +15,8 @@ import com.wealth.common.model.dto.transaction.TransactionDto;
 import com.wealth.common.model.dto.transaction.TransactionPageDto;
 import com.wealth.common.model.dto.transaction.TransactionPageRequestDto;
 import com.wealth.common.model.dto.transaction.WorkflowDecisionRequestDto;
+import com.wealth.common.model.dto.transaction.WorkflowJudgeDto;
+import com.wealth.common.model.dto.transaction.WorkflowJudgeRequestDto;
 import com.wealth.common.model.dto.transaction.WorkflowItemDto;
 import java.util.List;
 
@@ -42,6 +44,11 @@ public interface IfTransactionsContract {
 
 	@PostMapping(WealthConstants.TRANSACTIONS_WORKFLOW_DECIDE)
 	ResponseEntity<ApiResponse<Boolean, Void>> workflowDecide(@RequestHeader(WealthConstants.HEADER_AUTHORIZATION) String authorization, @RequestBody WorkflowDecisionRequestDto request)
+			throws KarthiException;
+
+	// The AI agent's suggestion for one open line of the Review tab (same payment as a candidate or not). The BSS decides; the user decides afterwards.
+	@PostMapping(WealthConstants.TRANSACTIONS_WORKFLOW_JUDGE)
+	ResponseEntity<ApiResponse<WorkflowJudgeDto, Void>> workflowJudge(@RequestHeader(WealthConstants.HEADER_AUTHORIZATION) String authorization, @RequestBody WorkflowJudgeRequestDto request)
 			throws KarthiException;
 
 	@PostMapping(WealthConstants.TRANSACTIONS_DELETE)

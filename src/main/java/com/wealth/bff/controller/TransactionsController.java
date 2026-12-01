@@ -16,6 +16,8 @@ import com.wealth.common.model.dto.transaction.TransactionDto;
 import com.wealth.common.model.dto.transaction.TransactionPageDto;
 import com.wealth.common.model.dto.transaction.TransactionPageRequestDto;
 import com.wealth.common.model.dto.transaction.WorkflowDecisionRequestDto;
+import com.wealth.common.model.dto.transaction.WorkflowJudgeDto;
+import com.wealth.common.model.dto.transaction.WorkflowJudgeRequestDto;
 import com.wealth.common.model.dto.transaction.WorkflowItemDto;
 import java.util.List;
 import com.wealth.common.utils.generic.RequestHeaderUtil;
@@ -69,6 +71,13 @@ public class TransactionsController extends WealthBaseController implements IfTr
 		LOGGER.info("Entering workflowDecide BFF");
 		TransactionsValidator.validateDecision(request);
 		return handleResponse(feignClient.transactionsWorkflowDecide(authorization, RequestHeaderUtil.getIp(), request));
+	}
+
+	@Override
+	public ResponseEntity<ApiResponse<WorkflowJudgeDto, Void>> workflowJudge(String authorization, WorkflowJudgeRequestDto request) throws KarthiException {
+		LOGGER.info("Entering workflowJudge BFF");
+		TransactionsValidator.validateJudge(request);
+		return handleResponse(feignClient.transactionsWorkflowJudge(authorization, RequestHeaderUtil.getIp(), request));
 	}
 
 	@Override

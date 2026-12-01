@@ -30,6 +30,8 @@ import com.wealth.common.model.dto.transaction.TransactionDto;
 import com.wealth.common.model.dto.transaction.TransactionPageDto;
 import com.wealth.common.model.dto.transaction.TransactionPageRequestDto;
 import com.wealth.common.model.dto.transaction.WorkflowDecisionRequestDto;
+import com.wealth.common.model.dto.transaction.WorkflowJudgeDto;
+import com.wealth.common.model.dto.transaction.WorkflowJudgeRequestDto;
 import com.wealth.common.model.dto.transaction.WorkflowItemDto;
 import com.wealth.common.model.dto.account.AccountSplitDto;
 import com.wealth.common.model.dto.account.AccountSubtypeDto;
@@ -952,6 +954,12 @@ public interface WealthFeignClient {
 			@RequestHeader(WealthConstants.HEADER_AUTHORIZATION) String authorization,
 			@RequestHeader(value = WealthConstants.HEADER_FORWARDED_FOR, required = false) String ip,
 			@RequestBody WorkflowDecisionRequestDto request);
+
+	@PostMapping(WealthConstants.BSS_TRANSACTIONS_BASE + WealthConstants.TRANSACTIONS_WORKFLOW_JUDGE)
+	ResponseEntity<ApiResponse<WorkflowJudgeDto, Void>> transactionsWorkflowJudge(
+			@RequestHeader(WealthConstants.HEADER_AUTHORIZATION) String authorization,
+			@RequestHeader(value = WealthConstants.HEADER_FORWARDED_FOR, required = false) String ip,
+			@RequestBody WorkflowJudgeRequestDto request);
 
 	@PostMapping(WealthConstants.BSS_TRANSACTIONS_BASE + WealthConstants.TRANSACTIONS_DELETE)
 	ResponseEntity<ApiResponse<Boolean, Void>> transactionsDelete(

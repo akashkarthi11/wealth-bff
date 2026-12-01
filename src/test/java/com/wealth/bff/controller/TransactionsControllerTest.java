@@ -159,4 +159,17 @@ class TransactionsControllerTest {
 		decision.setAccountId("not-an-id");
 		assertEquals(BaseError.INVALID_REQUEST, assertThrows(KarthiException.class, () -> controller.workflowDecide("Bearer t", decision)).getMessage());
 	}
+
+	@Test
+	void theAiSuggestionForAnOpenLineIsForwardedWithTheTokenAndABadIdNeverReachesTheBss() {
+		com.wealth.common.model.dto.transaction.WorkflowJudgeRequestDto request = new com.wealth.common.model.dto.transaction.WorkflowJudgeRequestDto();
+		request.setId("11111111-2222-3333-4444-555555555555");
+		ApiResponse<com.wealth.common.model.dto.transaction.WorkflowJudgeDto, Void> body = new ApiResponse<>();
+		when(feign.transactionsWorkflowJudge("Bearer t", "203.0.113.5", request)).thenReturn(ResponseEntity.ok(body));
+		assertEquals(body, controller.workflowJudge("Bearer t", request).getBody());
+
+		request.setId("nope");
+		assertEquals(BaseError.INVALID_REQUEST, assertThrows(KarthiException.class, () -> controller.workflowJudge("Bearer t", request)).getMessage());
+		assertEquals(BaseError.INVALID_REQUEST, assertThrows(KarthiException.class, () -> controller.workflowJudge("Bearer t", null)).getMessage());
+	}
 }

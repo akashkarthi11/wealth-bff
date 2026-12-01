@@ -6,6 +6,7 @@ import com.wealth.common.generic.KarthiException;
 import com.wealth.common.model.dto.transaction.TransactionCreateRequestDto;
 import com.wealth.common.model.dto.transaction.TransactionPageRequestDto;
 import com.wealth.common.model.dto.transaction.WorkflowDecisionRequestDto;
+import com.wealth.common.model.dto.transaction.WorkflowJudgeRequestDto;
 
 // Edge checks only: sizes and lengths. The BSS checks the kinds, dates, accounts and rules.
 public final class TransactionsValidator {
@@ -40,6 +41,13 @@ public final class TransactionsValidator {
 		if (request == null || request.getId() == null || request.getId().length() != WealthConstants.USAGE_USER_ID_LENGTH || request.getDecision() == null
 				|| request.getDecision().isBlank() || request.getDecision().length() > WealthConstants.WORKFLOW_DECISION_MAX_LENGTH
 				|| (request.getAccountId() != null && !request.getAccountId().isEmpty() && request.getAccountId().length() != WealthConstants.USAGE_USER_ID_LENGTH)) {
+			throw new KarthiException(BaseError.INVALID_REQUEST);
+		}
+	}
+
+	// The id of an open line (the same shape as the id of a decision).
+	public static void validateJudge(WorkflowJudgeRequestDto request) {
+		if (request == null || request.getId() == null || request.getId().length() != WealthConstants.USAGE_USER_ID_LENGTH) {
 			throw new KarthiException(BaseError.INVALID_REQUEST);
 		}
 	}

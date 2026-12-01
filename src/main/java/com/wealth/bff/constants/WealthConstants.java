@@ -204,6 +204,7 @@ public final class WealthConstants {
 	public static final String TRANSACTIONS_DELETE = "/delete";
 	public static final String TRANSACTIONS_WORKFLOW_LIST = "/workflow/list";
 	public static final String TRANSACTIONS_WORKFLOW_DECIDE = "/workflow/decide";
+	public static final String TRANSACTIONS_WORKFLOW_JUDGE = "/workflow/judge";
 	public static final int WORKFLOW_DECISION_MAX_LENGTH = 20;
 	public static final int TRANSACTION_PAGE_MAX = 200;
 	public static final int TRANSACTION_SEARCH_MAX_LENGTH = 100;
