@@ -108,7 +108,7 @@ public final class GmailValidator {
 		}
 	}
 
-	// The statement whose rows are accepted: its id only.
+	// The statement whose rows are accepted: its id only. The answer (BankImportResultDto) also counts the stored payments that were given missing details (filled).
 	public static void validateStatementAccept(com.wealth.common.model.dto.admin.StatementAcceptRequestDto request) {
 		if (request == null || blankOrLong(request.getId(), WealthConstants.GMAIL_ID_EDGE_MAX) || !ID_SHAPE.matcher(request.getId()).matches()
 				|| (request.getAccountId() != null && !request.getAccountId().isBlank() && (request.getAccountId().length() > WealthConstants.GMAIL_ID_EDGE_MAX || !ID_SHAPE.matcher(request.getAccountId()).matches()))
