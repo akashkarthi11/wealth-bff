@@ -9,6 +9,7 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import com.wealth.bff.constants.WealthConstants;
 import com.wealth.common.generic.ApiResponse;
 import com.wealth.common.generic.KarthiException;
+import com.wealth.common.model.dto.admin.BrokerHistoryRequestDto;
 import com.wealth.common.model.dto.admin.BrokerHistoryResultDto;
 import com.wealth.common.model.dto.admin.BrokerUserSaveRequestDto;
 import com.wealth.common.model.dto.admin.BrokerUserStatusDto;
@@ -34,7 +35,7 @@ public interface IfBrokerContract {
 	ResponseEntity<ApiResponse<BrokerHistoryResultDto, Void>> historyStatus(@RequestHeader(WealthConstants.HEADER_AUTHORIZATION) String authorization) throws KarthiException;
 
 	@PostMapping(WealthConstants.BROKER_HISTORY)
-	ResponseEntity<ApiResponse<BrokerHistoryResultDto, Void>> history(@RequestHeader(WealthConstants.HEADER_AUTHORIZATION) String authorization) throws KarthiException;
+	ResponseEntity<ApiResponse<BrokerHistoryResultDto, Void>> history(@RequestHeader(WealthConstants.HEADER_AUTHORIZATION) String authorization, @RequestBody(required = false) BrokerHistoryRequestDto request) throws KarthiException;
 
 	@PostMapping(WealthConstants.BROKER_REMOVE)
 	ResponseEntity<ApiResponse<Boolean, Void>> remove(@RequestHeader(WealthConstants.HEADER_AUTHORIZATION) String authorization) throws KarthiException;

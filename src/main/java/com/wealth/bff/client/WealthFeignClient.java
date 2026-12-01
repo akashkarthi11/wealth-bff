@@ -48,6 +48,7 @@ import com.wealth.common.model.dto.admin.GmailSyncStatusDto;
 import com.wealth.common.model.dto.admin.GmailFinishRequestDto;
 import com.wealth.common.model.dto.admin.GmailPendingItemDto;
 import com.wealth.common.model.dto.admin.GmailReviewRequestDto;
+import com.wealth.common.model.dto.admin.BrokerHistoryRequestDto;
 import com.wealth.common.model.dto.admin.BrokerHistoryResultDto;
 import com.wealth.common.model.dto.admin.BrokerUserSaveRequestDto;
 import com.wealth.common.model.dto.admin.BrokerUserStatusDto;
@@ -583,7 +584,8 @@ public interface WealthFeignClient {
 	@PostMapping(WealthConstants.BSS_BROKER_BASE + WealthConstants.BROKER_HISTORY)
 	ResponseEntity<ApiResponse<BrokerHistoryResultDto, Void>> brokerHistory(
 			@RequestHeader(WealthConstants.HEADER_AUTHORIZATION) String authorization,
-			@RequestHeader(value = WealthConstants.HEADER_FORWARDED_FOR, required = false) String ip);
+			@RequestHeader(value = WealthConstants.HEADER_FORWARDED_FOR, required = false) String ip,
+			@RequestBody(required = false) BrokerHistoryRequestDto request);
 
 	@PostMapping(WealthConstants.BSS_BROKER_BASE + WealthConstants.BROKER_REMOVE)
 	ResponseEntity<ApiResponse<Boolean, Void>> brokerRemove(

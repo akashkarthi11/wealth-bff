@@ -44,9 +44,15 @@ class BrokerControllerTest {
 		assertEquals(status, controller.test("Bearer t").getBody());
 		assertEquals(status, controller.fetch("Bearer t").getBody());
 		ApiResponse<BrokerHistoryResultDto, Void> history = new ApiResponse<>();
-		when(feign.brokerHistory(any(), any())).thenReturn(ResponseEntity.ok(history));
-		assertEquals(history, controller.history("Bearer t").getBody());
-		verify(feign).brokerHistory(eq("Bearer t"), any());
+		when(feign.brokerHistory(any(), any(), any())).thenReturn(ResponseEntity.ok(history));
+		assertEquals(history, controller.history("Bearer t", null).getBody());
+		com.wealth.common.model.dto.admin.BrokerHistoryRequestDto from = new com.wealth.common.model.dto.admin.BrokerHistoryRequestDto();
+		from.setFromDate("2026-01-01");
+		assertEquals(history, controller.history("Bearer t", from).getBody());
+		verify(feign).brokerHistory(eq("Bearer t"), any(), eq(from));
+		from.setFromDate("01/01/2026");
+		org.junit.jupiter.api.Assertions.assertEquals(com.wealth.common.generic.BaseError.HISTORY_FROM_INVALID, org.junit.jupiter.api.Assertions.assertThrows(com.wealth.common.generic.KarthiException.class, () -> controller.history("Bearer t", from)).getMessage());
+		verify(feign).brokerHistory(eq("Bearer t"), any(), eq(null));
 		when(feign.brokerHistoryStatus(any(), any())).thenReturn(ResponseEntity.ok(history));
 		assertEquals(history, controller.historyStatus("Bearer t").getBody());
 		verify(feign).brokerHistoryStatus(eq("Bearer t"), any());
