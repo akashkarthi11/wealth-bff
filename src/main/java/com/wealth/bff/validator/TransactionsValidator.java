@@ -38,7 +38,8 @@ public final class TransactionsValidator {
 	// Edge check of a decision: the line's id and a short decision word. The BSS checks the line, who it belongs to and whether it can be decided.
 	public static void validateDecision(WorkflowDecisionRequestDto request) {
 		if (request == null || request.getId() == null || request.getId().length() != WealthConstants.USAGE_USER_ID_LENGTH || request.getDecision() == null
-				|| request.getDecision().isBlank() || request.getDecision().length() > WealthConstants.WORKFLOW_DECISION_MAX_LENGTH) {
+				|| request.getDecision().isBlank() || request.getDecision().length() > WealthConstants.WORKFLOW_DECISION_MAX_LENGTH
+				|| (request.getAccountId() != null && !request.getAccountId().isEmpty() && request.getAccountId().length() != WealthConstants.USAGE_USER_ID_LENGTH)) {
 			throw new KarthiException(BaseError.INVALID_REQUEST);
 		}
 	}

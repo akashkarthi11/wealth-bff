@@ -92,6 +92,15 @@ public final class WealthConstants {
 	public static final String BSS_INTEREST_BASE = "/wealth-service/api/v1/interest";
 	public static final String INTEREST_VIEW = "/view";
 	public static final String INTEREST_ACCOUNT_UPDATE = "/accounts/update";
+	public static final String BILLS_BASE = API_BASE + "/bills";
+	public static final String BSS_BILLS_BASE = "/wealth-service/api/v1/bills";
+	public static final String BILLS_ALERTS = "/alerts";
+	public static final String BILLS_ALERT_CONFIRM = "/alerts/confirm";
+	public static final String BILLS_SUBSCRIPTIONS = "/subscriptions";
+	public static final String BILLS_SUBSCRIPTION_SAVE = "/subscriptions/save";
+	public static final String BILLS_SUBSCRIPTION_STATUS = "/subscriptions/status";
+	public static final int BILL_NAME_MAX_LENGTH = 60;
+	public static final int BILL_WORD_MAX_LENGTH = 30;
 	public static final String ENV_GMAIL_JOBS_GET = "/jobs/gmail/get";
 	public static final String ENV_GMAIL_JOBS_UPDATE = "/jobs/gmail/update";
 	public static final String ENV_GMAIL_JOBS_RESET = "/jobs/gmail/reset";

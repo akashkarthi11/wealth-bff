@@ -155,5 +155,8 @@ class TransactionsControllerTest {
 		decision.setDecision("merge");
 		decision.setId("nope");
 		assertEquals(BaseError.INVALID_REQUEST, assertThrows(KarthiException.class, () -> controller.workflowDecide("Bearer t", decision)).getMessage());
+		decision.setId("11111111-2222-3333-4444-555555555555");
+		decision.setAccountId("not-an-id");
+		assertEquals(BaseError.INVALID_REQUEST, assertThrows(KarthiException.class, () -> controller.workflowDecide("Bearer t", decision)).getMessage());
 	}
 }
