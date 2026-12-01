@@ -15,6 +15,7 @@ import com.wealth.common.generic.ApiResponse;
 import com.wealth.common.model.dto.advisor.AdvisorListDto;
 import com.wealth.common.model.dto.advisor.AdvisorRequestDto;
 import com.wealth.common.model.dto.advisor.AdvisorRunDto;
+import com.wealth.common.model.dto.advisor.AdvisorScorecardDto;
 import com.wealth.common.utils.generic.RequestHeaderUtil;
 
 class AdvisorControllerTest {
@@ -45,6 +46,10 @@ class AdvisorControllerTest {
 		assertEquals(run, controller.detail("Bearer t", read).getBody());
 		assertEquals(list, controller.runAll("Bearer t").getBody());
 		verify(feign).advisorRun("Bearer t", "203.0.113.5", start);
+
+		ApiResponse<AdvisorScorecardDto, Void> scorecard = new ApiResponse<>();
+		when(feign.advisorScorecard("Bearer t", "203.0.113.5")).thenReturn(ResponseEntity.ok(scorecard));
+		assertEquals(scorecard, controller.scorecard("Bearer t").getBody());
 	}
 
 	@Test

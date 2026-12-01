@@ -12,6 +12,7 @@ import com.wealth.common.generic.KarthiException;
 import com.wealth.common.model.dto.advisor.AdvisorListDto;
 import com.wealth.common.model.dto.advisor.AdvisorRequestDto;
 import com.wealth.common.model.dto.advisor.AdvisorRunDto;
+import com.wealth.common.model.dto.advisor.AdvisorScorecardDto;
 
 // The Stock Advisor for the signed-in admin's own holdings; the BSS checks the role and the owner of every run.
 @RequestMapping(WealthConstants.ADVISOR_BASE)
@@ -28,4 +29,7 @@ public interface IfAdvisorContract {
 
 	@PostMapping(WealthConstants.ADVISOR_DETAIL)
 	ResponseEntity<ApiResponse<AdvisorRunDto, Void>> detail(@RequestHeader(WealthConstants.HEADER_AUTHORIZATION) String authorization, @RequestBody AdvisorRequestDto request) throws KarthiException;
+
+	@PostMapping(WealthConstants.ADVISOR_SCORECARD)
+	ResponseEntity<ApiResponse<AdvisorScorecardDto, Void>> scorecard(@RequestHeader(WealthConstants.HEADER_AUTHORIZATION) String authorization) throws KarthiException;
 }
