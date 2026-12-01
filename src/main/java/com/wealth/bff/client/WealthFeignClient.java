@@ -723,6 +723,24 @@ public interface WealthFeignClient {
 			@RequestHeader(value = WealthConstants.HEADER_FORWARDED_FOR, required = false) String ip,
 			@RequestBody com.wealth.common.model.dto.people.PersonMergeRequestDto request);
 
+	@PostMapping(WealthConstants.BSS_PEOPLE_BASE + WealthConstants.PEOPLE_REPAYMENT_DECIDE)
+	ResponseEntity<ApiResponse<com.wealth.common.model.dto.people.RepaymentDecideResultDto, Void>> peopleRepaymentDecide(
+			@RequestHeader(WealthConstants.HEADER_AUTHORIZATION) String authorization,
+			@RequestHeader(value = WealthConstants.HEADER_FORWARDED_FOR, required = false) String ip,
+			@RequestBody com.wealth.common.model.dto.people.RepaymentDecideRequestDto request);
+
+	@PostMapping(WealthConstants.BSS_PEOPLE_BASE + WealthConstants.PEOPLE_ALIAS_OPTIONS)
+	ResponseEntity<ApiResponse<com.wealth.common.model.dto.people.AliasOptionsDto, Void>> peopleAliasOptions(
+			@RequestHeader(WealthConstants.HEADER_AUTHORIZATION) String authorization,
+			@RequestHeader(value = WealthConstants.HEADER_FORWARDED_FOR, required = false) String ip,
+			@RequestBody com.wealth.common.model.dto.IdRequestDto request);
+
+	@PostMapping(WealthConstants.BSS_PEOPLE_BASE + WealthConstants.PEOPLE_ALIAS_LINK)
+	ResponseEntity<ApiResponse<com.wealth.common.model.dto.people.AliasLinkResultDto, Void>> peopleAliasLink(
+			@RequestHeader(WealthConstants.HEADER_AUTHORIZATION) String authorization,
+			@RequestHeader(value = WealthConstants.HEADER_FORWARDED_FOR, required = false) String ip,
+			@RequestBody com.wealth.common.model.dto.people.AliasLinkRequestDto request);
+
 	@PostMapping(WealthConstants.BSS_PEOPLE_BASE + WealthConstants.PEOPLE_COMMENT_CREATE)
 	ResponseEntity<ApiResponse<com.wealth.common.model.dto.people.CommentCreateResultDto, Void>> peopleCommentCreate(
 			@RequestHeader(WealthConstants.HEADER_AUTHORIZATION) String authorization,

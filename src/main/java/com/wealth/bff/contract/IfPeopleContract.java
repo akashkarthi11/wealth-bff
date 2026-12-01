@@ -89,4 +89,16 @@ public interface IfPeopleContract {
 	@PostMapping(WealthConstants.PEOPLE_REQUEST_DECIDE)
 	ResponseEntity<ApiResponse<RequestDecideResultDto, Void>> decideRequest(@RequestHeader(WealthConstants.HEADER_AUTHORIZATION) String authorization, @RequestBody RequestDecideRequestDto request)
 			throws KarthiException;
+
+	@PostMapping(WealthConstants.PEOPLE_REPAYMENT_DECIDE)
+	ResponseEntity<ApiResponse<com.wealth.common.model.dto.people.RepaymentDecideResultDto, Void>> decideRepayment(@RequestHeader(WealthConstants.HEADER_AUTHORIZATION) String authorization,
+			@RequestBody com.wealth.common.model.dto.people.RepaymentDecideRequestDto request) throws KarthiException;
+
+	@PostMapping(WealthConstants.PEOPLE_ALIAS_OPTIONS)
+	ResponseEntity<ApiResponse<com.wealth.common.model.dto.people.AliasOptionsDto, Void>> aliasOptions(@RequestHeader(WealthConstants.HEADER_AUTHORIZATION) String authorization,
+			@RequestBody com.wealth.common.model.dto.IdRequestDto request) throws KarthiException;
+
+	@PostMapping(WealthConstants.PEOPLE_ALIAS_LINK)
+	ResponseEntity<ApiResponse<com.wealth.common.model.dto.people.AliasLinkResultDto, Void>> linkAlias(@RequestHeader(WealthConstants.HEADER_AUTHORIZATION) String authorization,
+			@RequestBody com.wealth.common.model.dto.people.AliasLinkRequestDto request) throws KarthiException;
 }

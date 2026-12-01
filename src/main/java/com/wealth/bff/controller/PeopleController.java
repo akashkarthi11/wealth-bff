@@ -142,4 +142,25 @@ public class PeopleController extends WealthBaseController implements IfPeopleCo
 		PeopleValidator.validateDecide(request);
 		return handleResponse(feignClient.peopleRequestDecide(authorization, RequestHeaderUtil.getIp(), request));
 	}
+
+	@Override
+	public ResponseEntity<ApiResponse<com.wealth.common.model.dto.people.RepaymentDecideResultDto, Void>> decideRepayment(String authorization, com.wealth.common.model.dto.people.RepaymentDecideRequestDto request) throws KarthiException {
+		LOGGER.info("Entering decideRepayment BFF");
+		PeopleValidator.validateRepayment(request);
+		return handleResponse(feignClient.peopleRepaymentDecide(authorization, RequestHeaderUtil.getIp(), request));
+	}
+
+	@Override
+	public ResponseEntity<ApiResponse<com.wealth.common.model.dto.people.AliasOptionsDto, Void>> aliasOptions(String authorization, com.wealth.common.model.dto.IdRequestDto request) throws KarthiException {
+		LOGGER.info("Entering aliasOptions BFF");
+		PeopleValidator.validateId(request == null ? null : request.getId());
+		return handleResponse(feignClient.peopleAliasOptions(authorization, RequestHeaderUtil.getIp(), request));
+	}
+
+	@Override
+	public ResponseEntity<ApiResponse<com.wealth.common.model.dto.people.AliasLinkResultDto, Void>> linkAlias(String authorization, com.wealth.common.model.dto.people.AliasLinkRequestDto request) throws KarthiException {
+		LOGGER.info("Entering linkAlias BFF");
+		PeopleValidator.validateAliasLink(request);
+		return handleResponse(feignClient.peopleAliasLink(authorization, RequestHeaderUtil.getIp(), request));
+	}
 }

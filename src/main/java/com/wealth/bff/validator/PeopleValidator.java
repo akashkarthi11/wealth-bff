@@ -105,6 +105,31 @@ public final class PeopleValidator {
 		}
 	}
 
+	private static boolean idOk(String id) {
+		return id != null && id.length() == WealthConstants.USAGE_USER_ID_LENGTH && id.matches("[0-9a-fA-F-]+");
+	}
+
+	public static void validateId(String id) {
+		if (!idOk(id)) {
+			throw new KarthiException(BaseError.INVALID_REQUEST);
+		}
+	}
+
+	// Edge check only: a transaction id, a person id and an answer. The BSS checks that the money names that person and that the person owes.
+	public static void validateRepayment(com.wealth.common.model.dto.people.RepaymentDecideRequestDto request) {
+		if (request == null || request.getRepayment() == null || !idOk(request.getTransactionId()) || !idOk(request.getPersonId())) {
+			throw new KarthiException(BaseError.INVALID_REQUEST);
+		}
+	}
+
+	// Edge check only: ids, and one to three aliases of at most 60 characters. The BSS checks that the transaction offers them.
+	public static void validateAliasLink(com.wealth.common.model.dto.people.AliasLinkRequestDto request) {
+		if (request == null || !idOk(request.getTransactionId()) || !idOk(request.getPersonId()) || request.getAliases() == null || request.getAliases().isEmpty()
+				|| request.getAliases().size() > WealthConstants.PEOPLE_ALIAS_MAX || request.getAliases().stream().anyMatch(a -> a == null || a.isBlank() || a.trim().length() > WealthConstants.PEOPLE_ALIAS_MAX_LENGTH)) {
+			throw new KarthiException(BaseError.INVALID_REQUEST);
+		}
+	}
+
 	private static boolean secretOk(String token) {
 		return token != null && token.length() >= WealthConstants.SHARE_TOKEN_MIN_LENGTH && token.length() <= WealthConstants.SHARE_TOKEN_MAX_LENGTH && token.matches("[A-Za-z0-9_-]+");
 	}
