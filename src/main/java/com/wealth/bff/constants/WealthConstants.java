@@ -301,6 +301,11 @@ public final class WealthConstants {
 	public static final String INDSTOCKS_BASE = API_BASE + "/indstocks";
 	public static final String BSS_INDSTOCKS_BASE = "/wealth-service/api/v1/indstocks";
 	public static final int INDSTOCKS_TOKEN_EDGE_MAX = 500;
+	public static final String ZERODHA_BASE = API_BASE + "/zerodha";
+	public static final String BSS_ZERODHA_BASE = "/wealth-service/api/v1/zerodha";
+	public static final String ZERODHA_SESSION = "/session";
+	public static final int ZERODHA_VALUE_EDGE_MAX = 200;
+	public static final int ZERODHA_TOKEN_EDGE_MAX = 2000;
 	public static final String GMAIL_BASE = API_BASE + "/gmail";
 	public static final String BSS_GMAIL_BASE = "/wealth-service/api/v1/gmail";
 	public static final String GMAIL_STATUS = "/status";
