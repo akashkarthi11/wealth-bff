@@ -308,6 +308,12 @@ public final class WealthConstants {
 	public static final String ZERODHA_SESSION = "/session";
 	public static final int ZERODHA_VALUE_EDGE_MAX = 200;
 	public static final int ZERODHA_TOKEN_EDGE_MAX = 2000;
+	public static final String UPSTOX_BASE = API_BASE + "/upstox";
+	public static final String BSS_UPSTOX_BASE = "/wealth-service/api/v1/upstox";
+	public static final String UPSTOX_SESSION = "/session";
+	public static final int UPSTOX_VALUE_EDGE_MAX = 200;
+	public static final int UPSTOX_REDIRECT_EDGE_MAX = 300;
+	public static final int UPSTOX_TOKEN_EDGE_MAX = 2000;
 	public static final String GMAIL_BASE = API_BASE + "/gmail";
 	public static final String BSS_GMAIL_BASE = "/wealth-service/api/v1/gmail";
 	public static final String GMAIL_STATUS = "/status";

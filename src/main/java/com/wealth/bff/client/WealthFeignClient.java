@@ -612,6 +612,26 @@ public interface WealthFeignClient {
 	ResponseEntity<ApiResponse<Boolean, Void>> zerodhaRemove(@RequestHeader(WealthConstants.HEADER_AUTHORIZATION) String authorization,
 			@RequestHeader(value = WealthConstants.HEADER_FORWARDED_FOR, required = false) String ip);
 
+	@PostMapping(WealthConstants.BSS_UPSTOX_BASE + WealthConstants.BROKER_STATUS)
+	ResponseEntity<ApiResponse<com.wealth.common.model.dto.admin.UpstoxStatusDto, Void>> upstoxStatus(@RequestHeader(WealthConstants.HEADER_AUTHORIZATION) String authorization,
+			@RequestHeader(value = WealthConstants.HEADER_FORWARDED_FOR, required = false) String ip);
+
+	@PostMapping(WealthConstants.BSS_UPSTOX_BASE + WealthConstants.BROKER_SAVE)
+	ResponseEntity<ApiResponse<com.wealth.common.model.dto.admin.UpstoxStatusDto, Void>> upstoxSave(@RequestHeader(WealthConstants.HEADER_AUTHORIZATION) String authorization,
+			@RequestHeader(value = WealthConstants.HEADER_FORWARDED_FOR, required = false) String ip, @RequestBody com.wealth.common.model.dto.admin.UpstoxSaveRequestDto request);
+
+	@PostMapping(WealthConstants.BSS_UPSTOX_BASE + WealthConstants.UPSTOX_SESSION)
+	ResponseEntity<ApiResponse<com.wealth.common.model.dto.admin.UpstoxStatusDto, Void>> upstoxSession(@RequestHeader(WealthConstants.HEADER_AUTHORIZATION) String authorization,
+			@RequestHeader(value = WealthConstants.HEADER_FORWARDED_FOR, required = false) String ip, @RequestBody com.wealth.common.model.dto.admin.UpstoxSessionRequestDto request);
+
+	@PostMapping(WealthConstants.BSS_UPSTOX_BASE + WealthConstants.BROKER_FETCH)
+	ResponseEntity<ApiResponse<com.wealth.common.model.dto.admin.UpstoxStatusDto, Void>> upstoxFetch(@RequestHeader(WealthConstants.HEADER_AUTHORIZATION) String authorization,
+			@RequestHeader(value = WealthConstants.HEADER_FORWARDED_FOR, required = false) String ip);
+
+	@PostMapping(WealthConstants.BSS_UPSTOX_BASE + WealthConstants.BROKER_REMOVE)
+	ResponseEntity<ApiResponse<Boolean, Void>> upstoxRemove(@RequestHeader(WealthConstants.HEADER_AUTHORIZATION) String authorization,
+			@RequestHeader(value = WealthConstants.HEADER_FORWARDED_FOR, required = false) String ip);
+
 	@PostMapping(WealthConstants.BSS_INDSTOCKS_BASE + WealthConstants.BROKER_STATUS)
 	ResponseEntity<ApiResponse<IndstocksStatusDto, Void>> indstocksStatus(
 			@RequestHeader(WealthConstants.HEADER_AUTHORIZATION) String authorization,
