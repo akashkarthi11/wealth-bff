@@ -13,6 +13,7 @@ import com.wealth.common.model.dto.admin.ConnectionDto;
 import com.wealth.common.model.dto.admin.ConnectionRequestDto;
 import com.wealth.common.model.dto.admin.EvidenceJobSettingsDto;
 import com.wealth.common.model.dto.admin.InterestJobSettingsDto;
+import com.wealth.common.model.dto.admin.ResearchJobSettingsDto;
 import com.wealth.common.model.dto.admin.GmailJobSettingsDto;
 import com.wealth.common.model.dto.admin.JobSettingsDto;
 
@@ -111,6 +112,19 @@ public interface IfEnvironmentContract {
 
 	@PostMapping(WealthConstants.ENV_INTEREST_JOBS_RESET)
 	ResponseEntity<ApiResponse<InterestJobSettingsDto, Void>> interestJobReset(@RequestHeader(WealthConstants.HEADER_AUTHORIZATION) String authorization)
+			throws KarthiException;
+
+	// Admin: the news research job settings (on or off and how often, in hours). Decided and kept in the BSS; the answer also shows how the last run ended.
+	@PostMapping(WealthConstants.ENV_RESEARCH_JOBS_GET)
+	ResponseEntity<ApiResponse<ResearchJobSettingsDto, Void>> researchJobGet(@RequestHeader(WealthConstants.HEADER_AUTHORIZATION) String authorization)
+			throws KarthiException;
+
+	@PostMapping(WealthConstants.ENV_RESEARCH_JOBS_UPDATE)
+	ResponseEntity<ApiResponse<ResearchJobSettingsDto, Void>> researchJobUpdate(@RequestHeader(WealthConstants.HEADER_AUTHORIZATION) String authorization,
+			@RequestBody ResearchJobSettingsDto request) throws KarthiException;
+
+	@PostMapping(WealthConstants.ENV_RESEARCH_JOBS_RESET)
+	ResponseEntity<ApiResponse<ResearchJobSettingsDto, Void>> researchJobReset(@RequestHeader(WealthConstants.HEADER_AUTHORIZATION) String authorization)
 			throws KarthiException;
 
 	// Admin: the Gmail timed read settings (on or off, default and allowed intervals). Decided and kept in the BSS.

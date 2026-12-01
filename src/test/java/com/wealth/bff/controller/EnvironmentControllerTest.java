@@ -138,6 +138,24 @@ class EnvironmentControllerTest {
 		verify(feign, times(1)).environmentInterestJobUpdate(any(), any(), any());
 	}
 
+
+	@Test
+	void theNewsResearchJobSettingsAreForwardedWithTheTokenAndAMissingBodyIsRefusedAtTheEdge() {
+		ApiResponse<com.wealth.common.model.dto.admin.ResearchJobSettingsDto, Void> body = new ApiResponse<>();
+		com.wealth.common.model.dto.admin.ResearchJobSettingsDto ok = new com.wealth.common.model.dto.admin.ResearchJobSettingsDto();
+		ok.setEnabled(true);
+		ok.setIntervalHours(3);
+		when(feign.environmentResearchJobGet("Bearer t", "203.0.113.5")).thenReturn(ResponseEntity.ok(body));
+		when(feign.environmentResearchJobUpdate("Bearer t", "203.0.113.5", ok)).thenReturn(ResponseEntity.ok(body));
+		when(feign.environmentResearchJobReset("Bearer t", "203.0.113.5")).thenReturn(ResponseEntity.status(HttpStatus.ACCEPTED).body(body));
+
+		assertEquals(body, controller.researchJobGet("Bearer t").getBody());
+		assertEquals(body, controller.researchJobUpdate("Bearer t", ok).getBody());
+		assertEquals(HttpStatus.ACCEPTED, controller.researchJobReset("Bearer t").getStatusCode());
+
+		assertEquals(BaseError.INVALID_REQUEST, assertThrows(KarthiException.class, () -> controller.researchJobUpdate("Bearer t", null)).getMessage());
+		verify(feign, times(1)).environmentResearchJobUpdate(any(), any(), any());
+	}
 	@Test
 	void readsAndResetsForwardTheTokenAndTheCallerIp() {
 		ApiResponse<ConnectionDto, Void> body = new ApiResponse<>();

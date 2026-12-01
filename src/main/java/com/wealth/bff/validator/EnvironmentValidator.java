@@ -8,6 +8,7 @@ import com.wealth.common.generic.KarthiException;
 import com.wealth.common.model.dto.admin.ConnectionRequestDto;
 import com.wealth.common.model.dto.admin.EvidenceJobSettingsDto;
 import com.wealth.common.model.dto.admin.InterestJobSettingsDto;
+import com.wealth.common.model.dto.admin.ResearchJobSettingsDto;
 import com.wealth.common.model.dto.admin.GmailJobSettingsDto;
 import com.wealth.common.model.dto.admin.JobSettingsDto;
 
@@ -63,6 +64,13 @@ public final class EnvironmentValidator {
 
 	// The interest job settings: a body is there. The BSS decides which start times are allowed. The read-only last-run fields are ignored.
 	public static void validateInterestJob(InterestJobSettingsDto request) {
+		if (request == null) {
+			throw new KarthiException(BaseError.INVALID_REQUEST);
+		}
+	}
+
+	// The news research job settings: a body is there. The BSS decides which intervals are allowed. The read-only last-run fields are ignored.
+	public static void validateResearchJob(ResearchJobSettingsDto request) {
 		if (request == null) {
 			throw new KarthiException(BaseError.INVALID_REQUEST);
 		}
