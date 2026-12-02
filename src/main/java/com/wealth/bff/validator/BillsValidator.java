@@ -5,6 +5,7 @@ import java.util.regex.Pattern;
 import com.wealth.bff.constants.WealthConstants;
 import com.wealth.common.generic.BaseError;
 import com.wealth.common.generic.KarthiException;
+import com.wealth.common.model.dto.IdRequestDto;
 import com.wealth.common.model.dto.bills.AlertConfirmRequestDto;
 import com.wealth.common.model.dto.bills.SubscriptionRequestDto;
 import com.wealth.common.model.dto.bills.SubscriptionStatusRequestDto;
@@ -20,6 +21,12 @@ public final class BillsValidator {
 
 	public static void validateConfirm(AlertConfirmRequestDto request) {
 		if (request == null || !id(request.getAlertId()) || !id(request.getTransactionId())) {
+			throw new KarthiException(BaseError.INVALID_REQUEST);
+		}
+	}
+
+	public static void validateSkip(IdRequestDto request) {
+		if (request == null || !id(request.getId())) {
 			throw new KarthiException(BaseError.INVALID_REQUEST);
 		}
 	}

@@ -9,6 +9,7 @@ import com.wealth.bff.validator.BillsValidator;
 import com.wealth.common.generic.ApiResponse;
 import com.wealth.common.generic.KarthiException;
 import com.wealth.common.logger.KarthiLogger;
+import com.wealth.common.model.dto.IdRequestDto;
 import com.wealth.common.model.dto.bills.AlertConfirmRequestDto;
 import com.wealth.common.model.dto.bills.AlertsDto;
 import com.wealth.common.model.dto.bills.SubscriptionRequestDto;
@@ -38,6 +39,13 @@ public class BillsController extends WealthBaseController implements IfBillsCont
 		LOGGER.info("Entering confirm BFF");
 		BillsValidator.validateConfirm(request);
 		return handleResponse(feignClient.billsConfirm(authorization, RequestHeaderUtil.getIp(), request));
+	}
+
+	@Override
+	public ResponseEntity<ApiResponse<AlertsDto, Void>> skip(String authorization, IdRequestDto request) throws KarthiException {
+		LOGGER.info("Entering skip BFF");
+		BillsValidator.validateSkip(request);
+		return handleResponse(feignClient.billsSkip(authorization, RequestHeaderUtil.getIp(), request));
 	}
 
 	@Override

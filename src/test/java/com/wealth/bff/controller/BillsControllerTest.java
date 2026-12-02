@@ -78,6 +78,21 @@ class BillsControllerTest {
 	}
 
 	@Test
+	void skippingAnAlertIsCheckedAtTheEdgeThenForwarded() {
+		com.wealth.common.model.dto.IdRequestDto ok = new com.wealth.common.model.dto.IdRequestDto();
+		ok.setId(ID);
+		ApiResponse<AlertsDto, Void> body = new ApiResponse<>();
+		when(feign.billsSkip("Bearer t", "203.0.113.5", ok)).thenReturn(ResponseEntity.ok(body));
+		assertEquals(body, controller.skip("Bearer t", ok).getBody());
+
+		com.wealth.common.model.dto.IdRequestDto bad = new com.wealth.common.model.dto.IdRequestDto();
+		bad.setId("x");
+		assertEquals(BaseError.INVALID_REQUEST, code(() -> controller.skip("Bearer t", bad)));
+		assertEquals(BaseError.INVALID_REQUEST, code(() -> controller.skip("Bearer t", null)));
+		verify(feign, never()).billsSkip(any(), any(), org.mockito.ArgumentMatchers.argThat(r -> "x".equals(r.getId())));
+	}
+
+	@Test
 	void aSubscriptionIsCheckedAtTheEdgeThenForwarded() {
 		SubscriptionRequestDto ok = new SubscriptionRequestDto();
 		ok.setName("Netflix");

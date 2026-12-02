@@ -303,6 +303,10 @@ public interface WealthFeignClient {
 	ResponseEntity<ApiResponse<com.wealth.common.model.dto.bills.AlertsDto, Void>> billsConfirm(@RequestHeader(WealthConstants.HEADER_AUTHORIZATION) String authorization,
 			@RequestHeader(value = WealthConstants.HEADER_FORWARDED_FOR, required = false) String ip, @RequestBody com.wealth.common.model.dto.bills.AlertConfirmRequestDto request);
 
+	@PostMapping(WealthConstants.BSS_BILLS_BASE + WealthConstants.BILLS_ALERT_SKIP)
+	ResponseEntity<ApiResponse<com.wealth.common.model.dto.bills.AlertsDto, Void>> billsSkip(@RequestHeader(WealthConstants.HEADER_AUTHORIZATION) String authorization,
+			@RequestHeader(value = WealthConstants.HEADER_FORWARDED_FOR, required = false) String ip, @RequestBody com.wealth.common.model.dto.IdRequestDto request);
+
 	@PostMapping(WealthConstants.BSS_BILLS_BASE + WealthConstants.BILLS_SUBSCRIPTIONS)
 	ResponseEntity<ApiResponse<com.wealth.common.model.dto.bills.SubscriptionsDto, Void>> billsSubscriptions(@RequestHeader(WealthConstants.HEADER_AUTHORIZATION) String authorization,
 			@RequestHeader(value = WealthConstants.HEADER_FORWARDED_FOR, required = false) String ip);
