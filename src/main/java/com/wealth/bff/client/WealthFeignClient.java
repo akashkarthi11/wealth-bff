@@ -592,6 +592,10 @@ public interface WealthFeignClient {
 			@RequestHeader(WealthConstants.HEADER_AUTHORIZATION) String authorization,
 			@RequestHeader(value = WealthConstants.HEADER_FORWARDED_FOR, required = false) String ip);
 
+	@PostMapping(WealthConstants.BSS_REWARDS_BASE + WealthConstants.REWARDS_VIEW)
+	ResponseEntity<ApiResponse<com.wealth.common.model.dto.reward.RewardsViewDto, Void>> rewardsView(@RequestHeader(WealthConstants.HEADER_AUTHORIZATION) String authorization,
+			@RequestHeader(value = WealthConstants.HEADER_FORWARDED_FOR, required = false) String ip);
+
 	@PostMapping(WealthConstants.BSS_ZERODHA_BASE + WealthConstants.BROKER_STATUS)
 	ResponseEntity<ApiResponse<com.wealth.common.model.dto.admin.ZerodhaStatusDto, Void>> zerodhaStatus(@RequestHeader(WealthConstants.HEADER_AUTHORIZATION) String authorization,
 			@RequestHeader(value = WealthConstants.HEADER_FORWARDED_FOR, required = false) String ip);
