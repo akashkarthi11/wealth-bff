@@ -323,6 +323,10 @@ public final class WealthConstants {
 	public static final String REWARDS_OFFERS = "/offers";
 	public static final String REWARDS_OFFER_SAVE = "/offers/save";
 	public static final String REWARDS_OFFER_DELETE = "/offers/delete";
+	public static final String STOCKS_BASE = API_BASE + "/stocks";
+	public static final String BSS_STOCKS_BASE = "/wealth-service/api/v1/stocks";
+	public static final String STOCKS_SEARCH = "/search";
+	public static final int STOCK_QUERY_EDGE_MAX = 80;
 	public static final int OFFER_TITLE_EDGE_MAX = 120;
 	public static final int OFFER_WORD_EDGE_MAX = 20;
 	public static final int OFFER_LIST_EDGE_MAX = 900;
