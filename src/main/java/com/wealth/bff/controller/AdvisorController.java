@@ -12,6 +12,7 @@ import com.wealth.common.model.dto.advisor.AdvisorListDto;
 import com.wealth.common.model.dto.advisor.AdvisorRequestDto;
 import com.wealth.common.model.dto.advisor.AdvisorRunDto;
 import com.wealth.common.model.dto.advisor.AdvisorScorecardDto;
+import com.wealth.common.model.dto.advisor.DiscoverListDto;
 import com.wealth.common.utils.generic.RequestHeaderUtil;
 
 @RestController
@@ -53,5 +54,11 @@ public class AdvisorController extends WealthBaseController implements IfAdvisor
 	public ResponseEntity<ApiResponse<AdvisorScorecardDto, Void>> scorecard(String authorization) throws KarthiException {
 		LOGGER.info("Entering stock advisor scorecard BFF");
 		return handleResponse(feignClient.advisorScorecard(authorization, RequestHeaderUtil.getIp()));
+	}
+
+	@Override
+	public ResponseEntity<ApiResponse<DiscoverListDto, Void>> discover(String authorization) throws KarthiException {
+		LOGGER.info("Entering stock discovery list BFF");
+		return handleResponse(feignClient.advisorDiscover(authorization, RequestHeaderUtil.getIp()));
 	}
 }

@@ -50,6 +50,10 @@ class AdvisorControllerTest {
 		ApiResponse<AdvisorScorecardDto, Void> scorecard = new ApiResponse<>();
 		when(feign.advisorScorecard("Bearer t", "203.0.113.5")).thenReturn(ResponseEntity.ok(scorecard));
 		assertEquals(scorecard, controller.scorecard("Bearer t").getBody());
+
+		ApiResponse<com.wealth.common.model.dto.advisor.DiscoverListDto, Void> discover = new ApiResponse<>();
+		when(feign.advisorDiscover("Bearer t", "203.0.113.5")).thenReturn(ResponseEntity.ok(discover));
+		assertEquals(discover, controller.discover("Bearer t").getBody());
 	}
 
 	@Test

@@ -13,6 +13,7 @@ import com.wealth.common.model.dto.advisor.AdvisorListDto;
 import com.wealth.common.model.dto.advisor.AdvisorRequestDto;
 import com.wealth.common.model.dto.advisor.AdvisorRunDto;
 import com.wealth.common.model.dto.advisor.AdvisorScorecardDto;
+import com.wealth.common.model.dto.advisor.DiscoverListDto;
 
 // The Stock Advisor for the signed-in admin's own holdings; the BSS checks the role and the owner of every run.
 @RequestMapping(WealthConstants.ADVISOR_BASE)
@@ -32,4 +33,8 @@ public interface IfAdvisorContract {
 
 	@PostMapping(WealthConstants.ADVISOR_SCORECARD)
 	ResponseEntity<ApiResponse<AdvisorScorecardDto, Void>> scorecard(@RequestHeader(WealthConstants.HEADER_AUTHORIZATION) String authorization) throws KarthiException;
+
+	// AI Discover: the shares that passed and where the search stands, for any signed-in user.
+	@PostMapping(WealthConstants.ADVISOR_DISCOVER)
+	ResponseEntity<ApiResponse<DiscoverListDto, Void>> discover(@RequestHeader(WealthConstants.HEADER_AUTHORIZATION) String authorization) throws KarthiException;
 }

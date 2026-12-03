@@ -743,6 +743,11 @@ public interface WealthFeignClient {
 			@RequestHeader(WealthConstants.HEADER_AUTHORIZATION) String authorization,
 			@RequestHeader(value = WealthConstants.HEADER_FORWARDED_FOR, required = false) String ip);
 
+	@PostMapping(WealthConstants.BSS_ADVISOR_BASE + WealthConstants.ADVISOR_DISCOVER)
+	ResponseEntity<ApiResponse<com.wealth.common.model.dto.advisor.DiscoverListDto, Void>> advisorDiscover(
+			@RequestHeader(WealthConstants.HEADER_AUTHORIZATION) String authorization,
+			@RequestHeader(value = WealthConstants.HEADER_FORWARDED_FOR, required = false) String ip);
+
 	@PostMapping(WealthConstants.BSS_INVESTMENTS_BASE + WealthConstants.INVESTMENTS_PRICE_HISTORY)
 	ResponseEntity<ApiResponse<PriceHistoryDto, Void>> investmentsPriceHistory(
 			@RequestHeader(WealthConstants.HEADER_AUTHORIZATION) String authorization,
