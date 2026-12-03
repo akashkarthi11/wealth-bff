@@ -600,6 +600,18 @@ public interface WealthFeignClient {
 	ResponseEntity<ApiResponse<com.wealth.common.model.dto.reward.RewardsViewDto, Void>> rewardsView(@RequestHeader(WealthConstants.HEADER_AUTHORIZATION) String authorization,
 			@RequestHeader(value = WealthConstants.HEADER_FORWARDED_FOR, required = false) String ip);
 
+	@PostMapping(WealthConstants.BSS_REWARDS_BASE + WealthConstants.REWARDS_OFFERS)
+	ResponseEntity<ApiResponse<com.wealth.common.model.dto.reward.OffersDto, Void>> rewardsOffers(@RequestHeader(WealthConstants.HEADER_AUTHORIZATION) String authorization,
+			@RequestHeader(value = WealthConstants.HEADER_FORWARDED_FOR, required = false) String ip);
+
+	@PostMapping(WealthConstants.BSS_REWARDS_BASE + WealthConstants.REWARDS_OFFER_SAVE)
+	ResponseEntity<ApiResponse<com.wealth.common.model.dto.reward.OffersDto, Void>> rewardsOfferSave(@RequestHeader(WealthConstants.HEADER_AUTHORIZATION) String authorization,
+			@RequestHeader(value = WealthConstants.HEADER_FORWARDED_FOR, required = false) String ip, @RequestBody com.wealth.common.model.dto.reward.OfferDto request);
+
+	@PostMapping(WealthConstants.BSS_REWARDS_BASE + WealthConstants.REWARDS_OFFER_DELETE)
+	ResponseEntity<ApiResponse<com.wealth.common.model.dto.reward.OffersDto, Void>> rewardsOfferDelete(@RequestHeader(WealthConstants.HEADER_AUTHORIZATION) String authorization,
+			@RequestHeader(value = WealthConstants.HEADER_FORWARDED_FOR, required = false) String ip, @RequestBody com.wealth.common.model.dto.IdRequestDto request);
+
 	@PostMapping(WealthConstants.BSS_ZERODHA_BASE + WealthConstants.BROKER_STATUS)
 	ResponseEntity<ApiResponse<com.wealth.common.model.dto.admin.ZerodhaStatusDto, Void>> zerodhaStatus(@RequestHeader(WealthConstants.HEADER_AUTHORIZATION) String authorization,
 			@RequestHeader(value = WealthConstants.HEADER_FORWARDED_FOR, required = false) String ip);

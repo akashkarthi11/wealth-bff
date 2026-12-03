@@ -319,6 +319,13 @@ public final class WealthConstants {
 	public static final String REWARDS_BASE = API_BASE + "/rewards";
 	public static final String BSS_REWARDS_BASE = "/wealth-service/api/v1/rewards";
 	public static final String REWARDS_VIEW = "/view";
+	public static final String REWARDS_OFFERS = "/offers";
+	public static final String REWARDS_OFFER_SAVE = "/offers/save";
+	public static final String REWARDS_OFFER_DELETE = "/offers/delete";
+	public static final int OFFER_TITLE_EDGE_MAX = 120;
+	public static final int OFFER_WORD_EDGE_MAX = 20;
+	public static final int OFFER_LIST_EDGE_MAX = 900;
+	public static final int OFFER_NOTES_EDGE_MAX = 500;
 	public static final String BSS_GMAIL_BASE = "/wealth-service/api/v1/gmail";
 	public static final String GMAIL_STATUS = "/status";
 	public static final String GMAIL_CONNECT_URL = "/connect-url";
