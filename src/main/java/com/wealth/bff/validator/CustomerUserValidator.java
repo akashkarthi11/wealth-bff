@@ -40,7 +40,7 @@ public final class CustomerUserValidator {
 	// Edge checks: lengths and no control characters; the BSS checks the values themselves (mobile shape, date format, menu key) again.
 	public static void validateProfile(ProfileSaveRequestDto request) {
 		requireBody(request);
-		if (!fine(request.getDisplayName(), WealthConstants.PROFILE_NAME_EDGE_MAX) || !fine(request.getMobile(), WealthConstants.PROFILE_MOBILE_EDGE_MAX)
+		if (!fine(request.getUpiId(), WealthConstants.PROFILE_NAME_EDGE_MAX) || !fine(request.getDisplayName(), WealthConstants.PROFILE_NAME_EDGE_MAX) || !fine(request.getMobile(), WealthConstants.PROFILE_MOBILE_EDGE_MAX)
 				|| !fine(request.getDateFormat(), WealthConstants.PROFILE_CODE_EDGE_MAX) || !fine(request.getHomeScreen(), WealthConstants.PROFILE_CODE_EDGE_MAX)) {
 			throw new KarthiException(BaseError.INVALID_REQUEST);
 		}
