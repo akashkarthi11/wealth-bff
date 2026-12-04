@@ -118,4 +118,15 @@ class DatabaseCopyJobTest {
 		Thread.sleep(1_100);
 		assertDoesNotThrow(() -> job.tick());
 	}
+
+	@Test
+	void theAgentRowPullRunsEveryTickEvenWhenTheCopyIsSwitchedOffAndAFailureNeverThrows() {
+		bssSettings(false, "");
+		when(feign.internalDatabasePullAgent(any())).thenThrow(new IllegalStateException("bss down"));
+		DatabaseCopyJob job = job(EVERY_SECOND, "the-service-key");
+		assertDoesNotThrow(() -> job.tick());
+		assertDoesNotThrow(() -> job.tick());
+		verify(feign, times(2)).internalDatabasePullAgent("the-service-key");
+		verify(feign, never()).internalDatabaseCopy(any());
+	}
 }

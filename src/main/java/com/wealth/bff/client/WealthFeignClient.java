@@ -285,6 +285,11 @@ public interface WealthFeignClient {
 	ResponseEntity<ApiResponse<Integer, Void>> internalDatabaseCopy(
 			@RequestHeader(value = WealthConstants.HEADER_SERVICE_KEY, required = false) String serviceKey);
 
+	// Service to service: every minute the BSS merges the AI agent's recent writes from the standby into the main. Returns the rows written.
+	@PostMapping(WealthConstants.BSS_INTERNAL_DATABASE_BASE + WealthConstants.INTERNAL_DATABASE_PULL_AGENT)
+	ResponseEntity<ApiResponse<Integer, Void>> internalDatabasePullAgent(
+			@RequestHeader(value = WealthConstants.HEADER_SERVICE_KEY, required = false) String serviceKey);
+
 	// Service to service: the BFF's once-a-minute tick for the nightly interest job (shared service key, no user token). Returns 1 when today's run was started.
 	@PostMapping(WealthConstants.BSS_INTERNAL_INTEREST_BASE + WealthConstants.INTERNAL_INTEREST_RUN_DUE)
 	ResponseEntity<ApiResponse<Integer, Void>> internalInterestRunDue(

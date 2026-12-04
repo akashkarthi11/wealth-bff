@@ -43,6 +43,7 @@ public class DatabaseCopyJob {
 		if (serviceKey.isEmpty()) {
 			return;
 		}
+		pullAgentRows();
 		DatabaseCopyJobSettingsDto saved = savedSettings();
 		if (saved != null && !saved.isEnabled()) {
 			return;
@@ -66,6 +67,15 @@ public class DatabaseCopyJob {
 				failing = true;
 				LOGGER.warn("The database copy tick could not reach the BSS (" + e.getClass().getSimpleName() + "); trying again next time");
 			}
+		}
+	}
+
+	// Every tick, whatever the copy cron: the AI agent writes on the standby, and the BSS merges those rows into the main so a run is seen as it moves.
+	private void pullAgentRows() {
+		try {
+			feignClient.internalDatabasePullAgent(serviceKey);
+		} catch (RuntimeException e) {
+			LOGGER.warn("The AI agent row pull could not reach the BSS (" + e.getClass().getSimpleName() + ")");
 		}
 	}
 
