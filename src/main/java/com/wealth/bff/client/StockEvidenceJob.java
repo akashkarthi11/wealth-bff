@@ -1,42 +1,71 @@
 package com.wealth.bff.client;
 
+import java.util.Date;
+import java.util.concurrent.atomic.AtomicInteger;
+
+import org.springframework.batch.core.Job;
+import org.springframework.batch.core.JobExecutionException;
+import org.springframework.batch.core.JobParameters;
+import org.springframework.batch.core.JobParametersBuilder;
+import org.springframework.batch.core.Step;
+import org.springframework.batch.core.job.builder.JobBuilder;
+import org.springframework.batch.core.launch.JobLauncher;
+import org.springframework.batch.core.launch.support.RunIdIncrementer;
+import org.springframework.batch.core.repository.JobRepository;
+import org.springframework.batch.core.step.builder.StepBuilder;
+import org.springframework.beans.factory.annotation.Qualifier;
 import org.springframework.beans.factory.annotation.Value;
+import org.springframework.context.annotation.Bean;
+import org.springframework.context.annotation.Configuration;
 import org.springframework.scheduling.annotation.Scheduled;
-import org.springframework.stereotype.Component;
+import org.springframework.transaction.PlatformTransactionManager;
 
 import com.wealth.bff.constants.WealthConstants;
+import com.wealth.common.job.KarthiJobExecutionListener;
 import com.wealth.common.logger.KarthiLogger;
 
-// Once a minute, asks the BSS to run the daily stock evidence job when it is due. The BSS decides (the job is on, a weekday, the admin's start time has passed, today's run not taken yet) and
-// runs the steps in order in the background: the Angel One price history of every held share, then the evidence collection (NSE statements, announcements, technical figures). The BFF only
-// starts the tick with the shared service key. fixedDelay means a slow BSS never gets two ticks at once. Without WEALTH_SERVICE_KEY it does nothing.
-@Component
+// The daily stock evidence tick as a Spring Batch job, built like growx-job-h2h (Job, Step, tasklet, JobLauncher). The cron comes from the env (WEALTH_STOCK_EVIDENCE_JOB_CRON, every minute by default);
+// the BSS still decides what is due. Each run asks the BSS to run the daily stock evidence job when it is due (on, weekday, start time passed, not run today), with the shared service key.
+@Configuration
 public class StockEvidenceJob {
 
 	private static final KarthiLogger LOGGER = new KarthiLogger(StockEvidenceJob.class);
 
-	private final WealthFeignClient feignClient;
-	private final String serviceKey;
-	private boolean failing;
+	private final AtomicInteger atomicJobId = new AtomicInteger();
 
-	public StockEvidenceJob(WealthFeignClient feignClient, @Value("${WEALTH_SERVICE_KEY:}") String serviceKey) {
-		this.feignClient = feignClient;
-		this.serviceKey = serviceKey == null ? "" : serviceKey;
+	private final JobLauncher jobLauncher;
+	private final JobRepository jobRepository;
+	private final KarthiJobExecutionListener jobExecutionListener;
+	private final StockEvidenceTasklet tasklet;
+	private final PlatformTransactionManager transactionManager;
+	private final Long karthiJobId;
+
+	public StockEvidenceJob(JobLauncher jobLauncher, JobRepository jobRepository, KarthiJobExecutionListener jobExecutionListener, StockEvidenceTasklet tasklet,
+			PlatformTransactionManager transactionManager, @Value("${wealth.jobid.stockEvidence:4}") Long karthiJobId) {
+		this.jobLauncher = jobLauncher;
+		this.jobRepository = jobRepository;
+		this.jobExecutionListener = jobExecutionListener;
+		this.tasklet = tasklet;
+		this.transactionManager = transactionManager;
+		this.karthiJobId = karthiJobId;
 	}
 
-	@Scheduled(fixedDelay = WealthConstants.BROKER_TICK_MILLIS, initialDelay = WealthConstants.BROKER_TICK_FIRST_DELAY_MILLIS)
-	public void tick() {
-		if (serviceKey.isEmpty()) {
-			return;
-		}
-		try {
-			feignClient.internalEvidenceRunDue(serviceKey);
-			failing = false;
-		} catch (RuntimeException e) {
-			if (!failing) {
-				failing = true;
-				LOGGER.warn("The stock evidence tick could not reach the BSS (" + e.getClass().getSimpleName() + "); trying again in a minute");
-			}
-		}
+	@Bean("stockEvidenceJobExecution")
+	public Job stockEvidenceJobExecution(@Qualifier("stockEvidenceJobStep") Step jobStep) {
+		return new JobBuilder("wealthStockEvidenceJob", jobRepository).incrementer(new RunIdIncrementer()).listener(jobExecutionListener).start(jobStep).build();
+	}
+
+	@Bean("stockEvidenceJobStep")
+	public Step stockEvidenceJobStep() {
+		return new StepBuilder("wealthStockEvidenceTasklet", jobRepository).tasklet(tasklet, transactionManager).build();
+	}
+
+	@Scheduled(cron = "${wealth.task.stockEvidence-cron:0 * * * * *}")
+	public void stockEvidenceJobSchedule() throws JobExecutionException {
+		LOGGER.debug("------- stockEvidenceJobSchedule called ---------");
+		atomicJobId.incrementAndGet();
+		JobParameters params = new JobParametersBuilder().addString(WealthConstants.TASK_PARAM_JOB_ID, atomicJobId.toString())
+				.addDate(WealthConstants.TASK_PARAM_DATE, new Date()).addLong(WealthConstants.TASK_PARAM_KARTHI_JOB_ID, karthiJobId).toJobParameters();
+		jobLauncher.run(stockEvidenceJobExecution(stockEvidenceJobStep()), params);
 	}
 }

@@ -1,42 +1,71 @@
 package com.wealth.bff.client;
 
+import java.util.Date;
+import java.util.concurrent.atomic.AtomicInteger;
+
+import org.springframework.batch.core.Job;
+import org.springframework.batch.core.JobExecutionException;
+import org.springframework.batch.core.JobParameters;
+import org.springframework.batch.core.JobParametersBuilder;
+import org.springframework.batch.core.Step;
+import org.springframework.batch.core.job.builder.JobBuilder;
+import org.springframework.batch.core.launch.JobLauncher;
+import org.springframework.batch.core.launch.support.RunIdIncrementer;
+import org.springframework.batch.core.repository.JobRepository;
+import org.springframework.batch.core.step.builder.StepBuilder;
+import org.springframework.beans.factory.annotation.Qualifier;
 import org.springframework.beans.factory.annotation.Value;
+import org.springframework.context.annotation.Bean;
+import org.springframework.context.annotation.Configuration;
 import org.springframework.scheduling.annotation.Scheduled;
-import org.springframework.stereotype.Component;
+import org.springframework.transaction.PlatformTransactionManager;
 
 import com.wealth.bff.constants.WealthConstants;
+import com.wealth.common.job.KarthiJobExecutionListener;
 import com.wealth.common.logger.KarthiLogger;
 
-// Once a minute, asks the BSS to start the Gmail read (alerts and statements) for the users who are due. The BSS holds the mailbox tokens and decides who is due (the user's switch and interval,
-// the admin's on/off); the BFF only starts the tick with the shared service key. The BSS does the reading in the background and answers at once. fixedDelay means a slow BSS never gets
-// two ticks at once. Without WEALTH_SERVICE_KEY it does nothing.
-@Component
+// The Gmail read tick as a Spring Batch job, built like growx-job-h2h (Job, Step, tasklet, JobLauncher). The cron comes from the env (WEALTH_GMAIL_SYNC_JOB_CRON, every minute by default);
+// the BSS still decides what is due. Each run asks the BSS to start the Gmail read (alerts and statements) for the users who are due, with the shared service key.
+@Configuration
 public class GmailSyncJob {
 
 	private static final KarthiLogger LOGGER = new KarthiLogger(GmailSyncJob.class);
 
-	private final WealthFeignClient feignClient;
-	private final String serviceKey;
-	private boolean failing;
+	private final AtomicInteger atomicJobId = new AtomicInteger();
 
-	public GmailSyncJob(WealthFeignClient feignClient, @Value("${WEALTH_SERVICE_KEY:}") String serviceKey) {
-		this.feignClient = feignClient;
-		this.serviceKey = serviceKey == null ? "" : serviceKey;
+	private final JobLauncher jobLauncher;
+	private final JobRepository jobRepository;
+	private final KarthiJobExecutionListener jobExecutionListener;
+	private final GmailSyncTasklet tasklet;
+	private final PlatformTransactionManager transactionManager;
+	private final Long karthiJobId;
+
+	public GmailSyncJob(JobLauncher jobLauncher, JobRepository jobRepository, KarthiJobExecutionListener jobExecutionListener, GmailSyncTasklet tasklet,
+			PlatformTransactionManager transactionManager, @Value("${wealth.jobid.gmailSync:3}") Long karthiJobId) {
+		this.jobLauncher = jobLauncher;
+		this.jobRepository = jobRepository;
+		this.jobExecutionListener = jobExecutionListener;
+		this.tasklet = tasklet;
+		this.transactionManager = transactionManager;
+		this.karthiJobId = karthiJobId;
 	}
 
-	@Scheduled(fixedDelay = WealthConstants.BROKER_TICK_MILLIS, initialDelay = WealthConstants.BROKER_TICK_FIRST_DELAY_MILLIS)
-	public void tick() {
-		if (serviceKey.isEmpty()) {
-			return;
-		}
-		try {
-			feignClient.internalGmailSyncDue(serviceKey);
-			failing = false;
-		} catch (RuntimeException e) {
-			if (!failing) {
-				failing = true;
-				LOGGER.warn("The Gmail read tick could not reach the BSS (" + e.getClass().getSimpleName() + "); trying again in a minute");
-			}
-		}
+	@Bean("gmailSyncJobExecution")
+	public Job gmailSyncJobExecution(@Qualifier("gmailSyncJobStep") Step jobStep) {
+		return new JobBuilder("wealthGmailSyncJob", jobRepository).incrementer(new RunIdIncrementer()).listener(jobExecutionListener).start(jobStep).build();
+	}
+
+	@Bean("gmailSyncJobStep")
+	public Step gmailSyncJobStep() {
+		return new StepBuilder("wealthGmailSyncTasklet", jobRepository).tasklet(tasklet, transactionManager).build();
+	}
+
+	@Scheduled(cron = "${wealth.task.gmailSync-cron:0 * * * * *}")
+	public void gmailSyncJobSchedule() throws JobExecutionException {
+		LOGGER.debug("------- gmailSyncJobSchedule called ---------");
+		atomicJobId.incrementAndGet();
+		JobParameters params = new JobParametersBuilder().addString(WealthConstants.TASK_PARAM_JOB_ID, atomicJobId.toString())
+				.addDate(WealthConstants.TASK_PARAM_DATE, new Date()).addLong(WealthConstants.TASK_PARAM_KARTHI_JOB_ID, karthiJobId).toJobParameters();
+		jobLauncher.run(gmailSyncJobExecution(gmailSyncJobStep()), params);
 	}
 }

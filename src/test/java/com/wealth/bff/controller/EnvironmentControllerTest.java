@@ -121,6 +121,23 @@ class EnvironmentControllerTest {
 	}
 
 	@Test
+	void theTaskJobCronIsForwardedWithTheTokenAndAMissingBodyIsRefusedAtTheEdge() {
+		ApiResponse<com.wealth.common.model.dto.admin.TaskJobSettingsDto, Void> body = new ApiResponse<>();
+		com.wealth.common.model.dto.admin.TaskJobSettingsDto ok = new com.wealth.common.model.dto.admin.TaskJobSettingsDto();
+		ok.setCron("0 */10 * * * *");
+		when(feign.environmentTaskJobGet("Bearer t", "203.0.113.5")).thenReturn(ResponseEntity.ok(body));
+		when(feign.environmentTaskJobUpdate("Bearer t", "203.0.113.5", ok)).thenReturn(ResponseEntity.ok(body));
+		when(feign.environmentTaskJobReset("Bearer t", "203.0.113.5")).thenReturn(ResponseEntity.status(HttpStatus.ACCEPTED).body(body));
+
+		assertEquals(body, controller.taskJobGet("Bearer t").getBody());
+		assertEquals(body, controller.taskJobUpdate("Bearer t", ok).getBody());
+		assertEquals(HttpStatus.ACCEPTED, controller.taskJobReset("Bearer t").getStatusCode());
+
+		assertEquals(BaseError.INVALID_REQUEST, assertThrows(KarthiException.class, () -> controller.taskJobUpdate("Bearer t", null)).getMessage());
+		verify(feign, times(1)).environmentTaskJobUpdate(any(), any(), any());
+	}
+
+	@Test
 	void theInterestJobSettingsAreForwardedWithTheTokenAndAMissingBodyIsRefusedAtTheEdge() {
 		ApiResponse<com.wealth.common.model.dto.admin.InterestJobSettingsDto, Void> body = new ApiResponse<>();
 		com.wealth.common.model.dto.admin.InterestJobSettingsDto ok = new com.wealth.common.model.dto.admin.InterestJobSettingsDto();

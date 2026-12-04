@@ -15,10 +15,10 @@ class StockEvidenceJobTest {
 	@Test
 	void everyTickAsksTheBssWithTheServiceKey() {
 		WealthFeignClient feign = mock(WealthFeignClient.class);
-		StockEvidenceJob job = new StockEvidenceJob(feign, "the-service-key");
+		StockEvidenceTasklet job = new StockEvidenceTasklet(feign, "the-service-key");
 
-		job.tick();
-		job.tick();
+		job.execute();
+		job.execute();
 
 		verify(feign, times(2)).internalEvidenceRunDue("the-service-key");
 	}
@@ -27,8 +27,8 @@ class StockEvidenceJobTest {
 	void withoutTheServiceKeyNothingIsCalled() {
 		WealthFeignClient feign = mock(WealthFeignClient.class);
 
-		new StockEvidenceJob(feign, "").tick();
-		new StockEvidenceJob(feign, null).tick();
+		new StockEvidenceTasklet(feign, "").execute();
+		new StockEvidenceTasklet(feign, null).execute();
 
 		verify(feign, never()).internalEvidenceRunDue(any());
 	}
@@ -37,10 +37,10 @@ class StockEvidenceJobTest {
 	void aBssThatCannotBeReachedNeverThrowsAndTheNextTickTriesAgain() {
 		WealthFeignClient feign = mock(WealthFeignClient.class);
 		when(feign.internalEvidenceRunDue(any())).thenThrow(new IllegalStateException("bss down"));
-		StockEvidenceJob job = new StockEvidenceJob(feign, "the-service-key");
+		StockEvidenceTasklet job = new StockEvidenceTasklet(feign, "the-service-key");
 
-		assertDoesNotThrow(job::tick);
-		assertDoesNotThrow(job::tick);
+		assertDoesNotThrow(() -> job.execute());
+		assertDoesNotThrow(() -> job.execute());
 
 		verify(feign, times(2)).internalEvidenceRunDue("the-service-key");
 	}

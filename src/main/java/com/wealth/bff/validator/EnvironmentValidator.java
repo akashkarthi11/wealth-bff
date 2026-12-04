@@ -10,6 +10,7 @@ import com.wealth.common.model.dto.admin.DatabaseCopyJobSettingsDto;
 import com.wealth.common.model.dto.admin.EvidenceJobSettingsDto;
 import com.wealth.common.model.dto.admin.InterestJobSettingsDto;
 import com.wealth.common.model.dto.admin.ResearchJobSettingsDto;
+import com.wealth.common.model.dto.admin.TaskJobSettingsDto;
 import com.wealth.common.model.dto.admin.GmailJobSettingsDto;
 import com.wealth.common.model.dto.admin.JobSettingsDto;
 
@@ -72,6 +73,13 @@ public final class EnvironmentValidator {
 
 	// The news research job settings: a body is there. The BSS decides which intervals are allowed. The read-only last-run fields are ignored.
 	public static void validateResearchJob(ResearchJobSettingsDto request) {
+		if (request == null) {
+			throw new KarthiException(BaseError.INVALID_REQUEST);
+		}
+	}
+
+	// The task job cron: a body is there. The BSS decides whether the text is a cron. The read-only customised flag is ignored.
+	public static void validateTaskJob(TaskJobSettingsDto request) {
 		if (request == null) {
 			throw new KarthiException(BaseError.INVALID_REQUEST);
 		}

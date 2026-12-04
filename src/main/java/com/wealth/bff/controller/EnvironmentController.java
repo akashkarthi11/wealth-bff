@@ -15,6 +15,7 @@ import com.wealth.common.model.dto.admin.DatabaseCopyJobSettingsDto;
 import com.wealth.common.model.dto.admin.EvidenceJobSettingsDto;
 import com.wealth.common.model.dto.admin.InterestJobSettingsDto;
 import com.wealth.common.model.dto.admin.ResearchJobSettingsDto;
+import com.wealth.common.model.dto.admin.TaskJobSettingsDto;
 import com.wealth.common.model.dto.admin.GmailJobSettingsDto;
 import com.wealth.common.model.dto.admin.JobSettingsDto;
 import com.wealth.common.utils.generic.RequestHeaderUtil;
@@ -85,6 +86,25 @@ public class EnvironmentController extends WealthBaseController implements IfEnv
 	public ResponseEntity<ApiResponse<ResearchJobSettingsDto, Void>> researchJobReset(String authorization) throws KarthiException {
 		LOGGER.info("Entering researchJobReset BFF");
 		return handleResponse(feignClient.environmentResearchJobReset(authorization, RequestHeaderUtil.getIp()));
+	}
+
+	@Override
+	public ResponseEntity<ApiResponse<TaskJobSettingsDto, Void>> taskJobGet(String authorization) throws KarthiException {
+		LOGGER.info("Entering taskJobGet BFF");
+		return handleResponse(feignClient.environmentTaskJobGet(authorization, RequestHeaderUtil.getIp()));
+	}
+
+	@Override
+	public ResponseEntity<ApiResponse<TaskJobSettingsDto, Void>> taskJobUpdate(String authorization, TaskJobSettingsDto request) throws KarthiException {
+		LOGGER.info("Entering taskJobUpdate BFF");
+		EnvironmentValidator.validateTaskJob(request);
+		return handleResponse(feignClient.environmentTaskJobUpdate(authorization, RequestHeaderUtil.getIp(), request));
+	}
+
+	@Override
+	public ResponseEntity<ApiResponse<TaskJobSettingsDto, Void>> taskJobReset(String authorization) throws KarthiException {
+		LOGGER.info("Entering taskJobReset BFF");
+		return handleResponse(feignClient.environmentTaskJobReset(authorization, RequestHeaderUtil.getIp()));
 	}
 
 	@Override

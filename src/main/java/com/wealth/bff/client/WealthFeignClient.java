@@ -60,6 +60,7 @@ import com.wealth.common.model.dto.admin.GmailJobSettingsDto;
 import com.wealth.common.model.dto.admin.GmailMailboxRequestDto;
 import com.wealth.common.model.dto.admin.InterestJobSettingsDto;
 import com.wealth.common.model.dto.admin.ResearchJobSettingsDto;
+import com.wealth.common.model.dto.admin.TaskJobSettingsDto;
 import com.wealth.common.model.dto.admin.JobSettingsDto;
 import com.wealth.common.model.dto.admin.IndstocksStatusDto;
 import com.wealth.common.model.dto.admin.GmailStatementResultDto;
@@ -389,6 +390,26 @@ public interface WealthFeignClient {
 	ResponseEntity<ApiResponse<ResearchJobSettingsDto, Void>> environmentResearchJobReset(
 			@RequestHeader(WealthConstants.HEADER_AUTHORIZATION) String authorization,
 			@RequestHeader(value = WealthConstants.HEADER_FORWARDED_FOR, required = false) String ip);
+
+	@PostMapping(WealthConstants.BSS_ENVIRONMENT_BASE + WealthConstants.ENV_TASK_JOBS_GET)
+	ResponseEntity<ApiResponse<TaskJobSettingsDto, Void>> environmentTaskJobGet(
+			@RequestHeader(WealthConstants.HEADER_AUTHORIZATION) String authorization,
+			@RequestHeader(value = WealthConstants.HEADER_FORWARDED_FOR, required = false) String ip);
+
+	@PostMapping(WealthConstants.BSS_ENVIRONMENT_BASE + WealthConstants.ENV_TASK_JOBS_UPDATE)
+	ResponseEntity<ApiResponse<TaskJobSettingsDto, Void>> environmentTaskJobUpdate(
+			@RequestHeader(WealthConstants.HEADER_AUTHORIZATION) String authorization,
+			@RequestHeader(value = WealthConstants.HEADER_FORWARDED_FOR, required = false) String ip, @RequestBody TaskJobSettingsDto request);
+
+	@PostMapping(WealthConstants.BSS_ENVIRONMENT_BASE + WealthConstants.ENV_TASK_JOBS_RESET)
+	ResponseEntity<ApiResponse<TaskJobSettingsDto, Void>> environmentTaskJobReset(
+			@RequestHeader(WealthConstants.HEADER_AUTHORIZATION) String authorization,
+			@RequestHeader(value = WealthConstants.HEADER_FORWARDED_FOR, required = false) String ip);
+
+	// Service to service: the saved task job cron (shared service key, no user token); blank when none is set.
+	@PostMapping(WealthConstants.BSS_INTERNAL_SETTINGS_BASE + WealthConstants.INTERNAL_TASK_CRON)
+	ResponseEntity<ApiResponse<TaskJobSettingsDto, Void>> internalTaskCron(
+			@RequestHeader(value = WealthConstants.HEADER_SERVICE_KEY, required = false) String serviceKey);
 
 	@PostMapping(WealthConstants.BSS_ENVIRONMENT_BASE + WealthConstants.ENV_DATABASE_COPY_JOBS_GET)
 	ResponseEntity<ApiResponse<DatabaseCopyJobSettingsDto, Void>> environmentDatabaseCopyJobGet(

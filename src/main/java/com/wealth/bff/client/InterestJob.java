@@ -1,41 +1,71 @@
 package com.wealth.bff.client;
 
+import java.util.Date;
+import java.util.concurrent.atomic.AtomicInteger;
+
+import org.springframework.batch.core.Job;
+import org.springframework.batch.core.JobExecutionException;
+import org.springframework.batch.core.JobParameters;
+import org.springframework.batch.core.JobParametersBuilder;
+import org.springframework.batch.core.Step;
+import org.springframework.batch.core.job.builder.JobBuilder;
+import org.springframework.batch.core.launch.JobLauncher;
+import org.springframework.batch.core.launch.support.RunIdIncrementer;
+import org.springframework.batch.core.repository.JobRepository;
+import org.springframework.batch.core.step.builder.StepBuilder;
+import org.springframework.beans.factory.annotation.Qualifier;
 import org.springframework.beans.factory.annotation.Value;
+import org.springframework.context.annotation.Bean;
+import org.springframework.context.annotation.Configuration;
 import org.springframework.scheduling.annotation.Scheduled;
-import org.springframework.stereotype.Component;
+import org.springframework.transaction.PlatformTransactionManager;
 
 import com.wealth.bff.constants.WealthConstants;
+import com.wealth.common.job.KarthiJobExecutionListener;
 import com.wealth.common.logger.KarthiLogger;
 
-// Once a minute, asks the BSS to run the nightly interest job when it is due. The BSS decides (02:00 India time has passed and today's run is not taken yet) and accrues the interest of every user's accounts
-// through yesterday. The BFF only starts the tick with the shared service key. fixedDelay means a slow BSS never gets two ticks at once. Without WEALTH_SERVICE_KEY it does nothing.
-@Component
+// The nightly interest tick as a Spring Batch job, built like growx-job-h2h (Job, Step, tasklet, JobLauncher). The cron comes from the env (WEALTH_INTEREST_JOB_CRON, every minute by default);
+// the BSS still decides what is due. Each run asks the BSS to run the nightly interest job when it is due (02:00 India time passed, not run today), with the shared service key.
+@Configuration
 public class InterestJob {
 
 	private static final KarthiLogger LOGGER = new KarthiLogger(InterestJob.class);
 
-	private final WealthFeignClient feignClient;
-	private final String serviceKey;
-	private boolean failing;
+	private final AtomicInteger atomicJobId = new AtomicInteger();
 
-	public InterestJob(WealthFeignClient feignClient, @Value("${WEALTH_SERVICE_KEY:}") String serviceKey) {
-		this.feignClient = feignClient;
-		this.serviceKey = serviceKey == null ? "" : serviceKey;
+	private final JobLauncher jobLauncher;
+	private final JobRepository jobRepository;
+	private final KarthiJobExecutionListener jobExecutionListener;
+	private final InterestTasklet tasklet;
+	private final PlatformTransactionManager transactionManager;
+	private final Long karthiJobId;
+
+	public InterestJob(JobLauncher jobLauncher, JobRepository jobRepository, KarthiJobExecutionListener jobExecutionListener, InterestTasklet tasklet,
+			PlatformTransactionManager transactionManager, @Value("${wealth.jobid.interest:5}") Long karthiJobId) {
+		this.jobLauncher = jobLauncher;
+		this.jobRepository = jobRepository;
+		this.jobExecutionListener = jobExecutionListener;
+		this.tasklet = tasklet;
+		this.transactionManager = transactionManager;
+		this.karthiJobId = karthiJobId;
 	}
 
-	@Scheduled(fixedDelay = WealthConstants.BROKER_TICK_MILLIS, initialDelay = WealthConstants.BROKER_TICK_FIRST_DELAY_MILLIS)
-	public void tick() {
-		if (serviceKey.isEmpty()) {
-			return;
-		}
-		try {
-			feignClient.internalInterestRunDue(serviceKey);
-			failing = false;
-		} catch (RuntimeException e) {
-			if (!failing) {
-				failing = true;
-				LOGGER.warn("The interest tick could not reach the BSS (" + e.getClass().getSimpleName() + "); trying again in a minute");
-			}
-		}
+	@Bean("interestJobExecution")
+	public Job interestJobExecution(@Qualifier("interestJobStep") Step jobStep) {
+		return new JobBuilder("wealthInterestJob", jobRepository).incrementer(new RunIdIncrementer()).listener(jobExecutionListener).start(jobStep).build();
+	}
+
+	@Bean("interestJobStep")
+	public Step interestJobStep() {
+		return new StepBuilder("wealthInterestTasklet", jobRepository).tasklet(tasklet, transactionManager).build();
+	}
+
+	@Scheduled(cron = "${wealth.task.interest-cron:0 * * * * *}")
+	public void interestJobSchedule() throws JobExecutionException {
+		LOGGER.debug("------- interestJobSchedule called ---------");
+		atomicJobId.incrementAndGet();
+		JobParameters params = new JobParametersBuilder().addString(WealthConstants.TASK_PARAM_JOB_ID, atomicJobId.toString())
+				.addDate(WealthConstants.TASK_PARAM_DATE, new Date()).addLong(WealthConstants.TASK_PARAM_KARTHI_JOB_ID, karthiJobId).toJobParameters();
+		jobLauncher.run(interestJobExecution(interestJobStep()), params);
 	}
 }

@@ -15,10 +15,10 @@ class GmailSyncJobTest {
 	@Test
 	void everyTickAsksTheBssWithTheServiceKey() {
 		WealthFeignClient feign = mock(WealthFeignClient.class);
-		GmailSyncJob job = new GmailSyncJob(feign, "the-service-key");
+		GmailSyncTasklet job = new GmailSyncTasklet(feign, "the-service-key");
 
-		job.tick();
-		job.tick();
+		job.execute();
+		job.execute();
 
 		verify(feign, times(2)).internalGmailSyncDue("the-service-key");
 	}
@@ -27,8 +27,8 @@ class GmailSyncJobTest {
 	void withoutTheServiceKeyNothingIsCalled() {
 		WealthFeignClient feign = mock(WealthFeignClient.class);
 
-		new GmailSyncJob(feign, "").tick();
-		new GmailSyncJob(feign, null).tick();
+		new GmailSyncTasklet(feign, "").execute();
+		new GmailSyncTasklet(feign, null).execute();
 
 		verify(feign, never()).internalGmailSyncDue(any());
 	}
@@ -37,10 +37,10 @@ class GmailSyncJobTest {
 	void aBssThatCannotBeReachedNeverThrowsAndTheNextTickTriesAgain() {
 		WealthFeignClient feign = mock(WealthFeignClient.class);
 		when(feign.internalGmailSyncDue(any())).thenThrow(new IllegalStateException("bss down"));
-		GmailSyncJob job = new GmailSyncJob(feign, "the-service-key");
+		GmailSyncTasklet job = new GmailSyncTasklet(feign, "the-service-key");
 
-		assertDoesNotThrow(job::tick);
-		assertDoesNotThrow(job::tick);
+		assertDoesNotThrow(() -> job.execute());
+		assertDoesNotThrow(() -> job.execute());
 
 		verify(feign, times(2)).internalGmailSyncDue("the-service-key");
 	}

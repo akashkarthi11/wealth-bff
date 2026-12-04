@@ -1,41 +1,71 @@
 package com.wealth.bff.client;
 
+import java.util.Date;
+import java.util.concurrent.atomic.AtomicInteger;
+
+import org.springframework.batch.core.Job;
+import org.springframework.batch.core.JobExecutionException;
+import org.springframework.batch.core.JobParameters;
+import org.springframework.batch.core.JobParametersBuilder;
+import org.springframework.batch.core.Step;
+import org.springframework.batch.core.job.builder.JobBuilder;
+import org.springframework.batch.core.launch.JobLauncher;
+import org.springframework.batch.core.launch.support.RunIdIncrementer;
+import org.springframework.batch.core.repository.JobRepository;
+import org.springframework.batch.core.step.builder.StepBuilder;
+import org.springframework.beans.factory.annotation.Qualifier;
 import org.springframework.beans.factory.annotation.Value;
+import org.springframework.context.annotation.Bean;
+import org.springframework.context.annotation.Configuration;
 import org.springframework.scheduling.annotation.Scheduled;
-import org.springframework.stereotype.Component;
+import org.springframework.transaction.PlatformTransactionManager;
 
 import com.wealth.bff.constants.WealthConstants;
+import com.wealth.common.job.KarthiJobExecutionListener;
 import com.wealth.common.logger.KarthiLogger;
 
-// Once a minute, asks the BSS to fetch the Angel One holdings of the users who are due. The BSS holds the logins and decides who is due (market hours, each user's interval, holidays);
-// the BFF only starts the tick with the shared service key. fixedDelay means a slow BSS never gets two ticks at once. Without WEALTH_SERVICE_KEY it does nothing.
-@Component
+// The Angel One fetch tick as a Spring Batch job, built like growx-job-h2h (Job, Step, tasklet, JobLauncher). The cron comes from the env (WEALTH_BROKER_SYNC_JOB_CRON, every minute by default);
+// the BSS still decides what is due. Each run asks the BSS to fetch the Angel One holdings of the users who are due (market hours, each user's interval, holidays), with the shared service key.
+@Configuration
 public class BrokerSyncJob {
 
 	private static final KarthiLogger LOGGER = new KarthiLogger(BrokerSyncJob.class);
 
-	private final WealthFeignClient feignClient;
-	private final String serviceKey;
-	private boolean failing;
+	private final AtomicInteger atomicJobId = new AtomicInteger();
 
-	public BrokerSyncJob(WealthFeignClient feignClient, @Value("${WEALTH_SERVICE_KEY:}") String serviceKey) {
-		this.feignClient = feignClient;
-		this.serviceKey = serviceKey == null ? "" : serviceKey;
+	private final JobLauncher jobLauncher;
+	private final JobRepository jobRepository;
+	private final KarthiJobExecutionListener jobExecutionListener;
+	private final BrokerSyncTasklet tasklet;
+	private final PlatformTransactionManager transactionManager;
+	private final Long karthiJobId;
+
+	public BrokerSyncJob(JobLauncher jobLauncher, JobRepository jobRepository, KarthiJobExecutionListener jobExecutionListener, BrokerSyncTasklet tasklet,
+			PlatformTransactionManager transactionManager, @Value("${wealth.jobid.brokerSync:2}") Long karthiJobId) {
+		this.jobLauncher = jobLauncher;
+		this.jobRepository = jobRepository;
+		this.jobExecutionListener = jobExecutionListener;
+		this.tasklet = tasklet;
+		this.transactionManager = transactionManager;
+		this.karthiJobId = karthiJobId;
 	}
 
-	@Scheduled(fixedDelay = WealthConstants.BROKER_TICK_MILLIS, initialDelay = WealthConstants.BROKER_TICK_FIRST_DELAY_MILLIS)
-	public void tick() {
-		if (serviceKey.isEmpty()) {
-			return;
-		}
-		try {
-			feignClient.internalBrokerSyncDue(serviceKey);
-			failing = false;
-		} catch (RuntimeException e) {
-			if (!failing) {
-				failing = true;
-				LOGGER.warn("The Angel One fetch tick could not reach the BSS (" + e.getClass().getSimpleName() + "); trying again in a minute");
-			}
-		}
+	@Bean("brokerSyncJobExecution")
+	public Job brokerSyncJobExecution(@Qualifier("brokerSyncJobStep") Step jobStep) {
+		return new JobBuilder("wealthBrokerSyncJob", jobRepository).incrementer(new RunIdIncrementer()).listener(jobExecutionListener).start(jobStep).build();
+	}
+
+	@Bean("brokerSyncJobStep")
+	public Step brokerSyncJobStep() {
+		return new StepBuilder("wealthBrokerSyncTasklet", jobRepository).tasklet(tasklet, transactionManager).build();
+	}
+
+	@Scheduled(cron = "${wealth.task.brokerSync-cron:0 * * * * *}")
+	public void brokerSyncJobSchedule() throws JobExecutionException {
+		LOGGER.debug("------- brokerSyncJobSchedule called ---------");
+		atomicJobId.incrementAndGet();
+		JobParameters params = new JobParametersBuilder().addString(WealthConstants.TASK_PARAM_JOB_ID, atomicJobId.toString())
+				.addDate(WealthConstants.TASK_PARAM_DATE, new Date()).addLong(WealthConstants.TASK_PARAM_KARTHI_JOB_ID, karthiJobId).toJobParameters();
+		jobLauncher.run(brokerSyncJobExecution(brokerSyncJobStep()), params);
 	}
 }
