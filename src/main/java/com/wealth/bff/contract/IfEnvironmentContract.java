@@ -63,6 +63,10 @@ public interface IfEnvironmentContract {
 	ResponseEntity<ApiResponse<ConnectionDto, Void>> postgresGet(@RequestHeader(WealthConstants.HEADER_AUTHORIZATION) String authorization)
 			throws KarthiException;
 
+	@PostMapping(WealthConstants.ENV_POSTGRES_STANDBY_GET)
+	ResponseEntity<ApiResponse<ConnectionDto, Void>> postgresStandbyGet(@RequestHeader(WealthConstants.HEADER_AUTHORIZATION) String authorization)
+			throws KarthiException;
+
 	@PostMapping(WealthConstants.ENV_POSTGRES_UPDATE)
 	ResponseEntity<ApiResponse<ConnectionDto, Void>> postgresUpdate(@RequestHeader(WealthConstants.HEADER_AUTHORIZATION) String authorization,
 			@RequestBody ConnectionRequestDto request) throws KarthiException;
