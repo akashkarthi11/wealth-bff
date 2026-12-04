@@ -279,6 +279,11 @@ public interface WealthFeignClient {
 	ResponseEntity<ApiResponse<Integer, Void>> internalEvidenceRunDue(
 			@RequestHeader(value = WealthConstants.HEADER_SERVICE_KEY, required = false) String serviceKey);
 
+	// Service to service: the BFF's hourly tick for the standby database copy (shared service key, no user token). Returns the number of tables copied, 0 when nothing ran.
+	@PostMapping(WealthConstants.BSS_INTERNAL_DATABASE_BASE + WealthConstants.INTERNAL_DATABASE_COPY)
+	ResponseEntity<ApiResponse<Integer, Void>> internalDatabaseCopy(
+			@RequestHeader(value = WealthConstants.HEADER_SERVICE_KEY, required = false) String serviceKey);
+
 	// Service to service: the BFF's once-a-minute tick for the nightly interest job (shared service key, no user token). Returns 1 when today's run was started.
 	@PostMapping(WealthConstants.BSS_INTERNAL_INTEREST_BASE + WealthConstants.INTERNAL_INTEREST_RUN_DUE)
 	ResponseEntity<ApiResponse<Integer, Void>> internalInterestRunDue(
