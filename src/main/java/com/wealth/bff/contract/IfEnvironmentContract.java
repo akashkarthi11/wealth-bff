@@ -11,6 +11,7 @@ import com.wealth.common.generic.ApiResponse;
 import com.wealth.common.generic.KarthiException;
 import com.wealth.common.model.dto.admin.ConnectionDto;
 import com.wealth.common.model.dto.admin.ConnectionRequestDto;
+import com.wealth.common.model.dto.admin.DatabaseCopyJobSettingsDto;
 import com.wealth.common.model.dto.admin.EvidenceJobSettingsDto;
 import com.wealth.common.model.dto.admin.InterestJobSettingsDto;
 import com.wealth.common.model.dto.admin.ResearchJobSettingsDto;
@@ -125,6 +126,19 @@ public interface IfEnvironmentContract {
 
 	@PostMapping(WealthConstants.ENV_RESEARCH_JOBS_RESET)
 	ResponseEntity<ApiResponse<ResearchJobSettingsDto, Void>> researchJobReset(@RequestHeader(WealthConstants.HEADER_AUTHORIZATION) String authorization)
+			throws KarthiException;
+
+	// Admin: the standby database copy job cron (six-field); blank means the BFF env cron. Decided and kept in the BSS.
+	@PostMapping(WealthConstants.ENV_DATABASE_COPY_JOBS_GET)
+	ResponseEntity<ApiResponse<DatabaseCopyJobSettingsDto, Void>> databaseCopyJobGet(@RequestHeader(WealthConstants.HEADER_AUTHORIZATION) String authorization)
+			throws KarthiException;
+
+	@PostMapping(WealthConstants.ENV_DATABASE_COPY_JOBS_UPDATE)
+	ResponseEntity<ApiResponse<DatabaseCopyJobSettingsDto, Void>> databaseCopyJobUpdate(@RequestHeader(WealthConstants.HEADER_AUTHORIZATION) String authorization,
+			@RequestBody DatabaseCopyJobSettingsDto request) throws KarthiException;
+
+	@PostMapping(WealthConstants.ENV_DATABASE_COPY_JOBS_RESET)
+	ResponseEntity<ApiResponse<DatabaseCopyJobSettingsDto, Void>> databaseCopyJobReset(@RequestHeader(WealthConstants.HEADER_AUTHORIZATION) String authorization)
 			throws KarthiException;
 
 	// Admin: the Gmail timed read settings (on or off, default and allowed intervals). Decided and kept in the BSS.

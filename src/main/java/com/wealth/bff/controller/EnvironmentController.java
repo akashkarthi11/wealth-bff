@@ -11,6 +11,7 @@ import com.wealth.common.generic.KarthiException;
 import com.wealth.common.logger.KarthiLogger;
 import com.wealth.common.model.dto.admin.ConnectionDto;
 import com.wealth.common.model.dto.admin.ConnectionRequestDto;
+import com.wealth.common.model.dto.admin.DatabaseCopyJobSettingsDto;
 import com.wealth.common.model.dto.admin.EvidenceJobSettingsDto;
 import com.wealth.common.model.dto.admin.InterestJobSettingsDto;
 import com.wealth.common.model.dto.admin.ResearchJobSettingsDto;
@@ -84,6 +85,25 @@ public class EnvironmentController extends WealthBaseController implements IfEnv
 	public ResponseEntity<ApiResponse<ResearchJobSettingsDto, Void>> researchJobReset(String authorization) throws KarthiException {
 		LOGGER.info("Entering researchJobReset BFF");
 		return handleResponse(feignClient.environmentResearchJobReset(authorization, RequestHeaderUtil.getIp()));
+	}
+
+	@Override
+	public ResponseEntity<ApiResponse<DatabaseCopyJobSettingsDto, Void>> databaseCopyJobGet(String authorization) throws KarthiException {
+		LOGGER.info("Entering databaseCopyJobGet BFF");
+		return handleResponse(feignClient.environmentDatabaseCopyJobGet(authorization, RequestHeaderUtil.getIp()));
+	}
+
+	@Override
+	public ResponseEntity<ApiResponse<DatabaseCopyJobSettingsDto, Void>> databaseCopyJobUpdate(String authorization, DatabaseCopyJobSettingsDto request) throws KarthiException {
+		LOGGER.info("Entering databaseCopyJobUpdate BFF");
+		EnvironmentValidator.validateDatabaseCopyJob(request);
+		return handleResponse(feignClient.environmentDatabaseCopyJobUpdate(authorization, RequestHeaderUtil.getIp(), request));
+	}
+
+	@Override
+	public ResponseEntity<ApiResponse<DatabaseCopyJobSettingsDto, Void>> databaseCopyJobReset(String authorization) throws KarthiException {
+		LOGGER.info("Entering databaseCopyJobReset BFF");
+		return handleResponse(feignClient.environmentDatabaseCopyJobReset(authorization, RequestHeaderUtil.getIp()));
 	}
 
 	@Override

@@ -88,6 +88,13 @@ public final class WealthConstants {
 	public static final String INTERNAL_EVIDENCE_RUN_DUE = "/run-due";
 	public static final String BSS_INTERNAL_DATABASE_BASE = "/wealth-service/api/v1/internal/database";
 	public static final String INTERNAL_DATABASE_COPY = "/copy";
+	// The standby database copy job: the Environment screen routes and the BSS read of its cron.
+	public static final String ENV_DATABASE_COPY_JOBS_GET = "/jobs/database-copy/get";
+	public static final String ENV_DATABASE_COPY_JOBS_UPDATE = "/jobs/database-copy/update";
+	public static final String ENV_DATABASE_COPY_JOBS_RESET = "/jobs/database-copy/reset";
+	public static final String INTERNAL_DATABASE_COPY_CRON = "/copy-cron";
+	public static final String DATABASE_COPY_DEFAULT_CRON = "0 7 * * * *";
+	public static final String DATABASE_COPY_TIME_ZONE = "Asia/Kolkata";
 	public static final String BSS_INTERNAL_INTEREST_BASE = "/wealth-service/api/v1/internal/interest";
 	public static final String INTERNAL_INTEREST_RUN_DUE = "/run-due";
 	public static final String INTEREST_BASE = API_BASE + "/interest";

@@ -6,6 +6,7 @@ import com.wealth.bff.constants.WealthConstants;
 import com.wealth.common.generic.BaseError;
 import com.wealth.common.generic.KarthiException;
 import com.wealth.common.model.dto.admin.ConnectionRequestDto;
+import com.wealth.common.model.dto.admin.DatabaseCopyJobSettingsDto;
 import com.wealth.common.model.dto.admin.EvidenceJobSettingsDto;
 import com.wealth.common.model.dto.admin.InterestJobSettingsDto;
 import com.wealth.common.model.dto.admin.ResearchJobSettingsDto;
@@ -71,6 +72,13 @@ public final class EnvironmentValidator {
 
 	// The news research job settings: a body is there. The BSS decides which intervals are allowed. The read-only last-run fields are ignored.
 	public static void validateResearchJob(ResearchJobSettingsDto request) {
+		if (request == null) {
+			throw new KarthiException(BaseError.INVALID_REQUEST);
+		}
+	}
+
+	// The database copy job settings: a body is required. The BSS decides whether the cron itself is a valid six-field expression.
+	public static void validateDatabaseCopyJob(DatabaseCopyJobSettingsDto request) {
 		if (request == null) {
 			throw new KarthiException(BaseError.INVALID_REQUEST);
 		}

@@ -39,6 +39,7 @@ import com.wealth.common.model.dto.account.AccountsOverviewDto;
 import com.wealth.common.model.dto.admin.ApiUsageDto;
 import com.wealth.common.model.dto.admin.ApiUsageRequestDto;
 import com.wealth.common.model.dto.admin.ConnectionDto;
+import com.wealth.common.model.dto.admin.DatabaseCopyJobSettingsDto;
 import com.wealth.common.model.dto.admin.GmailAppSaveRequestDto;
 import com.wealth.common.model.dto.admin.GmailConnectRequestDto;
 import com.wealth.common.model.dto.admin.GmailConnectUrlDto;
@@ -368,6 +369,26 @@ public interface WealthFeignClient {
 	ResponseEntity<ApiResponse<ResearchJobSettingsDto, Void>> environmentResearchJobReset(
 			@RequestHeader(WealthConstants.HEADER_AUTHORIZATION) String authorization,
 			@RequestHeader(value = WealthConstants.HEADER_FORWARDED_FOR, required = false) String ip);
+
+	@PostMapping(WealthConstants.BSS_ENVIRONMENT_BASE + WealthConstants.ENV_DATABASE_COPY_JOBS_GET)
+	ResponseEntity<ApiResponse<DatabaseCopyJobSettingsDto, Void>> environmentDatabaseCopyJobGet(
+			@RequestHeader(WealthConstants.HEADER_AUTHORIZATION) String authorization,
+			@RequestHeader(value = WealthConstants.HEADER_FORWARDED_FOR, required = false) String ip);
+
+	@PostMapping(WealthConstants.BSS_ENVIRONMENT_BASE + WealthConstants.ENV_DATABASE_COPY_JOBS_UPDATE)
+	ResponseEntity<ApiResponse<DatabaseCopyJobSettingsDto, Void>> environmentDatabaseCopyJobUpdate(
+			@RequestHeader(WealthConstants.HEADER_AUTHORIZATION) String authorization,
+			@RequestHeader(value = WealthConstants.HEADER_FORWARDED_FOR, required = false) String ip, @RequestBody DatabaseCopyJobSettingsDto request);
+
+	@PostMapping(WealthConstants.BSS_ENVIRONMENT_BASE + WealthConstants.ENV_DATABASE_COPY_JOBS_RESET)
+	ResponseEntity<ApiResponse<DatabaseCopyJobSettingsDto, Void>> environmentDatabaseCopyJobReset(
+			@RequestHeader(WealthConstants.HEADER_AUTHORIZATION) String authorization,
+			@RequestHeader(value = WealthConstants.HEADER_FORWARDED_FOR, required = false) String ip);
+
+	// Service to service: the saved database copy job cron (shared service key, no user token); blank when none is set.
+	@PostMapping(WealthConstants.BSS_INTERNAL_DATABASE_BASE + WealthConstants.INTERNAL_DATABASE_COPY_CRON)
+	ResponseEntity<ApiResponse<DatabaseCopyJobSettingsDto, Void>> internalDatabaseCopyCron(
+			@RequestHeader(value = WealthConstants.HEADER_SERVICE_KEY, required = false) String serviceKey);
 
 	@PostMapping(WealthConstants.BSS_GMAIL_BASE + WealthConstants.GMAIL_AUTO_SAVE)
 	ResponseEntity<ApiResponse<GmailStatusDto, Void>> gmailAutoSave(
