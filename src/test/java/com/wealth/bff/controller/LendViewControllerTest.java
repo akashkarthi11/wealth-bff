@@ -50,6 +50,18 @@ class LendViewControllerTest {
 	}
 
 	@Test
+	void thePayDetailsOfTheViewSurviveTheJsonRoundTripBetweenTheBssAndThePage() throws Exception {
+		com.fasterxml.jackson.databind.ObjectMapper mapper = new com.fasterxml.jackson.databind.ObjectMapper();
+		LendViewDto dto = new LendViewDto();
+		dto.setPayUpiId("karthi@oksbi");
+		dto.setPayName("Karthi");
+		LendViewDto back = mapper.readValue(mapper.writeValueAsString(dto), LendViewDto.class);
+
+		assertEquals("karthi@oksbi", back.getPayUpiId());
+		assertEquals("Karthi", back.getPayName());
+	}
+
+	@Test
 	void aSecretThatCannotBeRealIsRefusedBeforeTheBss() {
 		WealthFeignClient feign = mock(WealthFeignClient.class);
 		LendViewController controller = new LendViewController(feign);
