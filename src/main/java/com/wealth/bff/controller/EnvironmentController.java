@@ -216,6 +216,20 @@ public class EnvironmentController extends WealthBaseController implements IfEnv
 	}
 
 	@Override
+	public ResponseEntity<ApiResponse<ConnectionDto, Void>> postgresActive(String authorization, ConnectionRequestDto request) throws KarthiException {
+		LOGGER.info("Entering postgresActive BFF");
+		EnvironmentValidator.validateActive(request);
+		return handleResponse(feignClient.environmentPostgresActive(authorization, RequestHeaderUtil.getIp(), request));
+	}
+
+	@Override
+	public ResponseEntity<ApiResponse<ConnectionDto, Void>> postgresStandbyActive(String authorization, ConnectionRequestDto request) throws KarthiException {
+		LOGGER.info("Entering postgresStandbyActive BFF");
+		EnvironmentValidator.validateActive(request);
+		return handleResponse(feignClient.environmentPostgresStandbyActive(authorization, RequestHeaderUtil.getIp(), request));
+	}
+
+	@Override
 	public ResponseEntity<ApiResponse<ConnectionDto, Void>> postgresUpdate(String authorization, ConnectionRequestDto request) throws KarthiException {
 		LOGGER.info("Entering postgresUpdate BFF");
 		EnvironmentValidator.validateAddress(request);

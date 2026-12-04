@@ -210,6 +210,16 @@ public interface WealthFeignClient {
 			@RequestHeader(WealthConstants.HEADER_AUTHORIZATION) String authorization,
 			@RequestHeader(value = WealthConstants.HEADER_FORWARDED_FOR, required = false) String ip);
 
+	@PostMapping(WealthConstants.BSS_ENVIRONMENT_BASE + WealthConstants.ENV_POSTGRES_ACTIVE)
+	ResponseEntity<ApiResponse<ConnectionDto, Void>> environmentPostgresActive(
+			@RequestHeader(WealthConstants.HEADER_AUTHORIZATION) String authorization,
+			@RequestHeader(value = WealthConstants.HEADER_FORWARDED_FOR, required = false) String ip, @RequestBody ConnectionRequestDto request);
+
+	@PostMapping(WealthConstants.BSS_ENVIRONMENT_BASE + WealthConstants.ENV_POSTGRES_STANDBY_ACTIVE)
+	ResponseEntity<ApiResponse<ConnectionDto, Void>> environmentPostgresStandbyActive(
+			@RequestHeader(WealthConstants.HEADER_AUTHORIZATION) String authorization,
+			@RequestHeader(value = WealthConstants.HEADER_FORWARDED_FOR, required = false) String ip, @RequestBody ConnectionRequestDto request);
+
 	@PostMapping(WealthConstants.BSS_ENVIRONMENT_BASE + WealthConstants.ENV_POSTGRES_UPDATE)
 	ResponseEntity<ApiResponse<ConnectionDto, Void>> environmentPostgresUpdate(
 			@RequestHeader(WealthConstants.HEADER_AUTHORIZATION) String authorization,
