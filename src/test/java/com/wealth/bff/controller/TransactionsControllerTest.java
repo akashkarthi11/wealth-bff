@@ -67,6 +67,14 @@ class TransactionsControllerTest {
 	}
 
 	@Test
+	void theExactTimeOfATransactionSurvivesTheJsonTheBffReadsAndSends() throws Exception {
+		com.fasterxml.jackson.databind.ObjectMapper mapper = new com.fasterxml.jackson.databind.ObjectMapper();
+		TransactionDto read = mapper.readValue("{\"id\":\"a\",\"occurredOn\":\"2026-12-04\",\"occurredAt\":\"2026-12-04T08:17:49Z\"}", TransactionDto.class);
+		assertEquals("2026-12-04T08:17:49Z", read.getOccurredAt());
+		assertEquals("2026-12-04T08:17:49Z", mapper.readTree(mapper.writeValueAsString(read)).path("occurredAt").asText());
+	}
+
+	@Test
 	void theSummaryIsForwardedWithTheTokenAndTheCallerIpAndABadFilterNeverReachesTheBss() {
 		TransactionPageRequestDto filter = new TransactionPageRequestDto();
 		filter.setKind("expense");
