@@ -43,8 +43,12 @@ public class DatabaseCopyJob {
 		if (serviceKey.isEmpty()) {
 			return;
 		}
+		DatabaseCopyJobSettingsDto saved = savedSettings();
+		if (saved != null && !saved.isEnabled()) {
+			return;
+		}
 		ZonedDateTime now = ZonedDateTime.now(ZONE);
-		String cron = currentCron();
+		String cron = currentCron(saved);
 		if (!cron.equals(activeCron) || nextRun == null) {
 			activeCron = cron;
 			nextRun = CronExpression.parse(cron).next(now);
@@ -66,22 +70,21 @@ public class DatabaseCopyJob {
 	}
 
 	// The screen's cron when it is set and valid, else the env cron, else the shipped default.
-	private String currentCron() {
-		String saved = savedCron();
-		if (!saved.isEmpty() && CronExpression.isValidExpression(saved)) {
-			return saved;
+	private String currentCron(DatabaseCopyJobSettingsDto saved) {
+		String cron = saved == null || saved.getCron() == null ? "" : saved.getCron().trim();
+		if (!cron.isEmpty() && CronExpression.isValidExpression(cron)) {
+			return cron;
 		}
 		return CronExpression.isValidExpression(envCron.trim()) ? envCron.trim() : WealthConstants.DATABASE_COPY_DEFAULT_CRON;
 	}
 
-	private String savedCron() {
+	private DatabaseCopyJobSettingsDto savedSettings() {
 		try {
 			ResponseEntity<ApiResponse<DatabaseCopyJobSettingsDto, Void>> answer = feignClient.internalDatabaseCopyCron(serviceKey);
-			DatabaseCopyJobSettingsDto saved = answer.getBody() == null ? null : answer.getBody().getData();
-			return saved == null || saved.getCron() == null ? "" : saved.getCron().trim();
+			return answer.getBody() == null ? null : answer.getBody().getData();
 		} catch (RuntimeException e) {
 			LOGGER.warn("The database copy job cron could not be read from the BSS (" + e.getClass().getSimpleName() + "); the env cron is used");
-			return "";
+			return null;
 		}
 	}
 }

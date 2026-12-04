@@ -26,8 +26,13 @@ class DatabaseCopyJobTest {
 	}
 
 	private void bssCron(String cron) {
+		bssSettings(true, cron);
+	}
+
+	private void bssSettings(boolean enabled, String cron) {
 		ApiResponse<DatabaseCopyJobSettingsDto, Void> body = new ApiResponse<>();
 		DatabaseCopyJobSettingsDto dto = new DatabaseCopyJobSettingsDto();
+		dto.setEnabled(enabled);
 		dto.setCron(cron);
 		body.setData(dto);
 		when(feign.internalDatabaseCopyCron("the-service-key")).thenReturn(ResponseEntity.ok(body));
@@ -84,6 +89,18 @@ class DatabaseCopyJobTest {
 		down.tick();
 
 		verify(feign, times(3)).internalDatabaseCopy("the-service-key");
+	}
+
+	@Test
+	void aDisabledJobNeverCallsTheCopyEvenPastItsCronTime() throws InterruptedException {
+		bssSettings(false, EVERY_SECOND);
+		DatabaseCopyJob job = job(EVERY_SECOND, "the-service-key");
+
+		job.tick();
+		Thread.sleep(1_100);
+		job.tick();
+
+		verify(feign, never()).internalDatabaseCopy(any());
 	}
 
 	@Test
