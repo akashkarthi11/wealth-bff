@@ -67,7 +67,7 @@ public final class EnvironmentValidator {
 		return text == null || text.isBlank();
 	}
 
-	// The Active / Inactive switch (Redis and Kafka): the request must say true or false. The BSS decides who may switch.
+	// The Active / Inactive switch (Redis, a second Redis by key, and Kafka): the request must say true or false. The BSS decides who may switch.
 	public static void validateActive(ConnectionRequestDto request) {
 		if (request == null || request.getEnabled() == null) {
 			throw new KarthiException(BaseError.PROVIDER_INVALID);
