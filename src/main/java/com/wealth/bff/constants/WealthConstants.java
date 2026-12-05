@@ -64,6 +64,10 @@ public final class WealthConstants {
 	public static final String ENV_KAFKA_RESET = "/kafka/reset";
 	public static final String ENV_KAFKA_ACTIVE = "/kafka/active";
 	public static final String ENV_KAFKA_REFRESH = "/kafka/refresh-time";
+	public static final String ENV_KAFKA_CLUSTERS_GET = "/kafka/clusters/get";
+	public static final String ENV_KAFKA_CLUSTER_SAVE = "/kafka/clusters/save";
+	public static final String ENV_KAFKA_CLUSTER_DELETE = "/kafka/clusters/delete";
+	public static final String ENV_KAFKA_PURPOSE_SET = "/kafka/purposes/set";
 	public static final String ENV_POSTGRES_GET = "/postgres/get";
 	public static final String ENV_POSTGRES_UPDATE = "/postgres/update";
 	public static final String ENV_POSTGRES_RESET = "/postgres/reset";
@@ -164,6 +168,8 @@ public final class WealthConstants {
 	public static final String SETTING_BFF_TO_BSS = "bff_to_bss";
 	public static final int ENVIRONMENT_ADDRESS_MAX_LENGTH = 300;
 	public static final int CREDENTIAL_USERNAME_MAX = 100;
+	public static final int KAFKA_NAME_MAX = 40;
+	public static final int KAFKA_PATH_MAX = 200;
 	public static final int CREDENTIAL_PASSWORD_MAX = 200;
 
 	public static final String CONNECTIONS_BASE = ADMIN_BASE + "/connections";

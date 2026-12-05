@@ -82,6 +82,9 @@ import com.wealth.common.model.dto.admin.UserAccessDto;
 import com.wealth.common.model.dto.admin.UserRoleRequestDto;
 import com.wealth.common.model.dto.menu.NavMenuDto;
 import com.wealth.common.model.dto.admin.ConnectionRequestDto;
+import com.wealth.common.model.dto.admin.KafkaClusterRequestDto;
+import com.wealth.common.model.dto.admin.KafkaClustersDto;
+import com.wealth.common.model.dto.admin.KafkaPurposeRequestDto;
 import com.wealth.common.model.dto.admin.RecordsRequestDto;
 import com.wealth.common.model.dto.admin.RoleMenusDto;
 import com.wealth.common.model.dto.admin.RolesOverviewDto;
@@ -200,6 +203,26 @@ public interface WealthFeignClient {
 	ResponseEntity<ApiResponse<ConnectionDto, Void>> environmentKafkaReset(
 			@RequestHeader(WealthConstants.HEADER_AUTHORIZATION) String authorization,
 			@RequestHeader(value = WealthConstants.HEADER_FORWARDED_FOR, required = false) String ip);
+
+	@PostMapping(WealthConstants.BSS_ENVIRONMENT_BASE + WealthConstants.ENV_KAFKA_CLUSTERS_GET)
+	ResponseEntity<ApiResponse<KafkaClustersDto, Void>> environmentKafkaClustersGet(
+			@RequestHeader(WealthConstants.HEADER_AUTHORIZATION) String authorization,
+			@RequestHeader(value = WealthConstants.HEADER_FORWARDED_FOR, required = false) String ip);
+
+	@PostMapping(WealthConstants.BSS_ENVIRONMENT_BASE + WealthConstants.ENV_KAFKA_CLUSTER_SAVE)
+	ResponseEntity<ApiResponse<KafkaClustersDto, Void>> environmentKafkaClusterSave(
+			@RequestHeader(WealthConstants.HEADER_AUTHORIZATION) String authorization,
+			@RequestHeader(value = WealthConstants.HEADER_FORWARDED_FOR, required = false) String ip, @RequestBody KafkaClusterRequestDto request);
+
+	@PostMapping(WealthConstants.BSS_ENVIRONMENT_BASE + WealthConstants.ENV_KAFKA_CLUSTER_DELETE)
+	ResponseEntity<ApiResponse<KafkaClustersDto, Void>> environmentKafkaClusterDelete(
+			@RequestHeader(WealthConstants.HEADER_AUTHORIZATION) String authorization,
+			@RequestHeader(value = WealthConstants.HEADER_FORWARDED_FOR, required = false) String ip, @RequestBody KafkaClusterRequestDto request);
+
+	@PostMapping(WealthConstants.BSS_ENVIRONMENT_BASE + WealthConstants.ENV_KAFKA_PURPOSE_SET)
+	ResponseEntity<ApiResponse<KafkaClustersDto, Void>> environmentKafkaPurposeSet(
+			@RequestHeader(WealthConstants.HEADER_AUTHORIZATION) String authorization,
+			@RequestHeader(value = WealthConstants.HEADER_FORWARDED_FOR, required = false) String ip, @RequestBody KafkaPurposeRequestDto request);
 
 	@PostMapping(WealthConstants.BSS_ENVIRONMENT_BASE + WealthConstants.ENV_POSTGRES_GET)
 	ResponseEntity<ApiResponse<ConnectionDto, Void>> environmentPostgresGet(

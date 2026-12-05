@@ -173,6 +173,36 @@ class EnvironmentControllerTest {
 		assertEquals(BaseError.INVALID_REQUEST, assertThrows(KarthiException.class, () -> controller.researchJobUpdate("Bearer t", null)).getMessage());
 		verify(feign, times(1)).environmentResearchJobUpdate(any(), any(), any());
 	}
+
+	@Test
+	void theKafkaClustersCallsAreForwardedAndABadBodyIsRefusedAtTheEdge() {
+		ApiResponse<com.wealth.common.model.dto.admin.KafkaClustersDto, Void> body = new ApiResponse<>();
+		com.wealth.common.model.dto.admin.KafkaClusterRequestDto ok = new com.wealth.common.model.dto.admin.KafkaClusterRequestDto();
+		ok.setName("ntail");
+		ok.setServers("host:9092");
+		ok.setMechanism("PLAIN");
+		com.wealth.common.model.dto.admin.KafkaPurposeRequestDto purpose = new com.wealth.common.model.dto.admin.KafkaPurposeRequestDto();
+		purpose.setPurpose("money-events");
+		purpose.setCluster("ntail");
+		when(feign.environmentKafkaClustersGet("Bearer t", "203.0.113.5")).thenReturn(ResponseEntity.ok(body));
+		when(feign.environmentKafkaClusterSave("Bearer t", "203.0.113.5", ok)).thenReturn(ResponseEntity.ok(body));
+		when(feign.environmentKafkaClusterDelete("Bearer t", "203.0.113.5", ok)).thenReturn(ResponseEntity.ok(body));
+		when(feign.environmentKafkaPurposeSet("Bearer t", "203.0.113.5", purpose)).thenReturn(ResponseEntity.ok(body));
+
+		assertEquals(body, controller.kafkaClustersGet("Bearer t").getBody());
+		assertEquals(body, controller.kafkaClusterSave("Bearer t", ok).getBody());
+		assertEquals(body, controller.kafkaClusterDelete("Bearer t", ok).getBody());
+		assertEquals(body, controller.kafkaPurposeSet("Bearer t", purpose).getBody());
+
+		com.wealth.common.model.dto.admin.KafkaClusterRequestDto noServers = new com.wealth.common.model.dto.admin.KafkaClusterRequestDto();
+		noServers.setName("x");
+		noServers.setMechanism("PLAIN");
+		assertEquals(BaseError.KAFKA_CLUSTER_INVALID, assertThrows(KarthiException.class, () -> controller.kafkaClusterSave("Bearer t", noServers)).getMessage());
+		assertEquals(BaseError.KAFKA_CLUSTER_INVALID, assertThrows(KarthiException.class, () -> controller.kafkaClusterDelete("Bearer t", null)).getMessage());
+		assertEquals(BaseError.KAFKA_CLUSTER_INVALID, assertThrows(KarthiException.class, () -> controller.kafkaPurposeSet("Bearer t", new com.wealth.common.model.dto.admin.KafkaPurposeRequestDto())).getMessage());
+		verify(feign, times(1)).environmentKafkaClusterSave(any(), any(), any());
+	}
+
 	@Test
 	void readsAndResetsForwardTheTokenAndTheCallerIp() {
 		ApiResponse<ConnectionDto, Void> body = new ApiResponse<>();

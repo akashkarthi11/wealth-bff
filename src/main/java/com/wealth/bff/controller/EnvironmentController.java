@@ -11,6 +11,9 @@ import com.wealth.common.generic.KarthiException;
 import com.wealth.common.logger.KarthiLogger;
 import com.wealth.common.model.dto.admin.ConnectionDto;
 import com.wealth.common.model.dto.admin.ConnectionRequestDto;
+import com.wealth.common.model.dto.admin.KafkaClusterRequestDto;
+import com.wealth.common.model.dto.admin.KafkaClustersDto;
+import com.wealth.common.model.dto.admin.KafkaPurposeRequestDto;
 import com.wealth.common.model.dto.admin.DatabaseCopyJobSettingsDto;
 import com.wealth.common.model.dto.admin.EvidenceJobSettingsDto;
 import com.wealth.common.model.dto.admin.InterestJobSettingsDto;
@@ -221,6 +224,33 @@ public class EnvironmentController extends WealthBaseController implements IfEnv
 	public ResponseEntity<ApiResponse<ConnectionDto, Void>> kafkaReset(String authorization) throws KarthiException {
 		LOGGER.info("Entering kafkaReset BFF");
 		return handleResponse(feignClient.environmentKafkaReset(authorization, RequestHeaderUtil.getIp()));
+	}
+
+	@Override
+	public ResponseEntity<ApiResponse<KafkaClustersDto, Void>> kafkaClustersGet(String authorization) throws KarthiException {
+		LOGGER.info("Entering kafkaClustersGet BFF");
+		return handleResponse(feignClient.environmentKafkaClustersGet(authorization, RequestHeaderUtil.getIp()));
+	}
+
+	@Override
+	public ResponseEntity<ApiResponse<KafkaClustersDto, Void>> kafkaClusterSave(String authorization, KafkaClusterRequestDto request) throws KarthiException {
+		LOGGER.info("Entering kafkaClusterSave BFF");
+		EnvironmentValidator.validateKafkaCluster(request);
+		return handleResponse(feignClient.environmentKafkaClusterSave(authorization, RequestHeaderUtil.getIp(), request));
+	}
+
+	@Override
+	public ResponseEntity<ApiResponse<KafkaClustersDto, Void>> kafkaClusterDelete(String authorization, KafkaClusterRequestDto request) throws KarthiException {
+		LOGGER.info("Entering kafkaClusterDelete BFF");
+		EnvironmentValidator.validateKafkaClusterName(request);
+		return handleResponse(feignClient.environmentKafkaClusterDelete(authorization, RequestHeaderUtil.getIp(), request));
+	}
+
+	@Override
+	public ResponseEntity<ApiResponse<KafkaClustersDto, Void>> kafkaPurposeSet(String authorization, KafkaPurposeRequestDto request) throws KarthiException {
+		LOGGER.info("Entering kafkaPurposeSet BFF");
+		EnvironmentValidator.validateKafkaPurpose(request);
+		return handleResponse(feignClient.environmentKafkaPurposeSet(authorization, RequestHeaderUtil.getIp(), request));
 	}
 
 	@Override

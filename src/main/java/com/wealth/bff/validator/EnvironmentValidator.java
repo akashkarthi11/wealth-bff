@@ -6,6 +6,9 @@ import com.wealth.bff.constants.WealthConstants;
 import com.wealth.common.generic.BaseError;
 import com.wealth.common.generic.KarthiException;
 import com.wealth.common.model.dto.admin.ConnectionRequestDto;
+import com.wealth.common.model.dto.admin.KafkaClusterRequestDto;
+import com.wealth.common.model.dto.admin.KafkaClustersDto;
+import com.wealth.common.model.dto.admin.KafkaPurposeRequestDto;
 import com.wealth.common.model.dto.admin.DatabaseCopyJobSettingsDto;
 import com.wealth.common.model.dto.admin.EvidenceJobSettingsDto;
 import com.wealth.common.model.dto.admin.InterestJobSettingsDto;
@@ -32,6 +35,36 @@ public final class EnvironmentValidator {
 		if (tooLong(request.getUsername(), WealthConstants.CREDENTIAL_USERNAME_MAX) || tooLong(request.getPassword(), WealthConstants.CREDENTIAL_PASSWORD_MAX)) {
 			throw new KarthiException(BaseError.ENVIRONMENT_CREDENTIALS_INVALID);
 		}
+	}
+
+	// An extra Kafka cluster: name, servers and login type are there and nothing is far too long. The BSS decides the exact rules.
+	public static void validateKafkaCluster(KafkaClusterRequestDto request) {
+		if (request == null || blank(request.getName()) || request.getName().length() > WealthConstants.KAFKA_NAME_MAX || blank(request.getServers())
+				|| request.getServers().length() > WealthConstants.ENVIRONMENT_ADDRESS_MAX_LENGTH || blank(request.getMechanism())
+				|| request.getMechanism().length() > WealthConstants.KAFKA_NAME_MAX
+				|| (request.getCaPath() != null && request.getCaPath().length() > WealthConstants.KAFKA_PATH_MAX)) {
+			throw new KarthiException(BaseError.KAFKA_CLUSTER_INVALID);
+		}
+		if (tooLong(request.getUsername(), WealthConstants.CREDENTIAL_USERNAME_MAX) || tooLong(request.getPassword(), WealthConstants.CREDENTIAL_PASSWORD_MAX)) {
+			throw new KarthiException(BaseError.KAFKA_CLUSTER_INVALID);
+		}
+	}
+
+	public static void validateKafkaClusterName(KafkaClusterRequestDto request) {
+		if (request == null || blank(request.getName()) || request.getName().length() > WealthConstants.KAFKA_NAME_MAX) {
+			throw new KarthiException(BaseError.KAFKA_CLUSTER_INVALID);
+		}
+	}
+
+	public static void validateKafkaPurpose(KafkaPurposeRequestDto request) {
+		if (request == null || blank(request.getPurpose()) || request.getPurpose().length() > WealthConstants.KAFKA_NAME_MAX
+				|| (request.getCluster() != null && request.getCluster().length() > WealthConstants.KAFKA_NAME_MAX)) {
+			throw new KarthiException(BaseError.KAFKA_CLUSTER_INVALID);
+		}
+	}
+
+	private static boolean blank(String text) {
+		return text == null || text.isBlank();
 	}
 
 	// The Active / Inactive switch (Redis and Kafka): the request must say true or false. The BSS decides who may switch.
