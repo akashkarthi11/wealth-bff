@@ -886,6 +886,12 @@ public interface WealthFeignClient {
 			@RequestHeader(value = WealthConstants.HEADER_FORWARDED_FOR, required = false) String ip,
 			@RequestBody com.wealth.common.model.dto.people.PersonSaveRequestDto request);
 
+	@PostMapping(WealthConstants.BSS_PEOPLE_BASE + WealthConstants.PEOPLE_REMINDER_EMAIL)
+	ResponseEntity<ApiResponse<com.wealth.common.model.dto.people.ReminderSendResultDto, Void>> peopleReminderEmail(
+			@RequestHeader(WealthConstants.HEADER_AUTHORIZATION) String authorization,
+			@RequestHeader(value = WealthConstants.HEADER_FORWARDED_FOR, required = false) String ip,
+			@RequestBody com.wealth.common.model.dto.people.ReminderSendRequestDto request);
+
 	@PostMapping(WealthConstants.BSS_PEOPLE_BASE + WealthConstants.PEOPLE_SHARE_UPDATE)
 	ResponseEntity<ApiResponse<com.wealth.common.model.dto.people.ShareUpdateResultDto, Void>> peopleShareUpdate(
 			@RequestHeader(WealthConstants.HEADER_AUTHORIZATION) String authorization,

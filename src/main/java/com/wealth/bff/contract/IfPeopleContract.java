@@ -70,6 +70,10 @@ public interface IfPeopleContract {
 	ResponseEntity<ApiResponse<PersonSaveResultDto, Void>> savePerson(@RequestHeader(WealthConstants.HEADER_AUTHORIZATION) String authorization, @RequestBody PersonSaveRequestDto request)
 			throws KarthiException;
 
+	@PostMapping(WealthConstants.PEOPLE_REMINDER_EMAIL)
+	ResponseEntity<ApiResponse<com.wealth.common.model.dto.people.ReminderSendResultDto, Void>> sendEmailReminders(@RequestHeader(WealthConstants.HEADER_AUTHORIZATION) String authorization,
+			@RequestBody com.wealth.common.model.dto.people.ReminderSendRequestDto request) throws KarthiException;
+
 	@PostMapping(WealthConstants.PEOPLE_SHARE_UPDATE)
 	ResponseEntity<ApiResponse<ShareUpdateResultDto, Void>> updateShare(@RequestHeader(WealthConstants.HEADER_AUTHORIZATION) String authorization, @RequestBody ShareUpdateRequestDto request)
 			throws KarthiException;

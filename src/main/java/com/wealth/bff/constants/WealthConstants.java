@@ -259,6 +259,9 @@ public final class WealthConstants {
 	public static final String PEOPLE_SAVE = "/persons/save";
 	public static final String PEOPLE_SHARE_UPDATE = "/share/update";
 	public static final String PEOPLE_MERGE = "/persons/merge";
+	public static final String PEOPLE_REMINDER_EMAIL = "/reminders/email";
+	public static final int PEOPLE_MOBILE_MAX_LENGTH = 40;
+	public static final int PEOPLE_EMAIL_MAX_LENGTH = 254;
 	public static final String PEOPLE_REPAYMENT_DECIDE = "/repayments/decide";
 	public static final String PEOPLE_ALIAS_OPTIONS = "/aliases/options";
 	public static final String PEOPLE_ALIAS_LINK = "/aliases/link";

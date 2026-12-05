@@ -22,6 +22,10 @@ import com.wealth.common.model.dto.people.SplitPersonRequestDto;
 // Edge checks only: a transaction id, a short mode, a bounded list and field lengths. The BSS checks the transaction, the people and the amounts.
 public final class PeopleValidator {
 
+	private static final String MOBILE_NOISE = "[\\s\\-()]";
+	private static final String MOBILE_SHAPE = "^\\+?[0-9]{8,15}$";
+	private static final String EMAIL_SHAPE = "^[^@\\s]{1,64}@[^@\\s]+\\.[^@\\s.]{2,}$";
+
 	private PeopleValidator() {
 	}
 
@@ -79,7 +83,25 @@ public final class PeopleValidator {
 		if (request == null || tooLong(request.getPersonId(), WealthConstants.USAGE_USER_ID_LENGTH) || tooLong(request.getName(), WealthConstants.PEOPLE_NAME_MAX_LENGTH * 2)
 				|| tooLong(request.getKind(), WealthConstants.PEOPLE_STATUS_MAX_LENGTH) || tooLong(request.getStatus(), WealthConstants.PEOPLE_STATUS_MAX_LENGTH)
 				|| tooLong(request.getDueOn(), WealthConstants.PEOPLE_DAY_LENGTH) || tooLong(request.getAnnualRate(), WealthConstants.PEOPLE_RATE_MAX_LENGTH)
-				|| tooLong(request.getNote(), WealthConstants.PEOPLE_NOTE_MAX_LENGTH * 2)) {
+				|| tooLong(request.getNote(), WealthConstants.PEOPLE_NOTE_MAX_LENGTH * 2) || tooLong(request.getMobile(), WealthConstants.PEOPLE_MOBILE_MAX_LENGTH)
+				|| tooLong(request.getEmail(), WealthConstants.PEOPLE_EMAIL_MAX_LENGTH) || badMobile(request.getMobile()) || badEmail(request.getEmail())) {
+			throw new KarthiException(BaseError.INVALID_REQUEST);
+		}
+	}
+
+	// Empty clears the field; otherwise 8 to 15 digits after dropping spaces, dashes and brackets, with an optional leading +.
+	static boolean badMobile(String mobile) {
+		return mobile != null && !mobile.isBlank() && !mobile.replaceAll(MOBILE_NOISE, "").matches(MOBILE_SHAPE);
+	}
+
+	// Empty clears the field; otherwise one address with an @ and a dot after it, no spaces.
+	static boolean badEmail(String email) {
+		return email != null && !email.isBlank() && !email.trim().matches(EMAIL_SHAPE);
+	}
+
+	// One person's id, or none for everyone.
+	public static void validateReminder(com.wealth.common.model.dto.people.ReminderSendRequestDto request) {
+		if (request != null && tooLong(request.getPersonId(), WealthConstants.USAGE_USER_ID_LENGTH)) {
 			throw new KarthiException(BaseError.INVALID_REQUEST);
 		}
 	}

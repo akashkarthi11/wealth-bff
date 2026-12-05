@@ -109,6 +109,14 @@ public class PeopleController extends WealthBaseController implements IfPeopleCo
 	}
 
 	@Override
+	public ResponseEntity<ApiResponse<com.wealth.common.model.dto.people.ReminderSendResultDto, Void>> sendEmailReminders(String authorization, com.wealth.common.model.dto.people.ReminderSendRequestDto request)
+			throws KarthiException {
+		LOGGER.info("Entering sendEmailReminders BFF");
+		PeopleValidator.validateReminder(request);
+		return handleResponse(feignClient.peopleReminderEmail(authorization, RequestHeaderUtil.getIp(), request));
+	}
+
+	@Override
 	public ResponseEntity<ApiResponse<ShareUpdateResultDto, Void>> updateShare(String authorization, ShareUpdateRequestDto request) throws KarthiException {
 		LOGGER.info("Entering updateShare BFF");
 		PeopleValidator.validateShare(request);
