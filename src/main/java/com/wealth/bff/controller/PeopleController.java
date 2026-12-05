@@ -109,6 +109,27 @@ public class PeopleController extends WealthBaseController implements IfPeopleCo
 	}
 
 	@Override
+	public ResponseEntity<ApiResponse<com.wealth.common.model.dto.people.ReminderSendResultDto, Void>> queueSmsReminder(String authorization, com.wealth.common.model.dto.people.ReminderSendRequestDto request)
+			throws KarthiException {
+		LOGGER.info("Entering queueSmsReminder BFF");
+		PeopleValidator.validateSmsReminder(request);
+		return handleResponse(feignClient.peopleReminderSms(authorization, RequestHeaderUtil.getIp(), request));
+	}
+
+	@Override
+	public ResponseEntity<ApiResponse<Boolean, Void>> cancelSmsReminder(String authorization, com.wealth.common.model.dto.IdRequestDto request) throws KarthiException {
+		LOGGER.info("Entering cancelSmsReminder BFF");
+		PeopleValidator.validateId(request == null ? null : request.getId());
+		return handleResponse(feignClient.peopleReminderSmsCancel(authorization, RequestHeaderUtil.getIp(), request));
+	}
+
+	@Override
+	public ResponseEntity<ApiResponse<com.wealth.common.model.dto.people.ReminderSendResultDto, Void>> testSmsReminder(String authorization) throws KarthiException {
+		LOGGER.info("Entering testSmsReminder BFF");
+		return handleResponse(feignClient.peopleReminderSmsTest(authorization, RequestHeaderUtil.getIp()));
+	}
+
+	@Override
 	public ResponseEntity<ApiResponse<com.wealth.common.model.dto.people.ReminderSendResultDto, Void>> sendEmailReminders(String authorization, com.wealth.common.model.dto.people.ReminderSendRequestDto request)
 			throws KarthiException {
 		LOGGER.info("Entering sendEmailReminders BFF");

@@ -42,6 +42,12 @@ public interface IfSmsContract {
 	@PostMapping(WealthConstants.SMS_BANKS)
 	ResponseEntity<ApiResponse<List<SmsBankDto>, Void>> banks(@RequestBody SmsTokenRequestDto request) throws KarthiException;
 
+	@PostMapping(WealthConstants.SMS_OUTBOX)
+	ResponseEntity<ApiResponse<com.wealth.common.model.dto.sms.SmsOutboxResultDto, Void>> outbox(@RequestBody SmsTokenRequestDto request) throws KarthiException;
+
+	@PostMapping(WealthConstants.SMS_SENT)
+	ResponseEntity<ApiResponse<Boolean, Void>> sent(@RequestBody com.wealth.common.model.dto.sms.SmsSentRequestDto request) throws KarthiException;
+
 	@PostMapping(WealthConstants.SMS_SUGGEST)
 	ResponseEntity<ApiResponse<SmsBankDto, Void>> suggest(@RequestBody SmsSuggestRequestDto request) throws KarthiException;
 

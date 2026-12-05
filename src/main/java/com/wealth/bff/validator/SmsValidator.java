@@ -59,6 +59,20 @@ public final class SmsValidator {
 		}
 	}
 
+	// The phone's report of what it sent: a short list of message ids with the result and a bounded reason.
+	public static void validateSent(com.wealth.common.model.dto.sms.SmsSentRequestDto request) {
+		validateToken(request == null ? null : request.getToken());
+		validateStatus(request.getStatus());
+		if (request.getResults() == null || request.getResults().isEmpty() || request.getResults().size() > WealthConstants.SMS_SENT_MAX) {
+			throw new KarthiException(BaseError.SMS_PUSH_INVALID);
+		}
+		for (com.wealth.common.model.dto.sms.SmsSentResultDto one : request.getResults()) {
+			if (one == null || one.getId() == null || one.getId().length() != WealthConstants.USAGE_USER_ID_LENGTH || tooLong(one.getError(), WealthConstants.SMS_SENT_ERROR_MAX)) {
+				throw new KarthiException(BaseError.SMS_PUSH_INVALID);
+			}
+		}
+	}
+
 	public static void validatePush(SmsPushRequestDto request) {
 		validateToken(request == null ? null : request.getToken());
 		validateStatus(request.getStatus());

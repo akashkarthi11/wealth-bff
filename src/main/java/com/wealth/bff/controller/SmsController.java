@@ -74,6 +74,21 @@ public class SmsController extends WealthBaseController implements IfSmsContract
 	}
 
 	@Override
+	public ResponseEntity<ApiResponse<com.wealth.common.model.dto.sms.SmsOutboxResultDto, Void>> outbox(SmsTokenRequestDto request) throws KarthiException {
+		LOGGER.info("Entering sms outbox BFF");
+		SmsValidator.validateToken(request == null ? null : request.getToken());
+		SmsValidator.validateStatus(request.getStatus());
+		return handleResponse(feignClient.smsOutbox(RequestHeaderUtil.getIp(), request));
+	}
+
+	@Override
+	public ResponseEntity<ApiResponse<Boolean, Void>> sent(com.wealth.common.model.dto.sms.SmsSentRequestDto request) throws KarthiException {
+		LOGGER.info("Entering sms sent BFF");
+		SmsValidator.validateSent(request);
+		return handleResponse(feignClient.smsSent(RequestHeaderUtil.getIp(), request));
+	}
+
+	@Override
 	public ResponseEntity<ApiResponse<SmsBankDto, Void>> suggest(SmsSuggestRequestDto request) throws KarthiException {
 		LOGGER.info("Entering sms suggest BFF");
 		SmsValidator.validateToken(request == null ? null : request.getToken());

@@ -106,6 +106,11 @@ public final class PeopleValidator {
 		}
 	}
 
+	// An SMS reminder is for one named person, never everyone.
+	public static void validateSmsReminder(com.wealth.common.model.dto.people.ReminderSendRequestDto request) {
+		validateId(request == null ? null : request.getPersonId());
+	}
+
 	public static void validateShare(ShareUpdateRequestDto request) {
 		if (request == null || request.getEnabled() == null || request.getPersonId() == null || request.getPersonId().length() != WealthConstants.USAGE_USER_ID_LENGTH) {
 			throw new KarthiException(BaseError.INVALID_REQUEST);

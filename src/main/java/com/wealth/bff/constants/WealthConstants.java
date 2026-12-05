@@ -260,6 +260,9 @@ public final class WealthConstants {
 	public static final String PEOPLE_SHARE_UPDATE = "/share/update";
 	public static final String PEOPLE_MERGE = "/persons/merge";
 	public static final String PEOPLE_REMINDER_EMAIL = "/reminders/email";
+	public static final String PEOPLE_REMINDER_SMS = "/reminders/sms";
+	public static final String PEOPLE_REMINDER_SMS_CANCEL = "/reminders/sms/cancel";
+	public static final String PEOPLE_REMINDER_SMS_TEST = "/reminders/sms/test";
 	public static final int PEOPLE_MOBILE_MAX_LENGTH = 40;
 	public static final int PEOPLE_EMAIL_MAX_LENGTH = 254;
 	public static final String PEOPLE_REPAYMENT_DECIDE = "/repayments/decide";
@@ -303,6 +306,12 @@ public final class WealthConstants {
 	public static final String BSS_SMS_PUSH = "/wealth-service/api/v1/sms-ingest/push";
 	public static final int SMS_LABEL_MAX_LENGTH = 40;
 	public static final int SMS_PUSH_MAX = 50;
+	public static final String SMS_OUTBOX = API_BASE + "/sms-ingest/outbox";
+	public static final String BSS_SMS_OUTBOX = "/wealth-service/api/v1/sms-ingest/outbox";
+	public static final String SMS_SENT = API_BASE + "/sms-ingest/sent";
+	public static final String BSS_SMS_SENT = "/wealth-service/api/v1/sms-ingest/sent";
+	public static final int SMS_SENT_MAX = 10;
+	public static final int SMS_SENT_ERROR_MAX = 500;
 	public static final int SMS_BODY_MAX_LENGTH = 1000;
 	public static final int SMS_SENDER_MAX_LENGTH = 40;
 	public static final int SMS_TOKEN_MAX_LENGTH = 64;

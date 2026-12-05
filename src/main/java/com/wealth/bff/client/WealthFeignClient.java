@@ -892,6 +892,23 @@ public interface WealthFeignClient {
 			@RequestHeader(value = WealthConstants.HEADER_FORWARDED_FOR, required = false) String ip,
 			@RequestBody com.wealth.common.model.dto.people.ReminderSendRequestDto request);
 
+	@PostMapping(WealthConstants.BSS_PEOPLE_BASE + WealthConstants.PEOPLE_REMINDER_SMS)
+	ResponseEntity<ApiResponse<com.wealth.common.model.dto.people.ReminderSendResultDto, Void>> peopleReminderSms(
+			@RequestHeader(WealthConstants.HEADER_AUTHORIZATION) String authorization,
+			@RequestHeader(value = WealthConstants.HEADER_FORWARDED_FOR, required = false) String ip,
+			@RequestBody com.wealth.common.model.dto.people.ReminderSendRequestDto request);
+
+	@PostMapping(WealthConstants.BSS_PEOPLE_BASE + WealthConstants.PEOPLE_REMINDER_SMS_CANCEL)
+	ResponseEntity<ApiResponse<Boolean, Void>> peopleReminderSmsCancel(
+			@RequestHeader(WealthConstants.HEADER_AUTHORIZATION) String authorization,
+			@RequestHeader(value = WealthConstants.HEADER_FORWARDED_FOR, required = false) String ip,
+			@RequestBody com.wealth.common.model.dto.IdRequestDto request);
+
+	@PostMapping(WealthConstants.BSS_PEOPLE_BASE + WealthConstants.PEOPLE_REMINDER_SMS_TEST)
+	ResponseEntity<ApiResponse<com.wealth.common.model.dto.people.ReminderSendResultDto, Void>> peopleReminderSmsTest(
+			@RequestHeader(WealthConstants.HEADER_AUTHORIZATION) String authorization,
+			@RequestHeader(value = WealthConstants.HEADER_FORWARDED_FOR, required = false) String ip);
+
 	@PostMapping(WealthConstants.BSS_PEOPLE_BASE + WealthConstants.PEOPLE_SHARE_UPDATE)
 	ResponseEntity<ApiResponse<com.wealth.common.model.dto.people.ShareUpdateResultDto, Void>> peopleShareUpdate(
 			@RequestHeader(WealthConstants.HEADER_AUTHORIZATION) String authorization,
@@ -984,6 +1001,18 @@ public interface WealthFeignClient {
 	ResponseEntity<ApiResponse<List<com.wealth.common.model.dto.sms.SmsBankDto>, Void>> smsBanks(
 			@RequestHeader(value = WealthConstants.HEADER_FORWARDED_FOR, required = false) String ip,
 			@RequestBody com.wealth.common.model.dto.sms.SmsTokenRequestDto request);
+
+	// Public: no token. The phone takes the SMS reminders queued for it.
+	@PostMapping(WealthConstants.BSS_SMS_OUTBOX)
+	ResponseEntity<ApiResponse<com.wealth.common.model.dto.sms.SmsOutboxResultDto, Void>> smsOutbox(
+			@RequestHeader(value = WealthConstants.HEADER_FORWARDED_FOR, required = false) String ip,
+			@RequestBody com.wealth.common.model.dto.sms.SmsTokenRequestDto request);
+
+	// Public: no token. The phone says which queued reminders it sent or could not send.
+	@PostMapping(WealthConstants.BSS_SMS_SENT)
+	ResponseEntity<ApiResponse<Boolean, Void>> smsSent(
+			@RequestHeader(value = WealthConstants.HEADER_FORWARDED_FOR, required = false) String ip,
+			@RequestBody com.wealth.common.model.dto.sms.SmsSentRequestDto request);
 
 	// Public: no token. The phone suggests a sender name for one of its owner's banks.
 	@PostMapping(WealthConstants.BSS_SMS_SUGGEST)

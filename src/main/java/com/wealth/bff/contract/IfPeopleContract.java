@@ -74,6 +74,18 @@ public interface IfPeopleContract {
 	ResponseEntity<ApiResponse<com.wealth.common.model.dto.people.ReminderSendResultDto, Void>> sendEmailReminders(@RequestHeader(WealthConstants.HEADER_AUTHORIZATION) String authorization,
 			@RequestBody com.wealth.common.model.dto.people.ReminderSendRequestDto request) throws KarthiException;
 
+	@PostMapping(WealthConstants.PEOPLE_REMINDER_SMS)
+	ResponseEntity<ApiResponse<com.wealth.common.model.dto.people.ReminderSendResultDto, Void>> queueSmsReminder(@RequestHeader(WealthConstants.HEADER_AUTHORIZATION) String authorization,
+			@RequestBody com.wealth.common.model.dto.people.ReminderSendRequestDto request) throws KarthiException;
+
+	@PostMapping(WealthConstants.PEOPLE_REMINDER_SMS_CANCEL)
+	ResponseEntity<ApiResponse<Boolean, Void>> cancelSmsReminder(@RequestHeader(WealthConstants.HEADER_AUTHORIZATION) String authorization,
+			@RequestBody com.wealth.common.model.dto.IdRequestDto request) throws KarthiException;
+
+	@PostMapping(WealthConstants.PEOPLE_REMINDER_SMS_TEST)
+	ResponseEntity<ApiResponse<com.wealth.common.model.dto.people.ReminderSendResultDto, Void>> testSmsReminder(@RequestHeader(WealthConstants.HEADER_AUTHORIZATION) String authorization)
+			throws KarthiException;
+
 	@PostMapping(WealthConstants.PEOPLE_SHARE_UPDATE)
 	ResponseEntity<ApiResponse<ShareUpdateResultDto, Void>> updateShare(@RequestHeader(WealthConstants.HEADER_AUTHORIZATION) String authorization, @RequestBody ShareUpdateRequestDto request)
 			throws KarthiException;
