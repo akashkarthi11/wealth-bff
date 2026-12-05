@@ -85,7 +85,7 @@ public final class EnvironmentValidator {
 		}
 	}
 
-	// The database copy job settings: a body is required. The BSS decides whether the cron itself is a valid six-field expression.
+	// The database copy job settings: a body is required. The BSS decides whether the cron and the copy target (standby, second, both) are valid.
 	public static void validateDatabaseCopyJob(DatabaseCopyJobSettingsDto request) {
 		if (request == null) {
 			throw new KarthiException(BaseError.INVALID_REQUEST);
