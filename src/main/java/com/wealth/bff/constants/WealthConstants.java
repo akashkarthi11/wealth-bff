@@ -92,12 +92,6 @@ public final class WealthConstants {
 	public static final String ENV_RESEARCH_JOBS_UPDATE = "/jobs/research/update";
 	public static final String ENV_RESEARCH_JOBS_RESET = "/jobs/research/reset";
 	// The task job: the Environment screen routes, the BSS read of its cron, the job parameter names and the once-a-minute due check.
-	public static final String ENV_TASK_JOBS_GET = "/jobs/task/get";
-	public static final String ENV_TASK_JOBS_UPDATE = "/jobs/task/update";
-	public static final String ENV_TASK_JOBS_RESET = "/jobs/task/reset";
-	public static final String INTERNAL_TASK_CRON = "/task-cron";
-	public static final String TASK_JOB_NAME = "wealthTaskJob";
-	public static final String TASK_STEP_NAME = "wealthTaskletTask";
 	public static final String TASK_PARAM_JOB_ID = "jobID";
 	public static final String TASK_PARAM_DATE = "date";
 	public static final String TASK_PARAM_KARTHI_JOB_ID = "karthiJobID";

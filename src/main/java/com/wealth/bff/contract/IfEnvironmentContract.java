@@ -18,7 +18,6 @@ import com.wealth.common.model.dto.admin.DatabaseCopyJobSettingsDto;
 import com.wealth.common.model.dto.admin.EvidenceJobSettingsDto;
 import com.wealth.common.model.dto.admin.InterestJobSettingsDto;
 import com.wealth.common.model.dto.admin.ResearchJobSettingsDto;
-import com.wealth.common.model.dto.admin.TaskJobSettingsDto;
 import com.wealth.common.model.dto.admin.GmailJobSettingsDto;
 import com.wealth.common.model.dto.admin.JobSettingsDto;
 
@@ -159,19 +158,6 @@ public interface IfEnvironmentContract {
 
 	@PostMapping(WealthConstants.ENV_RESEARCH_JOBS_RESET)
 	ResponseEntity<ApiResponse<ResearchJobSettingsDto, Void>> researchJobReset(@RequestHeader(WealthConstants.HEADER_AUTHORIZATION) String authorization)
-			throws KarthiException;
-
-	// Admin: the task job cron (six-field, IST); blank means the BFF env cron. Decided and kept in the BSS.
-	@PostMapping(WealthConstants.ENV_TASK_JOBS_GET)
-	ResponseEntity<ApiResponse<TaskJobSettingsDto, Void>> taskJobGet(@RequestHeader(WealthConstants.HEADER_AUTHORIZATION) String authorization)
-			throws KarthiException;
-
-	@PostMapping(WealthConstants.ENV_TASK_JOBS_UPDATE)
-	ResponseEntity<ApiResponse<TaskJobSettingsDto, Void>> taskJobUpdate(@RequestHeader(WealthConstants.HEADER_AUTHORIZATION) String authorization,
-			@RequestBody TaskJobSettingsDto request) throws KarthiException;
-
-	@PostMapping(WealthConstants.ENV_TASK_JOBS_RESET)
-	ResponseEntity<ApiResponse<TaskJobSettingsDto, Void>> taskJobReset(@RequestHeader(WealthConstants.HEADER_AUTHORIZATION) String authorization)
 			throws KarthiException;
 
 	// Admin: the standby database copy job cron (six-field); blank means the BFF env cron. Decided and kept in the BSS.
