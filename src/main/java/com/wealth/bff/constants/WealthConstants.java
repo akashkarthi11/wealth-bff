@@ -300,12 +300,15 @@ public final class WealthConstants {
 	public static final String SMS_SENDERS_UPDATE = API_BASE + "/sms/senders/update";
 	public static final String SMS_SENDERS_DELETE = API_BASE + "/sms/senders/delete";
 	public static final String CLAUDE_WORK_LIST = API_BASE + "/claude-work/list";
+	public static final String CLAUDE_WORK_ADD = API_BASE + "/claude-work/add";
+	public static final int CLAUDE_WORK_INSTRUCTION_MAX = 1000;
 	public static final String BSS_SMS_SENDERS_LIST = "/wealth-service/api/v1/sms/senders/list";
 	public static final String BSS_SMS_SENDERS_DECIDE = "/wealth-service/api/v1/sms/senders/decide";
 	public static final String BSS_SMS_SENDERS_ADD = "/wealth-service/api/v1/sms/senders/add";
 	public static final String BSS_SMS_SENDERS_UPDATE = "/wealth-service/api/v1/sms/senders/update";
 	public static final String BSS_SMS_SENDERS_DELETE = "/wealth-service/api/v1/sms/senders/delete";
 	public static final String BSS_CLAUDE_WORK_LIST = "/wealth-service/api/v1/claude-work/list";
+	public static final String BSS_CLAUDE_WORK_ADD = "/wealth-service/api/v1/claude-work/add";
 	public static final int SMS_SENDER_NAME_MAX_LENGTH = 20;
 	public static final int SMS_BANK_WORD_MAX_LENGTH = 60;
 	public static final String BSS_SMS_DEVICE_CREATE = "/wealth-service/api/v1/sms/device/create";
