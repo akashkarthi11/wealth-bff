@@ -1072,6 +1072,11 @@ public interface WealthFeignClient {
 			@RequestHeader(value = WealthConstants.HEADER_FORWARDED_FOR, required = false) String ip,
 			@RequestBody com.wealth.common.model.dto.IdRequestDto request);
 
+	@PostMapping(WealthConstants.BSS_CLAUDE_WORK_LIST)
+	ResponseEntity<ApiResponse<com.wealth.common.model.dto.claudework.ClaudeWorkResultDto, Void>> claudeWorkList(
+			@RequestHeader(WealthConstants.HEADER_AUTHORIZATION) String authorization,
+			@RequestHeader(value = WealthConstants.HEADER_FORWARDED_FOR, required = false) String ip);
+
 	@PostMapping(WealthConstants.BSS_ACCOUNTS_BASE + WealthConstants.ACCOUNTS_CREATE)
 	ResponseEntity<ApiResponse<AccountDto, Void>> accountsCreate(
 			@RequestHeader(WealthConstants.HEADER_AUTHORIZATION) String authorization,
