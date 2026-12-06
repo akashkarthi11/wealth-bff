@@ -1155,6 +1155,12 @@ public interface WealthFeignClient {
 			@RequestHeader(WealthConstants.HEADER_AUTHORIZATION) String authorization,
 			@RequestHeader(value = WealthConstants.HEADER_FORWARDED_FOR, required = false) String ip,
 			@RequestBody AccountIdRequestDto request);
+	@PostMapping(WealthConstants.BSS_ACCOUNTS_BASE + WealthConstants.ACCOUNTS_NET_WORTH_HISTORY)
+	ResponseEntity<ApiResponse<com.wealth.common.model.dto.account.NetWorthHistoryDto, Void>> accountsNetWorthHistory(
+			@RequestHeader(WealthConstants.HEADER_AUTHORIZATION) String authorization,
+			@RequestHeader(value = WealthConstants.HEADER_FORWARDED_FOR, required = false) String ip,
+			@RequestBody com.wealth.common.model.dto.account.NetWorthHistoryRequestDto request);
+
 	@PostMapping(WealthConstants.BSS_FINVU_AA_BASE + WealthConstants.FINVU_AA_CONFIG)
 	ResponseEntity<ApiResponse<Map<String, Object>, Void>> finvuConfiguration(
 			@RequestHeader(WealthConstants.HEADER_AUTHORIZATION) String authorization,

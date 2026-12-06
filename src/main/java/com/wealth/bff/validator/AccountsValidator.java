@@ -23,6 +23,13 @@ public final class AccountsValidator {
 		check(request == null ? null : request.getId());
 	}
 
+	public static void validateNetWorthRange(com.wealth.common.model.dto.account.NetWorthHistoryRequestDto request) {
+		String range = request == null ? null : request.getRange();
+		if (!"1M".equals(range) && !"3M".equals(range) && !"6M".equals(range) && !"1Y".equals(range) && !"ALL".equals(range)) {
+			throw new KarthiException(BaseError.INVALID_REQUEST);
+		}
+	}
+
 	public static void validateAccountId(AccountIdRequestDto request) {
 		check(request == null ? null : request.getAccountId());
 	}

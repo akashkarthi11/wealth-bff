@@ -69,6 +69,11 @@ public interface IfAccountsContract {
 	ResponseEntity<ApiResponse<List<AccountSubtypeDto>, Void>> subtypes(
 			@RequestHeader(WealthConstants.HEADER_AUTHORIZATION) String authorization) throws KarthiException;
 
+	@PostMapping(WealthConstants.ACCOUNTS_NET_WORTH_HISTORY)
+	ResponseEntity<ApiResponse<com.wealth.common.model.dto.account.NetWorthHistoryDto, Void>> netWorthHistory(
+			@RequestHeader(WealthConstants.HEADER_AUTHORIZATION) String authorization,
+			@RequestBody com.wealth.common.model.dto.account.NetWorthHistoryRequestDto request) throws KarthiException;
+
 	@PostMapping(WealthConstants.ACCOUNTS_SPLITS_LIST)
 	ResponseEntity<ApiResponse<List<AccountSplitDto>, Void>> splitsList(
 			@RequestHeader(WealthConstants.HEADER_AUTHORIZATION) String authorization, @RequestBody AccountIdRequestDto request)

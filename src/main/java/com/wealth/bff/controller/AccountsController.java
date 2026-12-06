@@ -90,6 +90,14 @@ public class AccountsController extends WealthBaseController implements IfAccoun
 	}
 
 	@Override
+	public ResponseEntity<ApiResponse<com.wealth.common.model.dto.account.NetWorthHistoryDto, Void>> netWorthHistory(String authorization,
+			com.wealth.common.model.dto.account.NetWorthHistoryRequestDto request) throws KarthiException {
+		LOGGER.info("Entering netWorthHistory BFF");
+		AccountsValidator.validateNetWorthRange(request);
+		return handleResponse(feignClient.accountsNetWorthHistory(authorization, RequestHeaderUtil.getIp(), request));
+	}
+
+	@Override
 	public ResponseEntity<ApiResponse<List<AccountSubtypeDto>, Void>> subtypes(String authorization) throws KarthiException {
 		LOGGER.info("Entering subtypes BFF");
 		return handleResponse(feignClient.accountsSubtypes(authorization, RequestHeaderUtil.getIp()));

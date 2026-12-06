@@ -202,6 +202,7 @@ public final class WealthConstants {
 	public static final int ACCOUNT_CURRENCY_LENGTH = 3;
 	public static final String ACCOUNTS_DETAIL = "/detail";
 	public static final String ACCOUNTS_SUBTYPES = "/subtypes";
+	public static final String ACCOUNTS_NET_WORTH_HISTORY = "/net-worth/history";
 	public static final String ACCOUNTS_SPLITS_LIST = "/splits/list";
 	public static final String INVESTMENTS_BASE = API_BASE + "/investments";
 	public static final String BSS_INVESTMENTS_BASE = "/wealth-service/api/v1/investments";
