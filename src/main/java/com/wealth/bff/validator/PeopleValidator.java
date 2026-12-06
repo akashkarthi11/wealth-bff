@@ -106,9 +106,13 @@ public final class PeopleValidator {
 		}
 	}
 
-	// An SMS reminder is for one named person, never everyone.
+	// An SMS reminder is for one named person, never everyone; the optional day to send on is yyyy-MM-dd (the server checks it is not past and not too far ahead).
 	public static void validateSmsReminder(com.wealth.common.model.dto.people.ReminderSendRequestDto request) {
 		validateId(request == null ? null : request.getPersonId());
+		String day = request.getSendOn();
+		if (day != null && !day.isEmpty() && !day.matches("\\d{4}-\\d{2}-\\d{2}")) {
+			throw new KarthiException(BaseError.INVALID_REQUEST);
+		}
 	}
 
 	public static void validateShare(ShareUpdateRequestDto request) {

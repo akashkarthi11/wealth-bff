@@ -48,6 +48,20 @@ class SmsReminderValidatorTest {
 	}
 
 	@Test
+	void theDayToSendOnIsEmptyOrYyyyMmDd() {
+		ReminderSendRequestDto request = person(ID);
+		assertDoesNotThrow(() -> PeopleValidator.validateSmsReminder(request));
+		request.setSendOn("");
+		assertDoesNotThrow(() -> PeopleValidator.validateSmsReminder(request));
+		request.setSendOn("2026-12-10");
+		assertDoesNotThrow(() -> PeopleValidator.validateSmsReminder(request));
+		request.setSendOn("10/12/2026");
+		assertThrows(KarthiException.class, () -> PeopleValidator.validateSmsReminder(request));
+		request.setSendOn("2026-12-10; drop table");
+		assertThrows(KarthiException.class, () -> PeopleValidator.validateSmsReminder(request));
+	}
+
+	@Test
 	void aSentReportNeedsATokenAndAShortListOfIds() {
 		assertDoesNotThrow(() -> SmsValidator.validateSent(sent(TOKEN, new ArrayList<>(List.of(one(ID, null))))));
 		assertThrows(KarthiException.class, () -> SmsValidator.validateSent(sent("bad token!", new ArrayList<>(List.of(one(ID, null))))));
