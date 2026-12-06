@@ -49,7 +49,8 @@ public final class AdminValidator {
 	}
 
 	public static void validateRecords(RecordsRequestDto request) {
-		if (request != null && request.getQ() != null && request.getQ().length() > WealthConstants.SEARCH_MAX_LENGTH) {
+		if (request != null && request.getQ() != null && request.getQ().length() > WealthConstants.SEARCH_MAX_LENGTH
+			|| request != null && request.getId() != null && !USER_ID.matcher(request.getId()).matches()) {
 			throw new KarthiException(BaseError.INVALID_REQUEST);
 		}
 	}

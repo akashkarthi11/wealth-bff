@@ -55,10 +55,12 @@ class LendViewControllerTest {
 		LendViewDto dto = new LendViewDto();
 		dto.setPayUpiId("karthi@oksbi");
 		dto.setPayName("Karthi");
+		dto.setOwnerName("Karthi");
 		LendViewDto back = mapper.readValue(mapper.writeValueAsString(dto), LendViewDto.class);
 
 		assertEquals("karthi@oksbi", back.getPayUpiId());
 		assertEquals("Karthi", back.getPayName());
+		assertEquals("Karthi", back.getOwnerName());
 	}
 
 	@Test
