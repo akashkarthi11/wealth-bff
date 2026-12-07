@@ -10,6 +10,7 @@ import com.wealth.common.model.dto.admin.KafkaClusterRequestDto;
 import com.wealth.common.model.dto.admin.KafkaClustersDto;
 import com.wealth.common.model.dto.admin.KafkaPurposeRequestDto;
 import com.wealth.common.model.dto.admin.DatabaseCopyJobSettingsDto;
+import com.wealth.common.model.dto.admin.DiscoveryJobSettingsDto;
 import com.wealth.common.model.dto.admin.EvidenceJobSettingsDto;
 import com.wealth.common.model.dto.admin.InterestJobSettingsDto;
 import com.wealth.common.model.dto.admin.ResearchJobSettingsDto;
@@ -105,6 +106,13 @@ public final class EnvironmentValidator {
 
 	// The news research job settings: a body is there. The BSS decides which intervals are allowed. The read-only last-run fields are ignored.
 	public static void validateResearchJob(ResearchJobSettingsDto request) {
+		if (request == null) {
+			throw new KarthiException(BaseError.INVALID_REQUEST);
+		}
+	}
+
+	// AI Discover's daily debate cap: a body is there. The BSS decides which caps are allowed.
+	public static void validateDiscoveryJob(DiscoveryJobSettingsDto request) {
 		if (request == null) {
 			throw new KarthiException(BaseError.INVALID_REQUEST);
 		}

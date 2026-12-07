@@ -15,6 +15,7 @@ import com.wealth.common.model.dto.admin.KafkaClusterRequestDto;
 import com.wealth.common.model.dto.admin.KafkaClustersDto;
 import com.wealth.common.model.dto.admin.KafkaPurposeRequestDto;
 import com.wealth.common.model.dto.admin.DatabaseCopyJobSettingsDto;
+import com.wealth.common.model.dto.admin.DiscoveryJobSettingsDto;
 import com.wealth.common.model.dto.admin.EvidenceJobSettingsDto;
 import com.wealth.common.model.dto.admin.InterestJobSettingsDto;
 import com.wealth.common.model.dto.admin.ResearchJobSettingsDto;
@@ -88,6 +89,25 @@ public class EnvironmentController extends WealthBaseController implements IfEnv
 	public ResponseEntity<ApiResponse<ResearchJobSettingsDto, Void>> researchJobReset(String authorization) throws KarthiException {
 		LOGGER.info("Entering researchJobReset BFF");
 		return handleResponse(feignClient.environmentResearchJobReset(authorization, RequestHeaderUtil.getIp()));
+	}
+
+	@Override
+	public ResponseEntity<ApiResponse<DiscoveryJobSettingsDto, Void>> discoveryJobGet(String authorization) throws KarthiException {
+		LOGGER.info("Entering discoveryJobGet BFF");
+		return handleResponse(feignClient.environmentDiscoveryJobGet(authorization, RequestHeaderUtil.getIp()));
+	}
+
+	@Override
+	public ResponseEntity<ApiResponse<DiscoveryJobSettingsDto, Void>> discoveryJobUpdate(String authorization, DiscoveryJobSettingsDto request) throws KarthiException {
+		LOGGER.info("Entering discoveryJobUpdate BFF");
+		EnvironmentValidator.validateDiscoveryJob(request);
+		return handleResponse(feignClient.environmentDiscoveryJobUpdate(authorization, RequestHeaderUtil.getIp(), request));
+	}
+
+	@Override
+	public ResponseEntity<ApiResponse<DiscoveryJobSettingsDto, Void>> discoveryJobReset(String authorization) throws KarthiException {
+		LOGGER.info("Entering discoveryJobReset BFF");
+		return handleResponse(feignClient.environmentDiscoveryJobReset(authorization, RequestHeaderUtil.getIp()));
 	}
 
 	@Override

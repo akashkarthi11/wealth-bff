@@ -91,6 +91,9 @@ public final class WealthConstants {
 	public static final String ENV_RESEARCH_JOBS_GET = "/jobs/research/get";
 	public static final String ENV_RESEARCH_JOBS_UPDATE = "/jobs/research/update";
 	public static final String ENV_RESEARCH_JOBS_RESET = "/jobs/research/reset";
+	public static final String ENV_DISCOVERY_JOBS_GET = "/jobs/discovery/get";
+	public static final String ENV_DISCOVERY_JOBS_UPDATE = "/jobs/discovery/update";
+	public static final String ENV_DISCOVERY_JOBS_RESET = "/jobs/discovery/reset";
 	// The task job: the Environment screen routes, the BSS read of its cron, the job parameter names and the once-a-minute due check.
 	public static final String TASK_PARAM_JOB_ID = "jobID";
 	public static final String TASK_PARAM_DATE = "date";
@@ -296,7 +299,9 @@ public final class WealthConstants {
 	public static final String SMS_SENDERS_DELETE = API_BASE + "/sms/senders/delete";
 	public static final String CLAUDE_WORK_LIST = API_BASE + "/claude-work/list";
 	public static final String CLAUDE_WORK_ADD = API_BASE + "/claude-work/add";
+	public static final String CLAUDE_WORK_STOP = API_BASE + "/claude-work/stop";
 	public static final int CLAUDE_WORK_INSTRUCTION_MAX = 1000;
+	public static final int CLAUDE_WORK_ID_MAX = 64;
 	public static final String BSS_SMS_SENDERS_LIST = "/wealth-service/api/v1/sms/senders/list";
 	public static final String BSS_SMS_SENDERS_DECIDE = "/wealth-service/api/v1/sms/senders/decide";
 	public static final String BSS_SMS_SENDERS_ADD = "/wealth-service/api/v1/sms/senders/add";
@@ -304,6 +309,7 @@ public final class WealthConstants {
 	public static final String BSS_SMS_SENDERS_DELETE = "/wealth-service/api/v1/sms/senders/delete";
 	public static final String BSS_CLAUDE_WORK_LIST = "/wealth-service/api/v1/claude-work/list";
 	public static final String BSS_CLAUDE_WORK_ADD = "/wealth-service/api/v1/claude-work/add";
+	public static final String BSS_CLAUDE_WORK_STOP = "/wealth-service/api/v1/claude-work/stop";
 	public static final int SMS_SENDER_NAME_MAX_LENGTH = 20;
 	public static final int SMS_BANK_WORD_MAX_LENGTH = 60;
 	public static final String BSS_SMS_DEVICE_CREATE = "/wealth-service/api/v1/sms/device/create";

@@ -15,6 +15,7 @@ import com.wealth.common.model.dto.admin.KafkaClusterRequestDto;
 import com.wealth.common.model.dto.admin.KafkaClustersDto;
 import com.wealth.common.model.dto.admin.KafkaPurposeRequestDto;
 import com.wealth.common.model.dto.admin.DatabaseCopyJobSettingsDto;
+import com.wealth.common.model.dto.admin.DiscoveryJobSettingsDto;
 import com.wealth.common.model.dto.admin.EvidenceJobSettingsDto;
 import com.wealth.common.model.dto.admin.InterestJobSettingsDto;
 import com.wealth.common.model.dto.admin.ResearchJobSettingsDto;
@@ -158,6 +159,19 @@ public interface IfEnvironmentContract {
 
 	@PostMapping(WealthConstants.ENV_RESEARCH_JOBS_RESET)
 	ResponseEntity<ApiResponse<ResearchJobSettingsDto, Void>> researchJobReset(@RequestHeader(WealthConstants.HEADER_AUTHORIZATION) String authorization)
+			throws KarthiException;
+
+	// Admin: AI Discover's daily debate cap. Decided and kept in the BSS.
+	@PostMapping(WealthConstants.ENV_DISCOVERY_JOBS_GET)
+	ResponseEntity<ApiResponse<DiscoveryJobSettingsDto, Void>> discoveryJobGet(@RequestHeader(WealthConstants.HEADER_AUTHORIZATION) String authorization)
+			throws KarthiException;
+
+	@PostMapping(WealthConstants.ENV_DISCOVERY_JOBS_UPDATE)
+	ResponseEntity<ApiResponse<DiscoveryJobSettingsDto, Void>> discoveryJobUpdate(@RequestHeader(WealthConstants.HEADER_AUTHORIZATION) String authorization,
+			@RequestBody DiscoveryJobSettingsDto request) throws KarthiException;
+
+	@PostMapping(WealthConstants.ENV_DISCOVERY_JOBS_RESET)
+	ResponseEntity<ApiResponse<DiscoveryJobSettingsDto, Void>> discoveryJobReset(@RequestHeader(WealthConstants.HEADER_AUTHORIZATION) String authorization)
 			throws KarthiException;
 
 	// Admin: the standby database copy job cron (six-field); blank means the BFF env cron. Decided and kept in the BSS.

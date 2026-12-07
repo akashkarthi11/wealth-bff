@@ -54,6 +54,7 @@ import com.wealth.common.model.dto.admin.BrokerHistoryResultDto;
 import com.wealth.common.model.dto.admin.BrokerUserSaveRequestDto;
 import com.wealth.common.model.dto.admin.BrokerUserStatusDto;
 import com.wealth.common.model.dto.admin.IndstocksSaveRequestDto;
+import com.wealth.common.model.dto.admin.DiscoveryJobSettingsDto;
 import com.wealth.common.model.dto.admin.EvidenceJobSettingsDto;
 import com.wealth.common.model.dto.admin.GmailAutoSaveRequestDto;
 import com.wealth.common.model.dto.admin.GmailJobSettingsDto;
@@ -413,6 +414,20 @@ public interface WealthFeignClient {
 			@RequestHeader(WealthConstants.HEADER_AUTHORIZATION) String authorization,
 			@RequestHeader(value = WealthConstants.HEADER_FORWARDED_FOR, required = false) String ip);
 
+	@PostMapping(WealthConstants.BSS_ENVIRONMENT_BASE + WealthConstants.ENV_DISCOVERY_JOBS_GET)
+	ResponseEntity<ApiResponse<DiscoveryJobSettingsDto, Void>> environmentDiscoveryJobGet(
+			@RequestHeader(WealthConstants.HEADER_AUTHORIZATION) String authorization,
+			@RequestHeader(value = WealthConstants.HEADER_FORWARDED_FOR, required = false) String ip);
+
+	@PostMapping(WealthConstants.BSS_ENVIRONMENT_BASE + WealthConstants.ENV_DISCOVERY_JOBS_UPDATE)
+	ResponseEntity<ApiResponse<DiscoveryJobSettingsDto, Void>> environmentDiscoveryJobUpdate(
+			@RequestHeader(WealthConstants.HEADER_AUTHORIZATION) String authorization,
+			@RequestHeader(value = WealthConstants.HEADER_FORWARDED_FOR, required = false) String ip, @RequestBody DiscoveryJobSettingsDto request);
+
+	@PostMapping(WealthConstants.BSS_ENVIRONMENT_BASE + WealthConstants.ENV_DISCOVERY_JOBS_RESET)
+	ResponseEntity<ApiResponse<DiscoveryJobSettingsDto, Void>> environmentDiscoveryJobReset(
+			@RequestHeader(WealthConstants.HEADER_AUTHORIZATION) String authorization,
+			@RequestHeader(value = WealthConstants.HEADER_FORWARDED_FOR, required = false) String ip);
 
 	@PostMapping(WealthConstants.BSS_ENVIRONMENT_BASE + WealthConstants.ENV_DATABASE_COPY_JOBS_GET)
 	ResponseEntity<ApiResponse<DatabaseCopyJobSettingsDto, Void>> environmentDatabaseCopyJobGet(
@@ -1063,6 +1078,12 @@ public interface WealthFeignClient {
 			@RequestHeader(value = WealthConstants.HEADER_FORWARDED_FOR, required = false) String ip,
 			@RequestBody com.wealth.common.model.dto.claudework.ClaudeWorkAddRequestDto request);
 
+	@PostMapping(WealthConstants.BSS_CLAUDE_WORK_STOP)
+	ResponseEntity<ApiResponse<com.wealth.common.model.dto.claudework.ClaudeWorkResultDto.Item, Void>> claudeWorkStop(
+			@RequestHeader(WealthConstants.HEADER_AUTHORIZATION) String authorization,
+			@RequestHeader(value = WealthConstants.HEADER_FORWARDED_FOR, required = false) String ip,
+			@RequestBody com.wealth.common.model.dto.claudework.ClaudeWorkStopRequestDto request);
+
 	@PostMapping(WealthConstants.BSS_ACCOUNTS_BASE + WealthConstants.ACCOUNTS_CREATE)
 	ResponseEntity<ApiResponse<AccountDto, Void>> accountsCreate(
 			@RequestHeader(WealthConstants.HEADER_AUTHORIZATION) String authorization,
@@ -1150,17 +1171,17 @@ public interface WealthFeignClient {
 			@RequestHeader(WealthConstants.HEADER_AUTHORIZATION) String authorization,
 			@RequestHeader(value = WealthConstants.HEADER_FORWARDED_FOR, required = false) String ip);
 
-	@PostMapping(WealthConstants.BSS_ACCOUNTS_BASE + WealthConstants.ACCOUNTS_SPLITS_LIST)
-	ResponseEntity<ApiResponse<List<AccountSplitDto>, Void>> accountsSplitsList(
-			@RequestHeader(WealthConstants.HEADER_AUTHORIZATION) String authorization,
-			@RequestHeader(value = WealthConstants.HEADER_FORWARDED_FOR, required = false) String ip,
-			@RequestBody AccountIdRequestDto request);
 	@PostMapping(WealthConstants.BSS_ACCOUNTS_BASE + WealthConstants.ACCOUNTS_NET_WORTH_HISTORY)
 	ResponseEntity<ApiResponse<com.wealth.common.model.dto.account.NetWorthHistoryDto, Void>> accountsNetWorthHistory(
 			@RequestHeader(WealthConstants.HEADER_AUTHORIZATION) String authorization,
 			@RequestHeader(value = WealthConstants.HEADER_FORWARDED_FOR, required = false) String ip,
 			@RequestBody com.wealth.common.model.dto.account.NetWorthHistoryRequestDto request);
 
+	@PostMapping(WealthConstants.BSS_ACCOUNTS_BASE + WealthConstants.ACCOUNTS_SPLITS_LIST)
+	ResponseEntity<ApiResponse<List<AccountSplitDto>, Void>> accountsSplitsList(
+			@RequestHeader(WealthConstants.HEADER_AUTHORIZATION) String authorization,
+			@RequestHeader(value = WealthConstants.HEADER_FORWARDED_FOR, required = false) String ip,
+			@RequestBody AccountIdRequestDto request);
 	@PostMapping(WealthConstants.BSS_FINVU_AA_BASE + WealthConstants.FINVU_AA_CONFIG)
 	ResponseEntity<ApiResponse<Map<String, Object>, Void>> finvuConfiguration(
 			@RequestHeader(WealthConstants.HEADER_AUTHORIZATION) String authorization,
