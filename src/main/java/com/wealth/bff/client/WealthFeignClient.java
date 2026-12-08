@@ -369,6 +369,14 @@ public interface WealthFeignClient {
 	ResponseEntity<ApiResponse<com.wealth.common.model.dto.bills.SubscriptionsDto, Void>> billsSubscriptionStatus(@RequestHeader(WealthConstants.HEADER_AUTHORIZATION) String authorization,
 			@RequestHeader(value = WealthConstants.HEADER_FORWARDED_FOR, required = false) String ip, @RequestBody com.wealth.common.model.dto.bills.SubscriptionStatusRequestDto request);
 
+	@PostMapping(WealthConstants.BSS_BILLS_BASE + WealthConstants.BILLS_SUBSCRIPTION_PAYMENTS)
+	ResponseEntity<ApiResponse<com.wealth.common.model.dto.bills.SubscriptionPaymentsDto, Void>> billsSubscriptionPayments(@RequestHeader(WealthConstants.HEADER_AUTHORIZATION) String authorization,
+			@RequestHeader(value = WealthConstants.HEADER_FORWARDED_FOR, required = false) String ip, @RequestBody com.wealth.common.model.dto.IdRequestDto request);
+
+	@PostMapping(WealthConstants.BSS_BILLS_BASE + WealthConstants.BILLS_SUBSCRIPTION_LINK)
+	ResponseEntity<ApiResponse<com.wealth.common.model.dto.bills.SubscriptionsDto, Void>> billsSubscriptionLink(@RequestHeader(WealthConstants.HEADER_AUTHORIZATION) String authorization,
+			@RequestHeader(value = WealthConstants.HEADER_FORWARDED_FOR, required = false) String ip, @RequestBody com.wealth.common.model.dto.bills.SubscriptionLinkRequestDto request);
+
 	@PostMapping(WealthConstants.BSS_ENVIRONMENT_BASE + WealthConstants.ENV_EVIDENCE_JOBS_GET)
 	ResponseEntity<ApiResponse<EvidenceJobSettingsDto, Void>> environmentEvidenceJobGet(
 			@RequestHeader(WealthConstants.HEADER_AUTHORIZATION) String authorization,

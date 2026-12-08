@@ -7,6 +7,7 @@ import com.wealth.common.generic.BaseError;
 import com.wealth.common.generic.KarthiException;
 import com.wealth.common.model.dto.IdRequestDto;
 import com.wealth.common.model.dto.bills.AlertConfirmRequestDto;
+import com.wealth.common.model.dto.bills.SubscriptionLinkRequestDto;
 import com.wealth.common.model.dto.bills.SubscriptionRequestDto;
 import com.wealth.common.model.dto.bills.SubscriptionStatusRequestDto;
 
@@ -41,6 +42,12 @@ public final class BillsValidator {
 
 	public static void validateStatus(SubscriptionStatusRequestDto request) {
 		if (request == null || !id(request.getId()) || tooLong(request.getStatus(), WealthConstants.BILL_WORD_MAX_LENGTH)) {
+			throw new KarthiException(BaseError.INVALID_REQUEST);
+		}
+	}
+
+	public static void validateLink(SubscriptionLinkRequestDto request) {
+		if (request == null || !id(request.getId()) || !id(request.getTransactionId())) {
 			throw new KarthiException(BaseError.INVALID_REQUEST);
 		}
 	}

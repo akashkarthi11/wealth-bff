@@ -12,6 +12,8 @@ import com.wealth.common.logger.KarthiLogger;
 import com.wealth.common.model.dto.IdRequestDto;
 import com.wealth.common.model.dto.bills.AlertConfirmRequestDto;
 import com.wealth.common.model.dto.bills.AlertsDto;
+import com.wealth.common.model.dto.bills.SubscriptionLinkRequestDto;
+import com.wealth.common.model.dto.bills.SubscriptionPaymentsDto;
 import com.wealth.common.model.dto.bills.SubscriptionRequestDto;
 import com.wealth.common.model.dto.bills.SubscriptionStatusRequestDto;
 import com.wealth.common.model.dto.bills.SubscriptionsDto;
@@ -66,5 +68,19 @@ public class BillsController extends WealthBaseController implements IfBillsCont
 		LOGGER.info("Entering setSubscriptionStatus BFF");
 		BillsValidator.validateStatus(request);
 		return handleResponse(feignClient.billsSubscriptionStatus(authorization, RequestHeaderUtil.getIp(), request));
+	}
+
+	@Override
+	public ResponseEntity<ApiResponse<SubscriptionPaymentsDto, Void>> subscriptionPayments(String authorization, IdRequestDto request) throws KarthiException {
+		LOGGER.info("Entering subscriptionPayments BFF");
+		BillsValidator.validateSkip(request);
+		return handleResponse(feignClient.billsSubscriptionPayments(authorization, RequestHeaderUtil.getIp(), request));
+	}
+
+	@Override
+	public ResponseEntity<ApiResponse<SubscriptionsDto, Void>> linkSubscriptionPayment(String authorization, SubscriptionLinkRequestDto request) throws KarthiException {
+		LOGGER.info("Entering linkSubscriptionPayment BFF");
+		BillsValidator.validateLink(request);
+		return handleResponse(feignClient.billsSubscriptionLink(authorization, RequestHeaderUtil.getIp(), request));
 	}
 }

@@ -127,4 +127,20 @@ class BillsControllerTest {
 		bad.setId("x");
 		assertEquals(BaseError.INVALID_REQUEST, code(() -> controller.setSubscriptionStatus("Bearer t", bad)));
 	}
+
+	@Test
+	void aSubscriptionLinkNeedsBothIdsAndIsForwarded() {
+		com.wealth.common.model.dto.bills.SubscriptionLinkRequestDto ok = new com.wealth.common.model.dto.bills.SubscriptionLinkRequestDto();
+		ok.setId(ID);
+		ok.setTransactionId(ID);
+		ApiResponse<SubscriptionsDto, Void> body = new ApiResponse<>();
+		when(feign.billsSubscriptionLink("Bearer t", "203.0.113.5", ok)).thenReturn(ResponseEntity.ok(body));
+		assertEquals(body, controller.linkSubscriptionPayment("Bearer t", ok).getBody());
+
+		com.wealth.common.model.dto.bills.SubscriptionLinkRequestDto bad = new com.wealth.common.model.dto.bills.SubscriptionLinkRequestDto();
+		bad.setId(ID);
+		bad.setTransactionId("x");
+		assertEquals(BaseError.INVALID_REQUEST, code(() -> controller.linkSubscriptionPayment("Bearer t", bad)));
+		assertEquals(BaseError.INVALID_REQUEST, code(() -> controller.subscriptionPayments("Bearer t", null)));
+	}
 }
