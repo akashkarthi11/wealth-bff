@@ -44,6 +44,7 @@ import com.wealth.common.model.dto.admin.GmailAppSaveRequestDto;
 import com.wealth.common.model.dto.admin.GmailConnectRequestDto;
 import com.wealth.common.model.dto.admin.GmailConnectUrlDto;
 import com.wealth.common.model.dto.admin.GmailFetchResultDto;
+import com.wealth.common.model.dto.admin.JvmCompactDto;
 import com.wealth.common.model.dto.admin.JvmStatusDto;
 import com.wealth.common.model.dto.admin.GmailSyncRequestDto;
 import com.wealth.common.model.dto.admin.GmailSyncStatusDto;
@@ -777,6 +778,11 @@ public interface WealthFeignClient {
 
 	@PostMapping(WealthConstants.BSS_JVM_BASE + WealthConstants.JVM_STATUS)
 	ResponseEntity<ApiResponse<JvmStatusDto, Void>> jvmStatus(
+			@RequestHeader(WealthConstants.HEADER_AUTHORIZATION) String authorization,
+			@RequestHeader(value = WealthConstants.HEADER_FORWARDED_FOR, required = false) String ip);
+
+	@PostMapping(WealthConstants.BSS_JVM_BASE + WealthConstants.JVM_COMPACT)
+	ResponseEntity<ApiResponse<JvmCompactDto, Void>> jvmCompact(
 			@RequestHeader(WealthConstants.HEADER_AUTHORIZATION) String authorization,
 			@RequestHeader(value = WealthConstants.HEADER_FORWARDED_FOR, required = false) String ip);
 
