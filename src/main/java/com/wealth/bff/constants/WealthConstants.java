@@ -143,6 +143,9 @@ public final class WealthConstants {
 	public static final String API_USAGE_BASE = API_BASE + "/advisor/api-usage";
 	public static final String BSS_API_USAGE_BASE = "/wealth-service/api/v1/advisor/api-usage";
 	public static final String API_USAGE_LIST = "/list";
+	public static final String JVM_BASE = API_BASE + "/system/jvm";
+	public static final String BSS_JVM_BASE = "/wealth-service/api/v1/system/jvm";
+	public static final String JVM_STATUS = "/status";
 	public static final int API_USAGE_DAYS_MAX = 30;
 	public static final String BSS_INTERNAL_USAGE_BASE = "/wealth-service/api/v1/internal/usage";
 	public static final String INTERNAL_USAGE_RECORD = "/record";

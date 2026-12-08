@@ -44,6 +44,7 @@ import com.wealth.common.model.dto.admin.GmailAppSaveRequestDto;
 import com.wealth.common.model.dto.admin.GmailConnectRequestDto;
 import com.wealth.common.model.dto.admin.GmailConnectUrlDto;
 import com.wealth.common.model.dto.admin.GmailFetchResultDto;
+import com.wealth.common.model.dto.admin.JvmStatusDto;
 import com.wealth.common.model.dto.admin.GmailSyncRequestDto;
 import com.wealth.common.model.dto.admin.GmailSyncStatusDto;
 import com.wealth.common.model.dto.admin.GmailFinishRequestDto;
@@ -773,6 +774,11 @@ public interface WealthFeignClient {
 	ResponseEntity<ApiResponse<ApiUsageDto, Void>> apiUsageList(
 			@RequestHeader(WealthConstants.HEADER_AUTHORIZATION) String authorization,
 			@RequestHeader(value = WealthConstants.HEADER_FORWARDED_FOR, required = false) String ip, @RequestBody(required = false) ApiUsageRequestDto request);
+
+	@PostMapping(WealthConstants.BSS_JVM_BASE + WealthConstants.JVM_STATUS)
+	ResponseEntity<ApiResponse<JvmStatusDto, Void>> jvmStatus(
+			@RequestHeader(WealthConstants.HEADER_AUTHORIZATION) String authorization,
+			@RequestHeader(value = WealthConstants.HEADER_FORWARDED_FOR, required = false) String ip);
 
 	@PostMapping(WealthConstants.BSS_MENUS_BASE + WealthConstants.MENUS_LIST)
 	ResponseEntity<ApiResponse<List<NavMenuDto>, Void>> menusList(
