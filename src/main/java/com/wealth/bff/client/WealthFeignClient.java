@@ -868,6 +868,28 @@ public interface WealthFeignClient {
 			@RequestHeader(WealthConstants.HEADER_AUTHORIZATION) String authorization,
 			@RequestHeader(value = WealthConstants.HEADER_FORWARDED_FOR, required = false) String ip);
 
+	@PostMapping(WealthConstants.BSS_LIFE_BASE + WealthConstants.LIFE_PLANNER_VIEW)
+	ResponseEntity<ApiResponse<com.wealth.common.model.dto.life.LifePlannerDto, Void>> lifePlannerView(
+			@RequestHeader(WealthConstants.HEADER_AUTHORIZATION) String authorization,
+			@RequestHeader(value = WealthConstants.HEADER_FORWARDED_FOR, required = false) String ip);
+
+	@PostMapping(WealthConstants.BSS_LIFE_BASE + WealthConstants.LIFE_PLANNER_CALC)
+	ResponseEntity<ApiResponse<com.wealth.common.model.dto.life.LifePlannerResultDto, Void>> lifePlannerCalc(
+			@RequestHeader(WealthConstants.HEADER_AUTHORIZATION) String authorization,
+			@RequestHeader(value = WealthConstants.HEADER_FORWARDED_FOR, required = false) String ip,
+			@RequestBody com.wealth.common.model.dto.life.LifePlannerAnswersDto answers);
+
+	@PostMapping(WealthConstants.BSS_LIFE_BASE + WealthConstants.LIFE_PLANNER_SAVE)
+	ResponseEntity<ApiResponse<com.wealth.common.model.dto.life.LifePlannerResultDto, Void>> lifePlannerSave(
+			@RequestHeader(WealthConstants.HEADER_AUTHORIZATION) String authorization,
+			@RequestHeader(value = WealthConstants.HEADER_FORWARDED_FOR, required = false) String ip,
+			@RequestBody com.wealth.common.model.dto.life.LifePlannerAnswersDto answers);
+
+	@PostMapping(WealthConstants.BSS_LIFE_BASE + WealthConstants.LIFE_PLANNER_DELETE)
+	ResponseEntity<ApiResponse<com.wealth.common.model.dto.life.LifePlannerDto, Void>> lifePlannerDelete(
+			@RequestHeader(WealthConstants.HEADER_AUTHORIZATION) String authorization,
+			@RequestHeader(value = WealthConstants.HEADER_FORWARDED_FOR, required = false) String ip);
+
 	@PostMapping(WealthConstants.BSS_LIFE_BASE + WealthConstants.LIFE_PLAN)
 	ResponseEntity<ApiResponse<com.wealth.common.model.dto.life.LifeViewDto, Void>> lifePlan(
 			@RequestHeader(WealthConstants.HEADER_AUTHORIZATION) String authorization,

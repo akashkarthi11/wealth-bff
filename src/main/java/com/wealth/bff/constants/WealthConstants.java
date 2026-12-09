@@ -242,6 +242,10 @@ public final class WealthConstants {
 	public static final String BSS_LIFE_BASE = "/wealth-service/api/v1/life";
 	public static final String LIFE_VIEW = "/view";
 	public static final String LIFE_PLAN = "/plan";
+	public static final String LIFE_PLANNER_VIEW = "/planner/view";
+	public static final String LIFE_PLANNER_CALC = "/planner/calc";
+	public static final String LIFE_PLANNER_SAVE = "/planner/save";
+	public static final String LIFE_PLANNER_DELETE = "/planner/delete";
 	public static final String TRANSACTIONS_BASE = API_BASE + "/transactions";
 	public static final String BSS_TRANSACTIONS_BASE = "/wealth-service/api/v1/transactions";
 	public static final String TRANSACTIONS_LIST = "/list";
