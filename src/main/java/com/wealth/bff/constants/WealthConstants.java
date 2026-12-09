@@ -235,6 +235,12 @@ public final class WealthConstants {
 	public static final String ADVISOR_DETAIL = "/detail";
 	public static final String ADVISOR_SCORECARD = "/scorecard";
 	public static final String ADVISOR_DISCOVER = "/discover";
+
+	// AI Life: the user's own figures and a plan worded from them
+	public static final String LIFE_BASE = API_BASE + "/life";
+	public static final String BSS_LIFE_BASE = "/wealth-service/api/v1/life";
+	public static final String LIFE_VIEW = "/view";
+	public static final String LIFE_PLAN = "/plan";
 	public static final String TRANSACTIONS_BASE = API_BASE + "/transactions";
 	public static final String BSS_TRANSACTIONS_BASE = "/wealth-service/api/v1/transactions";
 	public static final String TRANSACTIONS_LIST = "/list";
