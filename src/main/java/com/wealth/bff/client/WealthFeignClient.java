@@ -1217,6 +1217,26 @@ public interface WealthFeignClient {
 			@RequestHeader(value = WealthConstants.HEADER_FORWARDED_FOR, required = false) String ip,
 			@RequestBody IdRequestDto request);
 
+	@PostMapping(WealthConstants.BSS_TRANSACTIONS_BASE + WealthConstants.TRANSACTIONS_CATEGORY_SIMILAR)
+	ResponseEntity<ApiResponse<com.wealth.common.model.dto.transaction.CategorySimilarDto, Void>> transactionsCategorySimilar(
+			@RequestHeader(WealthConstants.HEADER_AUTHORIZATION) String authorization,
+			@RequestHeader(value = WealthConstants.HEADER_FORWARDED_FOR, required = false) String ip, @RequestBody com.wealth.common.model.dto.transaction.CategorySetRequestDto request);
+
+	@PostMapping(WealthConstants.BSS_TRANSACTIONS_BASE + WealthConstants.TRANSACTIONS_CATEGORY_SET)
+	ResponseEntity<ApiResponse<com.wealth.common.model.dto.transaction.CategorySetResultDto, Void>> transactionsCategorySet(
+			@RequestHeader(WealthConstants.HEADER_AUTHORIZATION) String authorization,
+			@RequestHeader(value = WealthConstants.HEADER_FORWARDED_FOR, required = false) String ip, @RequestBody com.wealth.common.model.dto.transaction.CategorySetRequestDto request);
+
+	@PostMapping(WealthConstants.BSS_TRANSACTIONS_BASE + WealthConstants.TRANSACTIONS_CATEGORY_RULES)
+	ResponseEntity<ApiResponse<com.wealth.common.model.dto.transaction.CategoryRuleListDto, Void>> transactionsCategoryRules(
+			@RequestHeader(WealthConstants.HEADER_AUTHORIZATION) String authorization,
+			@RequestHeader(value = WealthConstants.HEADER_FORWARDED_FOR, required = false) String ip);
+
+	@PostMapping(WealthConstants.BSS_TRANSACTIONS_BASE + WealthConstants.TRANSACTIONS_CATEGORY_RULE_DELETE)
+	ResponseEntity<ApiResponse<Boolean, Void>> transactionsCategoryRuleDelete(
+			@RequestHeader(WealthConstants.HEADER_AUTHORIZATION) String authorization,
+			@RequestHeader(value = WealthConstants.HEADER_FORWARDED_FOR, required = false) String ip, @RequestBody IdRequestDto request);
+
 	@PostMapping(WealthConstants.BSS_ACCOUNTS_BASE + WealthConstants.ACCOUNTS_DETAIL)
 	ResponseEntity<ApiResponse<AccountDetailDto, Void>> accountsDetail(
 			@RequestHeader(WealthConstants.HEADER_AUTHORIZATION) String authorization,
