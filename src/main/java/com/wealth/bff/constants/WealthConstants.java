@@ -199,6 +199,8 @@ public final class WealthConstants {
 	public static final String ACCOUNTS_CREATE = "/create";
 	public static final String ACCOUNTS_BALANCE_RECORD = "/balances/record";
 	public static final String ACCOUNTS_FD_TERMS_UPDATE = "/fd-terms/update";
+	public static final String ACCOUNTS_CLOSE = "/close";
+	public static final String ACCOUNTS_REOPEN = "/reopen";
 	public static final String ACCOUNTS_BILLING_UPDATE = "/billing/update";
 	public static final int BILLING_DAY_MAX = 31;
 	public static final String ACCOUNTS_CARD_UPDATE = "/card/update";

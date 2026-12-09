@@ -83,6 +83,20 @@ public class AccountsController extends WealthBaseController implements IfAccoun
 	}
 
 	@Override
+	public ResponseEntity<ApiResponse<AccountDto, Void>> closeAccount(String authorization, AccountIdRequestDto request) throws KarthiException {
+		LOGGER.info("Entering closeAccount BFF");
+		AccountsValidator.validateAccountId(request);
+		return handleResponse(feignClient.accountsClose(authorization, RequestHeaderUtil.getIp(), request));
+	}
+
+	@Override
+	public ResponseEntity<ApiResponse<AccountDto, Void>> reopenAccount(String authorization, AccountIdRequestDto request) throws KarthiException {
+		LOGGER.info("Entering reopenAccount BFF");
+		AccountsValidator.validateAccountId(request);
+		return handleResponse(feignClient.accountsReopen(authorization, RequestHeaderUtil.getIp(), request));
+	}
+
+	@Override
 	public ResponseEntity<ApiResponse<AccountDetailDto, Void>> detail(String authorization, IdRequestDto request) throws KarthiException {
 		LOGGER.info("Entering detail BFF");
 		AccountsValidator.validateId(request);

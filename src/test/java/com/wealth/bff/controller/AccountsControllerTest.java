@@ -158,4 +158,20 @@ class AccountsControllerTest {
 		terms.setFdTerms(null);
 		assertEquals(BaseError.INVALID_REQUEST, assertThrows(KarthiException.class, () -> controller.updateFdTerms("Bearer t", terms)).getMessage());
 	}
+
+	@Test
+	void closeAndReopenAreForwardedAndABadIdIsRefusedAtTheEdge() {
+		com.wealth.common.model.dto.AccountIdRequestDto request = new com.wealth.common.model.dto.AccountIdRequestDto();
+		request.setAccountId("5f1c2b3a-1111-4222-8333-444455556666");
+		ApiResponse<com.wealth.common.model.dto.account.AccountDto, Void> body = new ApiResponse<>();
+		when(feign.accountsClose("Bearer t", "203.0.113.5", request)).thenReturn(ResponseEntity.ok(body));
+		when(feign.accountsReopen("Bearer t", "203.0.113.5", request)).thenReturn(ResponseEntity.ok(body));
+		assertEquals(body, controller.closeAccount("Bearer t", request).getBody());
+		assertEquals(body, controller.reopenAccount("Bearer t", request).getBody());
+
+		request.setAccountId("not-an-id");
+		assertEquals(BaseError.INVALID_REQUEST, assertThrows(KarthiException.class, () -> controller.closeAccount("Bearer t", request)).getMessage());
+		assertEquals(BaseError.INVALID_REQUEST, assertThrows(KarthiException.class, () -> controller.reopenAccount("Bearer t", request)).getMessage());
+		org.mockito.Mockito.verify(feign, org.mockito.Mockito.times(1)).accountsClose(org.mockito.ArgumentMatchers.any(), org.mockito.ArgumentMatchers.any(), org.mockito.ArgumentMatchers.any());
+	}
 }

@@ -1134,6 +1134,18 @@ public interface WealthFeignClient {
 			@RequestHeader(value = WealthConstants.HEADER_FORWARDED_FOR, required = false) String ip,
 			@RequestBody FdTermsRequestDto request);
 
+	@PostMapping(WealthConstants.BSS_ACCOUNTS_BASE + WealthConstants.ACCOUNTS_CLOSE)
+	ResponseEntity<ApiResponse<AccountDto, Void>> accountsClose(
+			@RequestHeader(WealthConstants.HEADER_AUTHORIZATION) String authorization,
+			@RequestHeader(value = WealthConstants.HEADER_FORWARDED_FOR, required = false) String ip,
+			@RequestBody AccountIdRequestDto request);
+
+	@PostMapping(WealthConstants.BSS_ACCOUNTS_BASE + WealthConstants.ACCOUNTS_REOPEN)
+	ResponseEntity<ApiResponse<AccountDto, Void>> accountsReopen(
+			@RequestHeader(WealthConstants.HEADER_AUTHORIZATION) String authorization,
+			@RequestHeader(value = WealthConstants.HEADER_FORWARDED_FOR, required = false) String ip,
+			@RequestBody AccountIdRequestDto request);
+
 	@PostMapping(WealthConstants.BSS_TRANSACTIONS_BASE + WealthConstants.TRANSACTIONS_LIST)
 	ResponseEntity<ApiResponse<TransactionPageDto, Void>> transactionsList(
 			@RequestHeader(WealthConstants.HEADER_AUTHORIZATION) String authorization,

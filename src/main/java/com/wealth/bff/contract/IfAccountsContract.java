@@ -60,6 +60,16 @@ public interface IfAccountsContract {
 			@RequestHeader(WealthConstants.HEADER_AUTHORIZATION) String authorization, @RequestBody FdTermsRequestDto request)
 			throws KarthiException;
 
+	@PostMapping(WealthConstants.ACCOUNTS_CLOSE)
+	ResponseEntity<ApiResponse<AccountDto, Void>> closeAccount(
+			@RequestHeader(WealthConstants.HEADER_AUTHORIZATION) String authorization, @RequestBody AccountIdRequestDto request)
+			throws KarthiException;
+
+	@PostMapping(WealthConstants.ACCOUNTS_REOPEN)
+	ResponseEntity<ApiResponse<AccountDto, Void>> reopenAccount(
+			@RequestHeader(WealthConstants.HEADER_AUTHORIZATION) String authorization, @RequestBody AccountIdRequestDto request)
+			throws KarthiException;
+
 	@PostMapping(WealthConstants.ACCOUNTS_DETAIL)
 	ResponseEntity<ApiResponse<AccountDetailDto, Void>> detail(
 			@RequestHeader(WealthConstants.HEADER_AUTHORIZATION) String authorization, @RequestBody IdRequestDto request)
