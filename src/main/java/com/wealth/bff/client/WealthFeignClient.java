@@ -872,6 +872,21 @@ public interface WealthFeignClient {
 			@RequestHeader(WealthConstants.HEADER_AUTHORIZATION) String authorization,
 			@RequestHeader(value = WealthConstants.HEADER_FORWARDED_FOR, required = false) String ip);
 
+	@PostMapping(WealthConstants.BSS_INVESTMENTS_BASE + WealthConstants.INVESTMENTS_BOND_LIST)
+	ResponseEntity<ApiResponse<com.wealth.common.model.dto.invest.BondListDto, Void>> investmentsBondList(
+			@RequestHeader(WealthConstants.HEADER_AUTHORIZATION) String authorization,
+			@RequestHeader(value = WealthConstants.HEADER_FORWARDED_FOR, required = false) String ip);
+
+	@PostMapping(WealthConstants.BSS_INVESTMENTS_BASE + WealthConstants.INVESTMENTS_BOND_LOOKUP)
+	ResponseEntity<ApiResponse<com.wealth.common.model.dto.invest.BondLookupDto, Void>> investmentsBondLookup(
+			@RequestHeader(WealthConstants.HEADER_AUTHORIZATION) String authorization,
+			@RequestHeader(value = WealthConstants.HEADER_FORWARDED_FOR, required = false) String ip, @RequestBody com.wealth.common.model.dto.invest.BondLookupRequestDto request);
+
+	@PostMapping(WealthConstants.BSS_INVESTMENTS_BASE + WealthConstants.INVESTMENTS_BOND_SAVE)
+	ResponseEntity<ApiResponse<com.wealth.common.model.dto.invest.BondDto, Void>> investmentsBondSave(
+			@RequestHeader(WealthConstants.HEADER_AUTHORIZATION) String authorization,
+			@RequestHeader(value = WealthConstants.HEADER_FORWARDED_FOR, required = false) String ip, @RequestBody com.wealth.common.model.dto.invest.BondSaveRequestDto request);
+
 	@PostMapping(WealthConstants.BSS_PEOPLE_BASE + WealthConstants.PEOPLE_LIST)
 	ResponseEntity<ApiResponse<PeopleOverviewDto, Void>> peopleList(
 			@RequestHeader(WealthConstants.HEADER_AUTHORIZATION) String authorization,

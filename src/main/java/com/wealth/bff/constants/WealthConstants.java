@@ -255,6 +255,10 @@ public final class WealthConstants {
 	public static final int TRANSACTION_REFERENCE_MAX_LENGTH = 120;
 	public static final int TRANSACTION_DAY_LENGTH = 10;
 	public static final String INVESTMENTS_HOLDING_SAVE = "/holdings/save";
+	public static final String INVESTMENTS_BOND_LIST = "/bond/list";
+	public static final String INVESTMENTS_BOND_LOOKUP = "/bond/lookup";
+	public static final String INVESTMENTS_BOND_SAVE = "/bond/save";
+	public static final int BOND_QUERY_MAX_LENGTH = 80;
 	public static final int HOLDING_TEXT_MAX_LENGTH = 80;
 	public static final int HOLDING_CLASS_MAX_LENGTH = 30;
 	public static final int HOLDING_UNIT_MAX_LENGTH = 10;
