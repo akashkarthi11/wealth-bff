@@ -52,6 +52,14 @@ public final class AccountsValidator {
 		}
 	}
 
+	// Edge check only: an id, a name and an institution of sane length, and a mask within its limit when sent.
+	public static void validateUpdate(com.wealth.common.model.dto.account.AccountUpdateRequestDto request) {
+		if (request == null || request.getAccountId() == null || !UUID.matcher(request.getAccountId()).matches() || tooLong(request.getInstitution(), WealthConstants.ACCOUNT_TEXT_MAX_LENGTH, true)
+				|| tooLong(request.getName(), WealthConstants.ACCOUNT_TEXT_MAX_LENGTH, true) || tooLong(request.getMaskedIdentifier(), WealthConstants.ACCOUNT_MASK_MAX_LENGTH, false)) {
+			throw new KarthiException(BaseError.INVALID_REQUEST);
+		}
+	}
+
 	// Edge check only: an id, and each day (when sent) from 1 to 31. The BSS checks that the account is the caller's card or loan.
 	public static void validateBilling(com.wealth.common.model.dto.account.AccountBillingRequestDto request) {
 		if (request == null || request.getAccountId() == null || !UUID.matcher(request.getAccountId()).matches() || outside(request.getBillDay()) || outside(request.getDueDay())) {

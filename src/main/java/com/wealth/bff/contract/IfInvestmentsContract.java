@@ -25,6 +25,10 @@ public interface IfInvestmentsContract {
 	ResponseEntity<ApiResponse<HoldingDto, Void>> saveHolding(@RequestHeader(WealthConstants.HEADER_AUTHORIZATION) String authorization, @RequestBody HoldingSaveRequestDto request)
 			throws KarthiException;
 
+	@PostMapping(WealthConstants.INVESTMENTS_HOLDING_CLOSE)
+	ResponseEntity<ApiResponse<InvestmentsDto, Void>> closeHolding(@RequestHeader(WealthConstants.HEADER_AUTHORIZATION) String authorization,
+			@RequestBody com.wealth.common.model.dto.invest.HoldingCloseRequestDto request) throws KarthiException;
+
 	@PostMapping(WealthConstants.INVESTMENTS_PRICE_HISTORY)
 	ResponseEntity<ApiResponse<PriceHistoryDto, Void>> priceHistory(@RequestHeader(WealthConstants.HEADER_AUTHORIZATION) String authorization) throws KarthiException;
 

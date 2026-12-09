@@ -54,6 +54,13 @@ public class InvestmentsController extends WealthBaseController implements IfInv
 	}
 
 	@Override
+	public ResponseEntity<ApiResponse<InvestmentsDto, Void>> closeHolding(String authorization, com.wealth.common.model.dto.invest.HoldingCloseRequestDto request) throws KarthiException {
+		LOGGER.info("Entering closeHolding BFF");
+		InvestmentsValidator.validateHoldingClose(request);
+		return handleResponse(feignClient.investmentsCloseHolding(authorization, RequestHeaderUtil.getIp(), request));
+	}
+
+	@Override
 	public ResponseEntity<ApiResponse<InvestmentsDto, Void>> list(String authorization) throws KarthiException {
 		LOGGER.info("Entering list BFF");
 		return handleResponse(feignClient.investmentsList(authorization, RequestHeaderUtil.getIp()));

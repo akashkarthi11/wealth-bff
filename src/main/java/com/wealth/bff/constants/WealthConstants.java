@@ -200,6 +200,7 @@ public final class WealthConstants {
 	public static final String ACCOUNTS_BALANCE_RECORD = "/balances/record";
 	public static final String ACCOUNTS_FD_TERMS_UPDATE = "/fd-terms/update";
 	public static final String ACCOUNTS_CLOSE = "/close";
+	public static final String ACCOUNTS_UPDATE = "/update";
 	public static final String ACCOUNTS_REOPEN = "/reopen";
 	public static final String ACCOUNTS_BILLING_UPDATE = "/billing/update";
 	public static final int BILLING_DAY_MAX = 31;
@@ -248,6 +249,11 @@ public final class WealthConstants {
 	public static final String TRANSACTIONS_SUMMARY = "/summary";
 	public static final String TRANSACTIONS_CREATE = "/create";
 	public static final String TRANSACTIONS_DELETE = "/delete";
+	public static final String TRANSACTIONS_CATEGORY_SIMILAR = "/category/similar";
+	public static final String TRANSACTIONS_CATEGORY_SET = "/category/set";
+	public static final String TRANSACTIONS_CATEGORY_RULES = "/category/rules";
+	public static final String TRANSACTIONS_CATEGORY_RULE_DELETE = "/category/rule/delete";
+	public static final int CATEGORY_MAX_LENGTH = 60;
 	public static final String TRANSACTIONS_WORKFLOW_LIST = "/workflow/list";
 	public static final String TRANSACTIONS_WORKFLOW_DECIDE = "/workflow/decide";
 	public static final String TRANSACTIONS_WORKFLOW_JUDGE = "/workflow/judge";
@@ -261,6 +267,7 @@ public final class WealthConstants {
 	public static final int TRANSACTION_REFERENCE_MAX_LENGTH = 120;
 	public static final int TRANSACTION_DAY_LENGTH = 10;
 	public static final String INVESTMENTS_HOLDING_SAVE = "/holdings/save";
+	public static final String INVESTMENTS_HOLDING_CLOSE = "/holdings/close";
 	public static final String INVESTMENTS_BOND_LIST = "/bond/list";
 	public static final String INVESTMENTS_BOND_LOOKUP = "/bond/lookup";
 	public static final String INVESTMENTS_BOND_SAVE = "/bond/save";

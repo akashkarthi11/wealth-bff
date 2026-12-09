@@ -25,6 +25,14 @@ public final class InvestmentsValidator {
 		}
 	}
 
+	// Edge check only: both ids have the shape of an id. The BSS checks the caller owns the account.
+	public static void validateHoldingClose(com.wealth.common.model.dto.invest.HoldingCloseRequestDto request) {
+		if (request == null || request.getAccountId() == null || !UUID.matcher(request.getAccountId()).matches() || request.getInstrumentId() == null
+				|| !UUID.matcher(request.getInstrumentId()).matches()) {
+			throw new KarthiException(BaseError.INVALID_REQUEST);
+		}
+	}
+
 	// A stock symbol only: letters, digits and & . _ -, of sane length. The BSS decides whether the caller may see that stock.
 	public static void validatePriceChart(com.wealth.common.model.dto.invest.PriceChartRequestDto request) {
 		if (request == null || blankOrLong(request.getSymbol(), WealthConstants.PRICE_CHART_SYMBOL_MAX_LENGTH) || !SYMBOL.matcher(request.getSymbol().trim()).matches()) {

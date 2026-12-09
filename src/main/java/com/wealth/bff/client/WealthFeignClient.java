@@ -812,6 +812,12 @@ public interface WealthFeignClient {
 			@RequestHeader(value = WealthConstants.HEADER_FORWARDED_FOR, required = false) String ip,
 			@RequestBody HoldingSaveRequestDto request);
 
+	@PostMapping(WealthConstants.BSS_INVESTMENTS_BASE + WealthConstants.INVESTMENTS_HOLDING_CLOSE)
+	ResponseEntity<ApiResponse<InvestmentsDto, Void>> investmentsCloseHolding(
+			@RequestHeader(WealthConstants.HEADER_AUTHORIZATION) String authorization,
+			@RequestHeader(value = WealthConstants.HEADER_FORWARDED_FOR, required = false) String ip,
+			@RequestBody com.wealth.common.model.dto.invest.HoldingCloseRequestDto request);
+
 	@PostMapping(WealthConstants.BSS_EVIDENCE_BASE + WealthConstants.EVIDENCE_COLLECT)
 	ResponseEntity<ApiResponse<com.wealth.common.model.dto.advisor.EvidenceRunDto, Void>> evidenceCollect(
 			@RequestHeader(WealthConstants.HEADER_AUTHORIZATION) String authorization,
@@ -1164,6 +1170,12 @@ public interface WealthFeignClient {
 			@RequestHeader(WealthConstants.HEADER_AUTHORIZATION) String authorization,
 			@RequestHeader(value = WealthConstants.HEADER_FORWARDED_FOR, required = false) String ip,
 			@RequestBody AccountIdRequestDto request);
+
+	@PostMapping(WealthConstants.BSS_ACCOUNTS_BASE + WealthConstants.ACCOUNTS_UPDATE)
+	ResponseEntity<ApiResponse<AccountDto, Void>> accountsUpdate(
+			@RequestHeader(WealthConstants.HEADER_AUTHORIZATION) String authorization,
+			@RequestHeader(value = WealthConstants.HEADER_FORWARDED_FOR, required = false) String ip,
+			@RequestBody com.wealth.common.model.dto.account.AccountUpdateRequestDto request);
 
 	@PostMapping(WealthConstants.BSS_ACCOUNTS_BASE + WealthConstants.ACCOUNTS_REOPEN)
 	ResponseEntity<ApiResponse<AccountDto, Void>> accountsReopen(

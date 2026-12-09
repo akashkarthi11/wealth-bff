@@ -41,6 +41,28 @@ class InvestmentsControllerTest {
 	}
 
 	@Test
+	void aHoldingCloseIsForwardedAndABadIdIsRefusedAtTheEdge() {
+		WealthFeignClient feign = mock(WealthFeignClient.class);
+		RequestHeaderUtil.setIp("203.0.113.5");
+		com.wealth.common.model.dto.invest.HoldingCloseRequestDto request = new com.wealth.common.model.dto.invest.HoldingCloseRequestDto();
+		request.setAccountId("11111111-2222-3333-4444-555555555555");
+		request.setInstrumentId("66666666-7777-8888-9999-000000000000");
+		ApiResponse<InvestmentsDto, Void> body = new ApiResponse<>();
+		when(feign.investmentsCloseHolding("Bearer t", "203.0.113.5", request)).thenReturn(ResponseEntity.ok(body));
+		InvestmentsController controller = new InvestmentsController(feign);
+
+		assertEquals(body, controller.closeHolding("Bearer t", request).getBody());
+
+		request.setInstrumentId("nope");
+		assertEquals(com.wealth.common.generic.BaseError.INVALID_REQUEST,
+				org.junit.jupiter.api.Assertions.assertThrows(com.wealth.common.generic.KarthiException.class, () -> controller.closeHolding("Bearer t", request)).getMessage());
+		request.setInstrumentId("66666666-7777-8888-9999-000000000000");
+		request.setAccountId("nope");
+		assertEquals(com.wealth.common.generic.BaseError.INVALID_REQUEST,
+				org.junit.jupiter.api.Assertions.assertThrows(com.wealth.common.generic.KarthiException.class, () -> controller.closeHolding("Bearer t", request)).getMessage());
+	}
+
+	@Test
 	void aHoldingIsForwardedWithTheTokenAndABadShapeNeverReachesTheBss() {
 		WealthFeignClient feign = mock(WealthFeignClient.class);
 		RequestHeaderUtil.setIp("203.0.113.5");

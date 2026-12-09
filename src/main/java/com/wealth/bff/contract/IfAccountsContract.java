@@ -65,6 +65,11 @@ public interface IfAccountsContract {
 			@RequestHeader(WealthConstants.HEADER_AUTHORIZATION) String authorization, @RequestBody AccountIdRequestDto request)
 			throws KarthiException;
 
+	@PostMapping(WealthConstants.ACCOUNTS_UPDATE)
+	ResponseEntity<ApiResponse<AccountDto, Void>> updateAccount(
+			@RequestHeader(WealthConstants.HEADER_AUTHORIZATION) String authorization, @RequestBody com.wealth.common.model.dto.account.AccountUpdateRequestDto request)
+			throws KarthiException;
+
 	@PostMapping(WealthConstants.ACCOUNTS_REOPEN)
 	ResponseEntity<ApiResponse<AccountDto, Void>> reopenAccount(
 			@RequestHeader(WealthConstants.HEADER_AUTHORIZATION) String authorization, @RequestBody AccountIdRequestDto request)

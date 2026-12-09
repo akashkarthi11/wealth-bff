@@ -160,6 +160,24 @@ class AccountsControllerTest {
 	}
 
 	@Test
+	void updateIsForwardedAndABadIdOrNameIsRefusedAtTheEdge() {
+		com.wealth.common.model.dto.account.AccountUpdateRequestDto request = new com.wealth.common.model.dto.account.AccountUpdateRequestDto();
+		request.setAccountId(ID);
+		request.setInstitution("HDFC");
+		request.setName("Savings");
+		ApiResponse<com.wealth.common.model.dto.account.AccountDto, Void> body = new ApiResponse<>();
+		when(feign.accountsUpdate("Bearer t", "203.0.113.5", request)).thenReturn(ResponseEntity.ok(body));
+		assertEquals(body, controller.updateAccount("Bearer t", request).getBody());
+
+		request.setName(" ");
+		assertEquals(BaseError.INVALID_REQUEST, assertThrows(KarthiException.class, () -> controller.updateAccount("Bearer t", request)).getMessage());
+		request.setName("Savings");
+		request.setAccountId("not-an-id");
+		assertEquals(BaseError.INVALID_REQUEST, assertThrows(KarthiException.class, () -> controller.updateAccount("Bearer t", request)).getMessage());
+		verify(feign, org.mockito.Mockito.times(1)).accountsUpdate(any(), any(), any());
+	}
+
+	@Test
 	void closeAndReopenAreForwardedAndABadIdIsRefusedAtTheEdge() {
 		com.wealth.common.model.dto.AccountIdRequestDto request = new com.wealth.common.model.dto.AccountIdRequestDto();
 		request.setAccountId("5f1c2b3a-1111-4222-8333-444455556666");
