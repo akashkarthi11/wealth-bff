@@ -1,9 +1,24 @@
 spring:
   application:
     name: wealth-bff
+  task:
+    scheduling:
+      pool:
+        size: 4
+  cloud:
+    openfeign:
+      client:
+        config:
+          default:
+            connect-timeout: 3000
+            read-timeout: 60000
 
 server:
   port: ${SERVER_PORT:8080}
+  compression:
+    enabled: true
+    mime-types: application/json
+    min-response-size: 1024
 
 management:
   endpoints:
