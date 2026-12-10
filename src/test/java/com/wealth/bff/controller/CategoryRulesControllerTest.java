@@ -68,6 +68,29 @@ class CategoryRulesControllerTest {
 		verifyNoInteractions(untouched);
 	}
 
+	private static com.wealth.common.model.dto.transaction.CategoryRenameRequestDto renameOf(String kind, String from, String to) {
+		com.wealth.common.model.dto.transaction.CategoryRenameRequestDto request = new com.wealth.common.model.dto.transaction.CategoryRenameRequestDto();
+		request.setKind(kind);
+		request.setFrom(from);
+		request.setTo(to);
+		return request;
+	}
+
+	@Test
+	void aRenameIsForwardedAndABadOneNeverReachesTheBss() {
+		var request = renameOf("expense", "FOOD", "food");
+		ApiResponse<CategorySetResultDto, Void> done = new ApiResponse<>();
+		when(feign.transactionsCategoryRename("Bearer t", "203.0.113.5", request)).thenReturn(ResponseEntity.ok(done));
+		assertEquals(done, controller.categoryRename("Bearer t", request).getBody());
+
+		WealthFeignClient untouched = mock(WealthFeignClient.class);
+		CategoryRulesController strict = new CategoryRulesController(untouched);
+		for (var bad : java.util.Arrays.asList(null, renameOf(null, "a", "b"), renameOf("expense", " ", "b"), renameOf("expense", "a", null), renameOf("expense", "a", " "), renameOf("expense", "a", "x".repeat(61)))) {
+			assertEquals(BaseError.INVALID_REQUEST, assertThrows(KarthiException.class, () -> strict.categoryRename("Bearer t", bad)).getMessage());
+		}
+		verifyNoInteractions(untouched);
+	}
+
 	@Test
 	void similarMayComeWithoutACategoryButNotWithoutAnId() {
 		CategorySetRequestDto request = ask("11111111-1111-1111-1111-111111111111", null);

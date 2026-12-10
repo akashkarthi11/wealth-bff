@@ -1279,6 +1279,11 @@ public interface WealthFeignClient {
 			@RequestHeader(WealthConstants.HEADER_AUTHORIZATION) String authorization,
 			@RequestHeader(value = WealthConstants.HEADER_FORWARDED_FOR, required = false) String ip, @RequestBody com.wealth.common.model.dto.transaction.CategorySetRequestDto request);
 
+	@PostMapping(WealthConstants.BSS_TRANSACTIONS_BASE + WealthConstants.TRANSACTIONS_CATEGORY_RENAME)
+	ResponseEntity<ApiResponse<com.wealth.common.model.dto.transaction.CategorySetResultDto, Void>> transactionsCategoryRename(
+			@RequestHeader(WealthConstants.HEADER_AUTHORIZATION) String authorization,
+			@RequestHeader(value = WealthConstants.HEADER_FORWARDED_FOR, required = false) String ip, @RequestBody com.wealth.common.model.dto.transaction.CategoryRenameRequestDto request);
+
 	@PostMapping(WealthConstants.BSS_TRANSACTIONS_BASE + WealthConstants.TRANSACTIONS_CATEGORY_RULES)
 	ResponseEntity<ApiResponse<com.wealth.common.model.dto.transaction.CategoryRuleListDto, Void>> transactionsCategoryRules(
 			@RequestHeader(WealthConstants.HEADER_AUTHORIZATION) String authorization,

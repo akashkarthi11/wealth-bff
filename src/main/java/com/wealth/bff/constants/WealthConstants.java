@@ -263,6 +263,7 @@ public final class WealthConstants {
 	public static final String TRANSACTIONS_CATEGORY_SET = "/category/set";
 	public static final String TRANSACTIONS_CATEGORY_RULES = "/category/rules";
 	public static final String TRANSACTIONS_CATEGORY_RULE_DELETE = "/category/rule/delete";
+	public static final String TRANSACTIONS_CATEGORY_RENAME = "/category/rename";
 	public static final int CATEGORY_MAX_LENGTH = 60;
 	public static final String TRANSACTIONS_WORKFLOW_LIST = "/workflow/list";
 	public static final String TRANSACTIONS_WORKFLOW_DECIDE = "/workflow/decide";

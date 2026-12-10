@@ -10,6 +10,7 @@ import com.wealth.bff.constants.WealthConstants;
 import com.wealth.common.generic.ApiResponse;
 import com.wealth.common.generic.KarthiException;
 import com.wealth.common.model.dto.IdRequestDto;
+import com.wealth.common.model.dto.transaction.CategoryRenameRequestDto;
 import com.wealth.common.model.dto.transaction.CategoryRuleListDto;
 import com.wealth.common.model.dto.transaction.CategorySetRequestDto;
 import com.wealth.common.model.dto.transaction.CategorySetResultDto;
@@ -26,6 +27,10 @@ public interface IfCategoryRulesContract {
 	@PostMapping(WealthConstants.TRANSACTIONS_CATEGORY_SET)
 	ResponseEntity<ApiResponse<CategorySetResultDto, Void>> categorySet(@RequestHeader(WealthConstants.HEADER_AUTHORIZATION) String authorization,
 			@RequestBody CategorySetRequestDto request) throws KarthiException;
+
+	@PostMapping(WealthConstants.TRANSACTIONS_CATEGORY_RENAME)
+	ResponseEntity<ApiResponse<CategorySetResultDto, Void>> categoryRename(@RequestHeader(WealthConstants.HEADER_AUTHORIZATION) String authorization,
+			@RequestBody CategoryRenameRequestDto request) throws KarthiException;
 
 	@PostMapping(WealthConstants.TRANSACTIONS_CATEGORY_RULES)
 	ResponseEntity<ApiResponse<CategoryRuleListDto, Void>> categoryRules(@RequestHeader(WealthConstants.HEADER_AUTHORIZATION) String authorization) throws KarthiException;
