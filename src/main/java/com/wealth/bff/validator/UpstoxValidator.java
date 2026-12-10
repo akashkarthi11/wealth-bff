@@ -14,7 +14,8 @@ public final class UpstoxValidator {
 
 	public static void validateSave(UpstoxSaveRequestDto request) {
 		if (request == null || bad(request.getApiKey(), WealthConstants.UPSTOX_VALUE_EDGE_MAX) || bad(request.getApiSecret(), WealthConstants.UPSTOX_VALUE_EDGE_MAX)
-				|| bad(request.getRedirectUri(), WealthConstants.UPSTOX_REDIRECT_EDGE_MAX)) {
+				|| bad(request.getRedirectUri(), WealthConstants.UPSTOX_REDIRECT_EDGE_MAX) || bad(request.getPin(), WealthConstants.UPSTOX_VALUE_EDGE_MAX)
+				|| bad(request.getTotpSecret(), WealthConstants.UPSTOX_VALUE_EDGE_MAX)) {
 			throw new KarthiException(BaseError.PROVIDER_INVALID);
 		}
 	}
