@@ -53,6 +53,13 @@ class IndstocksControllerTest {
 			assertEquals(BaseError.PROVIDER_INVALID, assertThrows(KarthiException.class, () -> controller.save("Bearer t", token(bad))).getMessage());
 		}
 		assertThrows(KarthiException.class, () -> controller.save("Bearer t", null));
-		verify(feign, times(1)).indstocksSave(any(), any(), any());
+		IndstocksSaveRequestDto details = new IndstocksSaveRequestDto();
+		details.setClientId("client-1234");
+		details.setMpin("123456");
+		details.setTotpSecret("JBSWY3DPEHPK3PXP");
+		assertEquals(status, controller.save("Bearer t", details).getBody());
+		details.setMpin("1".repeat(501));
+		assertThrows(KarthiException.class, () -> controller.save("Bearer t", details));
+		verify(feign, times(2)).indstocksSave(any(), any(), any());
 	}
 }
