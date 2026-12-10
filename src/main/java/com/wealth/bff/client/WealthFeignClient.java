@@ -23,6 +23,9 @@ import com.wealth.common.model.dto.account.AccountDto;
 import com.wealth.common.model.dto.invest.HoldingDto;
 import com.wealth.common.model.dto.invest.HoldingSaveRequestDto;
 import com.wealth.common.model.dto.invest.InvestmentsDto;
+import com.wealth.common.model.dto.invest.OrderBlockBoardDto;
+import com.wealth.common.model.dto.invest.OrderBlockRequestDto;
+import com.wealth.common.model.dto.invest.OrderBlockResultDto;
 import com.wealth.common.model.dto.invest.PriceHistoryDto;
 import com.wealth.common.model.dto.people.PeopleOverviewDto;
 import com.wealth.common.model.dto.transaction.TransactionCreateRequestDto;
@@ -785,6 +788,21 @@ public interface WealthFeignClient {
 	ResponseEntity<ApiResponse<JvmCompactDto, Void>> jvmCompact(
 			@RequestHeader(WealthConstants.HEADER_AUTHORIZATION) String authorization,
 			@RequestHeader(value = WealthConstants.HEADER_FORWARDED_FOR, required = false) String ip);
+
+	@PostMapping(WealthConstants.BSS_ORDER_BLOCK_BASE + WealthConstants.ORDER_BLOCK_SCAN)
+	ResponseEntity<ApiResponse<OrderBlockResultDto, Void>> orderBlockScan(
+			@RequestHeader(WealthConstants.HEADER_AUTHORIZATION) String authorization,
+			@RequestHeader(value = WealthConstants.HEADER_FORWARDED_FOR, required = false) String ip, @RequestBody OrderBlockRequestDto request);
+
+	@PostMapping(WealthConstants.BSS_ORDER_BLOCK_BASE + WealthConstants.ORDER_BLOCK_BOARD)
+	ResponseEntity<ApiResponse<OrderBlockBoardDto, Void>> orderBlockBoard(
+			@RequestHeader(WealthConstants.HEADER_AUTHORIZATION) String authorization,
+			@RequestHeader(value = WealthConstants.HEADER_FORWARDED_FOR, required = false) String ip);
+
+	// Service to service: the BFF's once-a-minute tick for the order block scan (shared service key, no user token). Returns 1 when a scan was started.
+	@PostMapping(WealthConstants.BSS_INTERNAL_ORDER_BLOCK_BASE + WealthConstants.INTERNAL_ORDER_BLOCK_RUN_DUE)
+	ResponseEntity<ApiResponse<Integer, Void>> internalOrderBlockRunDue(
+			@RequestHeader(value = WealthConstants.HEADER_SERVICE_KEY, required = false) String serviceKey);
 
 	@PostMapping(WealthConstants.BSS_MENUS_BASE + WealthConstants.MENUS_LIST)
 	ResponseEntity<ApiResponse<List<NavMenuDto>, Void>> menusList(

@@ -147,6 +147,12 @@ public final class WealthConstants {
 	public static final String BSS_JVM_BASE = "/wealth-service/api/v1/system/jvm";
 	public static final String JVM_STATUS = "/status";
 	public static final String JVM_COMPACT = "/compact";
+	public static final String ORDER_BLOCK_BASE = API_BASE + "/investments/order-blocks";
+	public static final String BSS_ORDER_BLOCK_BASE = "/wealth-service/api/v1/investments/order-blocks";
+	public static final String ORDER_BLOCK_SCAN = "/scan";
+	public static final String ORDER_BLOCK_BOARD = "/board";
+	public static final String BSS_INTERNAL_ORDER_BLOCK_BASE = "/wealth-service/api/v1/internal/order-blocks";
+	public static final String INTERNAL_ORDER_BLOCK_RUN_DUE = "/run-due";
 	public static final int API_USAGE_DAYS_MAX = 30;
 	public static final String BSS_INTERNAL_USAGE_BASE = "/wealth-service/api/v1/internal/usage";
 	public static final String INTERNAL_USAGE_RECORD = "/record";
