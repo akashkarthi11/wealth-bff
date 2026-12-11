@@ -35,6 +35,7 @@ import com.wealth.common.model.dto.movie.MovieLinkRequestDto;
 import com.wealth.common.model.dto.movie.MoviePartyControlRequestDto;
 import com.wealth.common.model.dto.movie.MoviePartyCreateRequestDto;
 import com.wealth.common.model.dto.movie.MoviePartyIdRequestDto;
+import com.wealth.common.model.dto.movie.MoviePartySignalRequestDto;
 import com.wealth.common.model.dto.movie.MoviePartyListDto;
 import com.wealth.common.model.dto.movie.MoviePartyStateDto;
 import com.wealth.common.model.dto.movie.MovieTicketDto;
@@ -893,6 +894,11 @@ public interface WealthFeignClient {
 	ResponseEntity<ApiResponse<MoviePartyStateDto, Void>> moviePartyControl(
 			@RequestHeader(WealthConstants.HEADER_AUTHORIZATION) String authorization,
 			@RequestHeader(value = WealthConstants.HEADER_FORWARDED_FOR, required = false) String ip, @RequestBody MoviePartyControlRequestDto request);
+
+	@PostMapping(WealthConstants.BSS_MOVIE_BASE + WealthConstants.MOVIE_PARTY_SIGNAL)
+	ResponseEntity<ApiResponse<Boolean, Void>> moviePartySignal(
+			@RequestHeader(WealthConstants.HEADER_AUTHORIZATION) String authorization,
+			@RequestHeader(value = WealthConstants.HEADER_FORWARDED_FOR, required = false) String ip, @RequestBody MoviePartySignalRequestDto request);
 
 	@PostMapping(WealthConstants.BSS_MOVIE_BASE + WealthConstants.MOVIE_PARTY_CLOSE)
 	ResponseEntity<ApiResponse<MoviePartyListDto, Void>> moviePartyClose(

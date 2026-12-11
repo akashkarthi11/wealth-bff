@@ -21,6 +21,7 @@ import com.wealth.common.model.dto.movie.MovieLinkRequestDto;
 import com.wealth.common.model.dto.movie.MoviePartyControlRequestDto;
 import com.wealth.common.model.dto.movie.MoviePartyCreateRequestDto;
 import com.wealth.common.model.dto.movie.MoviePartyIdRequestDto;
+import com.wealth.common.model.dto.movie.MoviePartySignalRequestDto;
 import com.wealth.common.model.dto.movie.MoviePartyListDto;
 import com.wealth.common.model.dto.movie.MoviePartyStateDto;
 import com.wealth.common.model.dto.movie.MovieTicketDto;
@@ -76,6 +77,10 @@ public interface IfMovieContract {
 	@PostMapping(WealthConstants.MOVIE_PARTY_CONTROL)
 	ResponseEntity<ApiResponse<MoviePartyStateDto, Void>> partyControl(@RequestHeader(WealthConstants.HEADER_AUTHORIZATION) String authorization,
 			@RequestBody MoviePartyControlRequestDto request) throws KarthiException;
+
+	@PostMapping(WealthConstants.MOVIE_PARTY_SIGNAL)
+	ResponseEntity<ApiResponse<Boolean, Void>> partySignal(@RequestHeader(WealthConstants.HEADER_AUTHORIZATION) String authorization,
+			@RequestBody MoviePartySignalRequestDto request) throws KarthiException;
 
 	@PostMapping(WealthConstants.MOVIE_PARTY_CLOSE)
 	ResponseEntity<ApiResponse<MoviePartyListDto, Void>> partyClose(@RequestHeader(WealthConstants.HEADER_AUTHORIZATION) String authorization,

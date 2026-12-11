@@ -28,6 +28,7 @@ import com.wealth.common.model.dto.movie.MovieLinkRequestDto;
 import com.wealth.common.model.dto.movie.MoviePartyControlRequestDto;
 import com.wealth.common.model.dto.movie.MoviePartyCreateRequestDto;
 import com.wealth.common.model.dto.movie.MoviePartyIdRequestDto;
+import com.wealth.common.model.dto.movie.MoviePartySignalRequestDto;
 import com.wealth.common.model.dto.movie.MoviePartyListDto;
 import com.wealth.common.model.dto.movie.MoviePartyStateDto;
 import com.wealth.common.model.dto.movie.MovieTicketDto;
@@ -105,6 +106,11 @@ public class MovieController extends WealthBaseController implements IfMovieCont
 	@Override
 	public ResponseEntity<ApiResponse<MoviePartyStateDto, Void>> partyControl(String authorization, MoviePartyControlRequestDto request) throws KarthiException {
 		return handleResponse(feignClient.moviePartyControl(authorization, RequestHeaderUtil.getIp(), request));
+	}
+
+	@Override
+	public ResponseEntity<ApiResponse<Boolean, Void>> partySignal(String authorization, MoviePartySignalRequestDto request) throws KarthiException {
+		return handleResponse(feignClient.moviePartySignal(authorization, RequestHeaderUtil.getIp(), request));
 	}
 
 	@Override
