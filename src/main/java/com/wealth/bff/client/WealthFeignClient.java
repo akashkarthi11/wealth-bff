@@ -6,6 +6,7 @@ import java.util.Map;
 import org.springframework.cloud.openfeign.FeignClient;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestHeader;
@@ -27,6 +28,10 @@ import com.wealth.common.model.dto.invest.HoldingDto;
 import com.wealth.common.model.dto.invest.HoldingSaveRequestDto;
 import com.wealth.common.model.dto.invest.InvestmentsDto;
 import com.wealth.common.model.dto.invest.OrderBlockBoardDto;
+import com.wealth.common.model.dto.movie.MovieActionRequestDto;
+import com.wealth.common.model.dto.movie.MovieDto;
+import com.wealth.common.model.dto.movie.MovieListDto;
+import com.wealth.common.model.dto.movie.MovieUploadStartRequestDto;
 import com.wealth.common.model.dto.invest.OrderBlockRequestDto;
 import com.wealth.common.model.dto.invest.OrderBlockResultDto;
 import com.wealth.common.model.dto.invest.PriceHistoryDto;
@@ -814,6 +819,26 @@ public interface WealthFeignClient {
 	ResponseEntity<ApiResponse<OrderBlockBoardDto, Void>> orderBlockBoard(
 			@RequestHeader(WealthConstants.HEADER_AUTHORIZATION) String authorization,
 			@RequestHeader(value = WealthConstants.HEADER_FORWARDED_FOR, required = false) String ip);
+
+	@PostMapping(WealthConstants.BSS_MOVIE_BASE + WealthConstants.MOVIE_LIST)
+	ResponseEntity<ApiResponse<MovieListDto, Void>> movieList(
+			@RequestHeader(WealthConstants.HEADER_AUTHORIZATION) String authorization,
+			@RequestHeader(value = WealthConstants.HEADER_FORWARDED_FOR, required = false) String ip);
+
+	@PostMapping(WealthConstants.BSS_MOVIE_BASE + WealthConstants.MOVIE_ACTION)
+	ResponseEntity<ApiResponse<MovieListDto, Void>> movieAction(
+			@RequestHeader(WealthConstants.HEADER_AUTHORIZATION) String authorization,
+			@RequestHeader(value = WealthConstants.HEADER_FORWARDED_FOR, required = false) String ip, @RequestBody MovieActionRequestDto request);
+
+	@PostMapping(WealthConstants.BSS_MOVIE_BASE + WealthConstants.MOVIE_UPLOAD_START)
+	ResponseEntity<ApiResponse<MovieDto, Void>> movieUploadStart(
+			@RequestHeader(WealthConstants.HEADER_AUTHORIZATION) String authorization,
+			@RequestHeader(value = WealthConstants.HEADER_FORWARDED_FOR, required = false) String ip, @RequestBody MovieUploadStartRequestDto request);
+
+	@PostMapping(WealthConstants.BSS_MOVIE_BASE + WealthConstants.MOVIE_UPLOAD_COMPLETE)
+	ResponseEntity<ApiResponse<MovieDto, Void>> movieUploadComplete(
+			@RequestHeader(WealthConstants.HEADER_AUTHORIZATION) String authorization,
+			@RequestHeader(value = WealthConstants.HEADER_FORWARDED_FOR, required = false) String ip, @PathVariable("id") String id);
 
 	// Service to service: the BFF's once-a-minute tick for the order block scan (shared service key, no user token). Returns 1 when a scan was started.
 	@PostMapping(WealthConstants.BSS_INTERNAL_ORDER_BLOCK_BASE + WealthConstants.INTERNAL_ORDER_BLOCK_RUN_DUE)

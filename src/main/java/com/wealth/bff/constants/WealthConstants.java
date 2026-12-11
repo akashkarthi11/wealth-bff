@@ -155,6 +155,12 @@ public final class WealthConstants {
 	public static final String ORDER_BLOCK_BOARD = "/board";
 	public static final String BSS_INTERNAL_ORDER_BLOCK_BASE = "/wealth-service/api/v1/internal/order-blocks";
 	public static final String INTERNAL_ORDER_BLOCK_RUN_DUE = "/run-due";
+	public static final String MOVIE_BASE = API_BASE + "/movies";
+	public static final String BSS_MOVIE_BASE = "/wealth-service/api/v1/movies";
+	public static final String MOVIE_LIST = "/list";
+	public static final String MOVIE_ACTION = "/action";
+	public static final String MOVIE_UPLOAD_START = "/upload/start";
+	public static final String MOVIE_UPLOAD_COMPLETE = "/upload/{id}/complete";
 	public static final String DISCOVER2_BASE = API_BASE + "/discover2";
 	public static final String BSS_DISCOVER2_BASE = "/wealth-service/api/v1/discover2";
 	public static final String DISCOVER2_LIST = "/list";
