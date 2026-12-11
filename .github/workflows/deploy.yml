@@ -2,6 +2,7 @@
 # Re-run 2026-12-07: wealth-common now has the ClaudeWorkStopRequestDto class the build was missing.
 # Re-run 2026-12-10: wealth-common now has BondPartDto and the payout day on the bond terms.
 # Re-run 2026-12-11: wealth-common now has atrPct on the Order Blocks board row.
+# Re-run 2026-12-11 (2): wealth-common now has the weekly block fields on the Order Blocks row.
 name: Deploy BFF to server 65
 
 on:
