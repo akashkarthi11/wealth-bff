@@ -31,6 +31,14 @@ import com.wealth.common.model.dto.invest.OrderBlockBoardDto;
 import com.wealth.common.model.dto.movie.MovieActionRequestDto;
 import com.wealth.common.model.dto.movie.MovieDto;
 import com.wealth.common.model.dto.movie.MovieListDto;
+import com.wealth.common.model.dto.movie.MovieLinkRequestDto;
+import com.wealth.common.model.dto.movie.MoviePartyControlRequestDto;
+import com.wealth.common.model.dto.movie.MoviePartyCreateRequestDto;
+import com.wealth.common.model.dto.movie.MoviePartyIdRequestDto;
+import com.wealth.common.model.dto.movie.MoviePartyListDto;
+import com.wealth.common.model.dto.movie.MoviePartyStateDto;
+import com.wealth.common.model.dto.movie.MovieTicketDto;
+import com.wealth.common.model.dto.movie.MovieTicketRequestDto;
 import com.wealth.common.model.dto.movie.MovieUploadStartRequestDto;
 import com.wealth.common.model.dto.invest.OrderBlockRequestDto;
 import com.wealth.common.model.dto.invest.OrderBlockResultDto;
@@ -850,6 +858,46 @@ public interface WealthFeignClient {
 	ResponseEntity<ApiResponse<MovieDto, Void>> movieUploadComplete(
 			@RequestHeader(WealthConstants.HEADER_AUTHORIZATION) String authorization,
 			@RequestHeader(value = WealthConstants.HEADER_FORWARDED_FOR, required = false) String ip, @PathVariable("id") String id);
+
+	@PostMapping(WealthConstants.BSS_MOVIE_BASE + WealthConstants.MOVIE_TICKET)
+	ResponseEntity<ApiResponse<MovieTicketDto, Void>> movieTicket(
+			@RequestHeader(WealthConstants.HEADER_AUTHORIZATION) String authorization,
+			@RequestHeader(value = WealthConstants.HEADER_FORWARDED_FOR, required = false) String ip, @RequestBody MovieTicketRequestDto request);
+
+	@PostMapping(WealthConstants.BSS_MOVIE_BASE + WealthConstants.MOVIE_UPLOAD_LINK)
+	ResponseEntity<ApiResponse<MovieDto, Void>> movieLink(
+			@RequestHeader(WealthConstants.HEADER_AUTHORIZATION) String authorization,
+			@RequestHeader(value = WealthConstants.HEADER_FORWARDED_FOR, required = false) String ip, @RequestBody MovieLinkRequestDto request);
+
+	@PostMapping(WealthConstants.BSS_MOVIE_BASE + WealthConstants.MOVIE_PARTY_LIST)
+	ResponseEntity<ApiResponse<MoviePartyListDto, Void>> moviePartyList(
+			@RequestHeader(WealthConstants.HEADER_AUTHORIZATION) String authorization,
+			@RequestHeader(value = WealthConstants.HEADER_FORWARDED_FOR, required = false) String ip);
+
+	@PostMapping(WealthConstants.BSS_MOVIE_BASE + WealthConstants.MOVIE_PARTY_CREATE)
+	ResponseEntity<ApiResponse<MoviePartyListDto, Void>> moviePartyCreate(
+			@RequestHeader(WealthConstants.HEADER_AUTHORIZATION) String authorization,
+			@RequestHeader(value = WealthConstants.HEADER_FORWARDED_FOR, required = false) String ip, @RequestBody MoviePartyCreateRequestDto request);
+
+	@PostMapping(WealthConstants.BSS_MOVIE_BASE + WealthConstants.MOVIE_PARTY_JOIN)
+	ResponseEntity<ApiResponse<MoviePartyStateDto, Void>> moviePartyJoin(
+			@RequestHeader(WealthConstants.HEADER_AUTHORIZATION) String authorization,
+			@RequestHeader(value = WealthConstants.HEADER_FORWARDED_FOR, required = false) String ip, @RequestBody MoviePartyIdRequestDto request);
+
+	@PostMapping(WealthConstants.BSS_MOVIE_BASE + WealthConstants.MOVIE_PARTY_STATE)
+	ResponseEntity<ApiResponse<MoviePartyStateDto, Void>> moviePartyState(
+			@RequestHeader(WealthConstants.HEADER_AUTHORIZATION) String authorization,
+			@RequestHeader(value = WealthConstants.HEADER_FORWARDED_FOR, required = false) String ip, @RequestBody MoviePartyIdRequestDto request);
+
+	@PostMapping(WealthConstants.BSS_MOVIE_BASE + WealthConstants.MOVIE_PARTY_CONTROL)
+	ResponseEntity<ApiResponse<MoviePartyStateDto, Void>> moviePartyControl(
+			@RequestHeader(WealthConstants.HEADER_AUTHORIZATION) String authorization,
+			@RequestHeader(value = WealthConstants.HEADER_FORWARDED_FOR, required = false) String ip, @RequestBody MoviePartyControlRequestDto request);
+
+	@PostMapping(WealthConstants.BSS_MOVIE_BASE + WealthConstants.MOVIE_PARTY_CLOSE)
+	ResponseEntity<ApiResponse<MoviePartyListDto, Void>> moviePartyClose(
+			@RequestHeader(WealthConstants.HEADER_AUTHORIZATION) String authorization,
+			@RequestHeader(value = WealthConstants.HEADER_FORWARDED_FOR, required = false) String ip, @RequestBody MoviePartyIdRequestDto request);
 
 	// Service to service: the BFF's once-a-minute tick for the order block scan (shared service key, no user token). Returns 1 when a scan was started.
 	@PostMapping(WealthConstants.BSS_INTERNAL_ORDER_BLOCK_BASE + WealthConstants.INTERNAL_ORDER_BLOCK_RUN_DUE)

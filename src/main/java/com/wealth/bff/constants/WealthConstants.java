@@ -163,6 +163,14 @@ public final class WealthConstants {
 	public static final String MOVIE_ACTION = "/action";
 	public static final String MOVIE_UPLOAD_START = "/upload/start";
 	public static final String MOVIE_UPLOAD_COMPLETE = "/upload/{id}/complete";
+	public static final String MOVIE_TICKET = "/ticket";
+	public static final String MOVIE_UPLOAD_LINK = "/upload/link";
+	public static final String MOVIE_PARTY_LIST = "/party/list";
+	public static final String MOVIE_PARTY_CREATE = "/party/create";
+	public static final String MOVIE_PARTY_JOIN = "/party/join";
+	public static final String MOVIE_PARTY_STATE = "/party/state";
+	public static final String MOVIE_PARTY_CONTROL = "/party/control";
+	public static final String MOVIE_PARTY_CLOSE = "/party/close";
 	public static final String DISCOVER2_BASE = API_BASE + "/discover2";
 	public static final String BSS_DISCOVER2_BASE = "/wealth-service/api/v1/discover2";
 	public static final String DISCOVER2_LIST = "/list";
