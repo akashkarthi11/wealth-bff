@@ -1,6 +1,7 @@
 # Deploys the BFF jar to server 65 (port 8080) over SSH. Needs the four SERVER_* secrets. Runs on every push to development.
 # Re-run 2026-12-07: wealth-common now has the ClaudeWorkStopRequestDto class the build was missing.
 # Re-run 2026-12-10: wealth-common now has BondPartDto and the payout day on the bond terms.
+# Re-run 2026-12-11: wealth-common now has atrPct on the Order Blocks board row.
 name: Deploy BFF to server 65
 
 on:
