@@ -155,6 +155,14 @@ public final class WealthConstants {
 	public static final String ORDER_BLOCK_BOARD = "/board";
 	public static final String BSS_INTERNAL_ORDER_BLOCK_BASE = "/wealth-service/api/v1/internal/order-blocks";
 	public static final String INTERNAL_ORDER_BLOCK_RUN_DUE = "/run-due";
+	public static final String DISCOVER2_BASE = API_BASE + "/discover2";
+	public static final String BSS_DISCOVER2_BASE = "/wealth-service/api/v1/discover2";
+	public static final String DISCOVER2_LIST = "/list";
+	public static final String DISCOVER2_SETTINGS_GET = "/settings/get";
+	public static final String DISCOVER2_SETTINGS_UPDATE = "/settings/update";
+	public static final String DISCOVER2_SETTINGS_RESET = "/settings/reset";
+	public static final String BSS_INTERNAL_DISCOVER2_BASE = "/wealth-service/api/v1/internal/discover2";
+	public static final String INTERNAL_DISCOVER2_RUN_DUE = "/run-due";
 	public static final int API_USAGE_DAYS_MAX = 30;
 	public static final String BSS_INTERNAL_USAGE_BASE = "/wealth-service/api/v1/internal/usage";
 	public static final String INTERNAL_USAGE_RECORD = "/record";

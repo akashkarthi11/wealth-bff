@@ -20,6 +20,9 @@ import com.wealth.common.model.dto.account.BalanceRecordResultDto;
 import com.wealth.common.model.dto.account.FdTermsRequestDto;
 import com.wealth.common.model.dto.account.AccountDetailDto;
 import com.wealth.common.model.dto.account.AccountDto;
+import com.wealth.common.model.dto.discover2.Discover2ListDto;
+import com.wealth.common.model.dto.discover2.Discover2SettingsDto;
+import com.wealth.common.model.dto.discover2.Discover2SettingsRequestDto;
 import com.wealth.common.model.dto.invest.HoldingDto;
 import com.wealth.common.model.dto.invest.HoldingSaveRequestDto;
 import com.wealth.common.model.dto.invest.InvestmentsDto;
@@ -815,6 +818,31 @@ public interface WealthFeignClient {
 	// Service to service: the BFF's once-a-minute tick for the order block scan (shared service key, no user token). Returns 1 when a scan was started.
 	@PostMapping(WealthConstants.BSS_INTERNAL_ORDER_BLOCK_BASE + WealthConstants.INTERNAL_ORDER_BLOCK_RUN_DUE)
 	ResponseEntity<ApiResponse<Integer, Void>> internalOrderBlockRunDue(
+			@RequestHeader(value = WealthConstants.HEADER_SERVICE_KEY, required = false) String serviceKey);
+
+	@PostMapping(WealthConstants.BSS_DISCOVER2_BASE + WealthConstants.DISCOVER2_LIST)
+	ResponseEntity<ApiResponse<Discover2ListDto, Void>> discover2List(
+			@RequestHeader(WealthConstants.HEADER_AUTHORIZATION) String authorization,
+			@RequestHeader(value = WealthConstants.HEADER_FORWARDED_FOR, required = false) String ip);
+
+	@PostMapping(WealthConstants.BSS_DISCOVER2_BASE + WealthConstants.DISCOVER2_SETTINGS_GET)
+	ResponseEntity<ApiResponse<Discover2SettingsDto, Void>> discover2SettingsGet(
+			@RequestHeader(WealthConstants.HEADER_AUTHORIZATION) String authorization,
+			@RequestHeader(value = WealthConstants.HEADER_FORWARDED_FOR, required = false) String ip);
+
+	@PostMapping(WealthConstants.BSS_DISCOVER2_BASE + WealthConstants.DISCOVER2_SETTINGS_UPDATE)
+	ResponseEntity<ApiResponse<Discover2SettingsDto, Void>> discover2SettingsUpdate(
+			@RequestHeader(WealthConstants.HEADER_AUTHORIZATION) String authorization,
+			@RequestHeader(value = WealthConstants.HEADER_FORWARDED_FOR, required = false) String ip, @RequestBody Discover2SettingsRequestDto request);
+
+	@PostMapping(WealthConstants.BSS_DISCOVER2_BASE + WealthConstants.DISCOVER2_SETTINGS_RESET)
+	ResponseEntity<ApiResponse<Discover2SettingsDto, Void>> discover2SettingsReset(
+			@RequestHeader(WealthConstants.HEADER_AUTHORIZATION) String authorization,
+			@RequestHeader(value = WealthConstants.HEADER_FORWARDED_FOR, required = false) String ip);
+
+	// Service to service: the BFF's once-a-minute tick for AI Discover 2 (shared service key, no user token). Returns 1 when a step was started.
+	@PostMapping(WealthConstants.BSS_INTERNAL_DISCOVER2_BASE + WealthConstants.INTERNAL_DISCOVER2_RUN_DUE)
+	ResponseEntity<ApiResponse<Integer, Void>> internalDiscover2RunDue(
 			@RequestHeader(value = WealthConstants.HEADER_SERVICE_KEY, required = false) String serviceKey);
 
 	@PostMapping(WealthConstants.BSS_MENUS_BASE + WealthConstants.MENUS_LIST)
