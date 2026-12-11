@@ -87,6 +87,8 @@ public final class WealthConstants {
 	public static final String ENV_EVIDENCE_JOBS_GET = "/jobs/evidence/get";
 	public static final String ENV_EVIDENCE_JOBS_UPDATE = "/jobs/evidence/update";
 	public static final String ENV_EVIDENCE_JOBS_RESET = "/jobs/evidence/reset";
+	public static final String ENV_ALL_JOBS_GET = "/jobs/all/get";
+	public static final String ENV_ALL_JOBS_UPDATE = "/jobs/all/update";
 	public static final String ENV_INTEREST_JOBS_GET = "/jobs/interest/get";
 	public static final String ENV_INTEREST_JOBS_UPDATE = "/jobs/interest/update";
 	public static final String ENV_INTEREST_JOBS_RESET = "/jobs/interest/reset";

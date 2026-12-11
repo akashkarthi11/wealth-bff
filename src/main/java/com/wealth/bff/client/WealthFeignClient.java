@@ -72,6 +72,7 @@ import com.wealth.common.model.dto.admin.EvidenceJobSettingsDto;
 import com.wealth.common.model.dto.admin.GmailAutoSaveRequestDto;
 import com.wealth.common.model.dto.admin.GmailJobSettingsDto;
 import com.wealth.common.model.dto.admin.GmailMailboxRequestDto;
+import com.wealth.common.model.dto.admin.AllJobsSwitchDto;
 import com.wealth.common.model.dto.admin.InterestJobSettingsDto;
 import com.wealth.common.model.dto.admin.ResearchJobSettingsDto;
 import com.wealth.common.model.dto.admin.JobSettingsDto;
@@ -407,6 +408,16 @@ public interface WealthFeignClient {
 	ResponseEntity<ApiResponse<EvidenceJobSettingsDto, Void>> environmentEvidenceJobReset(
 			@RequestHeader(WealthConstants.HEADER_AUTHORIZATION) String authorization,
 			@RequestHeader(value = WealthConstants.HEADER_FORWARDED_FOR, required = false) String ip);
+
+	@PostMapping(WealthConstants.BSS_ENVIRONMENT_BASE + WealthConstants.ENV_ALL_JOBS_GET)
+	ResponseEntity<ApiResponse<AllJobsSwitchDto, Void>> environmentAllJobsGet(
+			@RequestHeader(WealthConstants.HEADER_AUTHORIZATION) String authorization,
+			@RequestHeader(value = WealthConstants.HEADER_FORWARDED_FOR, required = false) String ip);
+
+	@PostMapping(WealthConstants.BSS_ENVIRONMENT_BASE + WealthConstants.ENV_ALL_JOBS_UPDATE)
+	ResponseEntity<ApiResponse<AllJobsSwitchDto, Void>> environmentAllJobsUpdate(
+			@RequestHeader(WealthConstants.HEADER_AUTHORIZATION) String authorization,
+			@RequestHeader(value = WealthConstants.HEADER_FORWARDED_FOR, required = false) String ip, @RequestBody AllJobsSwitchDto request);
 
 	@PostMapping(WealthConstants.BSS_ENVIRONMENT_BASE + WealthConstants.ENV_INTEREST_JOBS_GET)
 	ResponseEntity<ApiResponse<InterestJobSettingsDto, Void>> environmentInterestJobGet(

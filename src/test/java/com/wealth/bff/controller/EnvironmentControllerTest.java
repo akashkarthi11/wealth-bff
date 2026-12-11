@@ -121,6 +121,20 @@ class EnvironmentControllerTest {
 	}
 
 	@Test
+	void theOverallJobsSwitchIsForwardedWithTheTokenAndAMissingBodyIsRefusedAtTheEdge() {
+		ApiResponse<com.wealth.common.model.dto.admin.AllJobsSwitchDto, Void> body = new ApiResponse<>();
+		com.wealth.common.model.dto.admin.AllJobsSwitchDto off = new com.wealth.common.model.dto.admin.AllJobsSwitchDto();
+		when(feign.environmentAllJobsGet("Bearer t", "203.0.113.5")).thenReturn(ResponseEntity.ok(body));
+		when(feign.environmentAllJobsUpdate("Bearer t", "203.0.113.5", off)).thenReturn(ResponseEntity.ok(body));
+
+		assertEquals(body, controller.allJobsGet("Bearer t").getBody());
+		assertEquals(body, controller.allJobsUpdate("Bearer t", off).getBody());
+
+		assertEquals(BaseError.INVALID_REQUEST, assertThrows(KarthiException.class, () -> controller.allJobsUpdate("Bearer t", null)).getMessage());
+		verify(feign, times(1)).environmentAllJobsUpdate(any(), any(), any());
+	}
+
+	@Test
 	void theInterestJobSettingsAreForwardedWithTheTokenAndAMissingBodyIsRefusedAtTheEdge() {
 		ApiResponse<com.wealth.common.model.dto.admin.InterestJobSettingsDto, Void> body = new ApiResponse<>();
 		com.wealth.common.model.dto.admin.InterestJobSettingsDto ok = new com.wealth.common.model.dto.admin.InterestJobSettingsDto();

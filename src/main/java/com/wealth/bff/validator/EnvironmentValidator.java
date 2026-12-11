@@ -12,6 +12,7 @@ import com.wealth.common.model.dto.admin.KafkaPurposeRequestDto;
 import com.wealth.common.model.dto.admin.DatabaseCopyJobSettingsDto;
 import com.wealth.common.model.dto.admin.DiscoveryJobSettingsDto;
 import com.wealth.common.model.dto.admin.EvidenceJobSettingsDto;
+import com.wealth.common.model.dto.admin.AllJobsSwitchDto;
 import com.wealth.common.model.dto.admin.InterestJobSettingsDto;
 import com.wealth.common.model.dto.admin.ResearchJobSettingsDto;
 import com.wealth.common.model.dto.admin.GmailJobSettingsDto;
@@ -92,6 +93,13 @@ public final class EnvironmentValidator {
 
 	// The evidence job settings: a body is there. The BSS decides which start times are allowed. The read-only last-run fields are ignored.
 	public static void validateEvidenceJob(EvidenceJobSettingsDto request) {
+		if (request == null) {
+			throw new KarthiException(BaseError.INVALID_REQUEST);
+		}
+	}
+
+	// The overall jobs switch: a body is there.
+	public static void validateAllJobs(AllJobsSwitchDto request) {
 		if (request == null) {
 			throw new KarthiException(BaseError.INVALID_REQUEST);
 		}

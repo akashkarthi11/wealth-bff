@@ -17,6 +17,7 @@ import com.wealth.common.model.dto.admin.KafkaPurposeRequestDto;
 import com.wealth.common.model.dto.admin.DatabaseCopyJobSettingsDto;
 import com.wealth.common.model.dto.admin.DiscoveryJobSettingsDto;
 import com.wealth.common.model.dto.admin.EvidenceJobSettingsDto;
+import com.wealth.common.model.dto.admin.AllJobsSwitchDto;
 import com.wealth.common.model.dto.admin.InterestJobSettingsDto;
 import com.wealth.common.model.dto.admin.ResearchJobSettingsDto;
 import com.wealth.common.model.dto.admin.GmailJobSettingsDto;
@@ -133,6 +134,14 @@ public interface IfEnvironmentContract {
 
 	@PostMapping(WealthConstants.ENV_EVIDENCE_JOBS_RESET)
 	ResponseEntity<ApiResponse<EvidenceJobSettingsDto, Void>> evidenceJobReset(@RequestHeader(WealthConstants.HEADER_AUTHORIZATION) String authorization)
+			throws KarthiException;
+
+	// Admin: the overall jobs switch. Off: no job starts anything; each job keeps its own switch.
+	@PostMapping(WealthConstants.ENV_ALL_JOBS_GET)
+	ResponseEntity<ApiResponse<AllJobsSwitchDto, Void>> allJobsGet(@RequestHeader(WealthConstants.HEADER_AUTHORIZATION) String authorization) throws KarthiException;
+
+	@PostMapping(WealthConstants.ENV_ALL_JOBS_UPDATE)
+	ResponseEntity<ApiResponse<AllJobsSwitchDto, Void>> allJobsUpdate(@RequestHeader(WealthConstants.HEADER_AUTHORIZATION) String authorization, @RequestBody AllJobsSwitchDto request)
 			throws KarthiException;
 
 	// Admin: the nightly interest job settings (on or off and the start time, IST). Decided and kept in the BSS; the answer also shows how the last run ended.
