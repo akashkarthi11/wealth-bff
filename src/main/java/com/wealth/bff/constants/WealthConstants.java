@@ -165,6 +165,13 @@ public final class WealthConstants {
 	public static final String MOVIE_UPLOAD_COMPLETE = "/upload/{id}/complete";
 	public static final String MOVIE_TICKET = "/ticket";
 	public static final String MOVIE_UPLOAD_LINK = "/upload/link";
+	public static final String MOVIE_STREAM = "/stream/{id}";
+	public static final String BSS_MOVIE_FILE_STREAM = "/wealth-service/api/v1/movie-files/%s/stream?t=%s";
+	public static final String MOVIE_SCOPE_WATCH = "watch";
+	public static final String MOVIE_ID_PATTERN = "^[0-9a-fA-F-]{36}$";
+	public static final String MOVIE_DEFAULT_RANGE = "bytes=0-";
+	public static final int MOVIE_CONNECT_TIMEOUT_MS = 5000;
+	public static final int MOVIE_READ_TIMEOUT_MS = 60000;
 	public static final String MOVIE_PARTY_LIST = "/party/list";
 	public static final String MOVIE_PARTY_CREATE = "/party/create";
 	public static final String MOVIE_PARTY_JOIN = "/party/join";

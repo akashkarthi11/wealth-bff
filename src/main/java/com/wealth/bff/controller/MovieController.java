@@ -1,7 +1,20 @@
 package com.wealth.bff.controller;
 
+import java.io.IOException;
+import java.io.InputStream;
+import java.net.HttpURLConnection;
+import java.net.URI;
+import java.net.URLEncoder;
+import java.nio.charset.StandardCharsets;
+
+import org.springframework.beans.factory.annotation.Value;
+import org.springframework.http.HttpHeaders;
+import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.servlet.mvc.method.annotation.StreamingResponseBody;
+
+import com.wealth.bff.constants.WealthConstants;
 
 import com.wealth.bff.client.WealthFeignClient;
 import com.wealth.bff.contract.IfMovieContract;
@@ -28,9 +41,11 @@ public class MovieController extends WealthBaseController implements IfMovieCont
 	private static final KarthiLogger LOGGER = new KarthiLogger(MovieController.class);
 
 	private final WealthFeignClient feignClient;
+	private final String bssBase;
 
-	public MovieController(WealthFeignClient feignClient) {
+	public MovieController(WealthFeignClient feignClient, @Value("${wealth.bss.base-url}") String bssBase) {
 		this.feignClient = feignClient;
+		this.bssBase = bssBase;
 	}
 
 	@Override
@@ -95,5 +110,45 @@ public class MovieController extends WealthBaseController implements IfMovieCont
 	@Override
 	public ResponseEntity<ApiResponse<MoviePartyListDto, Void>> partyClose(String authorization, MoviePartyIdRequestDto request) throws KarthiException {
 		return handleResponse(feignClient.moviePartyClose(authorization, RequestHeaderUtil.getIp(), request));
+	}
+
+	// Passes one slice of the movie from the BSS to the browser, so the site can play it without the movie address. The BSS caps each slice.
+	@Override
+	public ResponseEntity<StreamingResponseBody> stream(String authorization, String id, String range) throws KarthiException, IOException {
+		if (id == null || !id.matches(WealthConstants.MOVIE_ID_PATTERN)) {
+			return ResponseEntity.status(HttpStatus.NOT_FOUND).build();
+		}
+		MovieTicketRequestDto ask = new MovieTicketRequestDto();
+		ask.setId(id);
+		ask.setScope(WealthConstants.MOVIE_SCOPE_WATCH);
+		ApiResponse<MovieTicketDto, Void> ticket = feignClient.movieTicket(authorization, RequestHeaderUtil.getIp(), ask).getBody();
+		if (ticket == null || ticket.getStatus() != 1 || ticket.getData() == null || ticket.getData().getTicket() == null) {
+			return ResponseEntity.status(HttpStatus.FORBIDDEN).build();
+		}
+		String url = bssBase + String.format(WealthConstants.BSS_MOVIE_FILE_STREAM, id, URLEncoder.encode(ticket.getData().getTicket(), StandardCharsets.UTF_8));
+		HttpURLConnection connection = (HttpURLConnection) URI.create(url).toURL().openConnection();
+		connection.setConnectTimeout(WealthConstants.MOVIE_CONNECT_TIMEOUT_MS);
+		connection.setReadTimeout(WealthConstants.MOVIE_READ_TIMEOUT_MS);
+		connection.setRequestProperty(HttpHeaders.RANGE, range == null || range.isBlank() ? WealthConstants.MOVIE_DEFAULT_RANGE : range);
+		int status = connection.getResponseCode();
+		if (status != HttpStatus.OK.value() && status != HttpStatus.PARTIAL_CONTENT.value()) {
+			connection.disconnect();
+			return ResponseEntity.status(status == HttpStatus.REQUESTED_RANGE_NOT_SATISFIABLE.value() ? status : HttpStatus.BAD_GATEWAY.value()).build();
+		}
+		ResponseEntity.BodyBuilder out = ResponseEntity.status(status);
+		for (String name : new String[] { HttpHeaders.CONTENT_TYPE, HttpHeaders.CONTENT_RANGE, HttpHeaders.CONTENT_LENGTH, HttpHeaders.ACCEPT_RANGES }) {
+			String value = connection.getHeaderField(name);
+			if (value != null) {
+				out.header(name, value);
+			}
+		}
+		out.header(HttpHeaders.CACHE_CONTROL, "private, no-store");
+		return out.body(sink -> {
+			try (InputStream in = connection.getInputStream()) {
+				in.transferTo(sink);
+			} finally {
+				connection.disconnect();
+			}
+		});
 	}
 }

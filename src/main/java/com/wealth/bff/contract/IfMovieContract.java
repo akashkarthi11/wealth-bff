@@ -1,11 +1,15 @@
 package com.wealth.bff.contract;
 
+import java.io.IOException;
+
 import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestHeader;
 import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.servlet.mvc.method.annotation.StreamingResponseBody;
 
 import com.wealth.bff.constants.WealthConstants;
 import com.wealth.common.generic.ApiResponse;
@@ -45,6 +49,10 @@ public interface IfMovieContract {
 	@PostMapping(WealthConstants.MOVIE_TICKET)
 	ResponseEntity<ApiResponse<MovieTicketDto, Void>> ticket(@RequestHeader(WealthConstants.HEADER_AUTHORIZATION) String authorization,
 			@RequestBody MovieTicketRequestDto request) throws KarthiException;
+
+	@GetMapping(WealthConstants.MOVIE_STREAM)
+	ResponseEntity<StreamingResponseBody> stream(@RequestHeader(WealthConstants.HEADER_AUTHORIZATION) String authorization, @PathVariable("id") String id,
+			@RequestHeader(value = "Range", required = false) String range) throws KarthiException, IOException;
 
 	@PostMapping(WealthConstants.MOVIE_UPLOAD_LINK)
 	ResponseEntity<ApiResponse<MovieDto, Void>> link(@RequestHeader(WealthConstants.HEADER_AUTHORIZATION) String authorization,
