@@ -5,6 +5,7 @@
 # Re-run 2026-12-11 (2): wealth-common now has the weekly block fields on the Order Blocks row.
 # Re-run 2026-12-11 (3): rebuild after wealth-common weekly fields were pushed.
 # Re-run 2026-12-12: wealth-common now has copyKeyFrom on the provider save request.
+# Re-run 2026-12-12 (2): wealth-common now has the AI verdict fields on the Order Blocks board row.
 name: Deploy BFF to server 65
 
 on:
