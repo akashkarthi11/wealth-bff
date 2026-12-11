@@ -51,6 +51,8 @@ public final class WealthConstants {
 	public static final String ROLES_CREATE = "/roles/create";
 	public static final String USERS_LIST = "/users/list";
 	public static final String USERS_SET_ROLE = "/users/set-role";
+	public static final String USERS_SET_ACTIVE = "/users/set-active";
+	public static final String USERS_REMOVE = "/users/remove";
 	public static final int ROLE_LABEL_EDGE_MAX = 60;
 
 	public static final String ENVIRONMENT_BASE = ADMIN_BASE + "/environment";

@@ -5,6 +5,7 @@ import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.Mockito.mock;
 import static org.mockito.Mockito.never;
+import static org.mockito.Mockito.times;
 import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
 
@@ -22,6 +23,9 @@ import com.wealth.common.generic.KarthiException;
 import com.wealth.common.model.dto.admin.RoleCreateRequestDto;
 import com.wealth.common.model.dto.admin.RoleDto;
 import com.wealth.common.model.dto.admin.UserAccessDto;
+import com.wealth.common.model.dto.admin.UserActiveRequestDto;
+import com.wealth.common.model.dto.admin.UserRemoveRequestDto;
+import com.wealth.common.model.dto.admin.UserRemovedDto;
 import com.wealth.common.model.dto.admin.UserRoleRequestDto;
 import com.wealth.common.utils.generic.RequestHeaderUtil;
 
@@ -89,5 +93,46 @@ class AdminRolesControllerTest {
 			assertEquals(BaseError.INVALID_REQUEST, assertThrows(KarthiException.class, () -> controller.setUserRole("Bearer t", bad)).getMessage());
 		}
 		verify(feign, never()).adminSetUserRole(any(), any(), org.mockito.ArgumentMatchers.argThat(r -> r != null && "Bad Role".equals(r.getRole())));
+	}
+
+	private UserActiveRequestDto active(String userId, Boolean on) {
+		UserActiveRequestDto r = new UserActiveRequestDto();
+		r.setUserId(userId);
+		r.setActive(on);
+		return r;
+	}
+
+	private UserRemoveRequestDto removal(String userId, String email) {
+		UserRemoveRequestDto r = new UserRemoveRequestDto();
+		r.setUserId(userId);
+		r.setEmail(email);
+		return r;
+	}
+
+	@Test
+	void deactivatingNeedsARealUserIdAndAFlagBeforeItIsForwarded() {
+		UserActiveRequestDto ok = active(USER_ID, Boolean.FALSE);
+		ApiResponse<UserAccessDto, Void> body = new ApiResponse<>();
+		when(feign.adminSetUserActive("Bearer t", "203.0.113.5", ok)).thenReturn(ResponseEntity.ok(body));
+		assertEquals(body, controller.setUserActive("Bearer t", ok).getBody());
+
+		for (UserActiveRequestDto bad : new UserActiveRequestDto[] { active("1; drop table", Boolean.TRUE), active(null, Boolean.TRUE), active(USER_ID, null), null }) {
+			assertEquals(BaseError.INVALID_REQUEST, assertThrows(KarthiException.class, () -> controller.setUserActive("Bearer t", bad)).getMessage());
+		}
+		verify(feign, times(1)).adminSetUserActive(any(), any(), any());
+	}
+
+	@Test
+	void removingNeedsARealUserIdAndATypedEmailBeforeItIsForwarded() {
+		UserRemoveRequestDto ok = removal(USER_ID, "someone@example.com");
+		ApiResponse<UserRemovedDto, Void> body = new ApiResponse<>();
+		when(feign.adminRemoveUser("Bearer t", "203.0.113.5", ok)).thenReturn(ResponseEntity.ok(body));
+		assertEquals(body, controller.removeUser("Bearer t", ok).getBody());
+
+		for (UserRemoveRequestDto bad : new UserRemoveRequestDto[] { removal("1; drop table", "a@example.com"), removal(null, "a@example.com"), removal(USER_ID, null),
+				removal(USER_ID, "  "), removal(USER_ID, "x".repeat(255)), null }) {
+			assertEquals(BaseError.INVALID_REQUEST, assertThrows(KarthiException.class, () -> controller.removeUser("Bearer t", bad)).getMessage());
+		}
+		verify(feign, times(1)).adminRemoveUser(any(), any(), any());
 	}
 }

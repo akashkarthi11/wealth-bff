@@ -8,6 +8,8 @@ import com.wealth.common.generic.KarthiException;
 import com.wealth.common.model.dto.admin.RecordsRequestDto;
 import com.wealth.common.model.dto.admin.RoleCreateRequestDto;
 import com.wealth.common.model.dto.admin.RoleMenusDto;
+import com.wealth.common.model.dto.admin.UserActiveRequestDto;
+import com.wealth.common.model.dto.admin.UserRemoveRequestDto;
 import com.wealth.common.model.dto.admin.UserRoleRequestDto;
 
 // Edge checks only: shape and length. Which menus exist, which role may change and who may call it are decided in the BSS.
@@ -44,6 +46,20 @@ public final class AdminValidator {
 	public static void validateUserRole(UserRoleRequestDto request) {
 		if (request == null || request.getUserId() == null || !USER_ID.matcher(request.getUserId()).matches() || request.getRole() == null
 				|| request.getRole().length() > WealthConstants.ROLE_MAX_LENGTH || !KEY.matcher(request.getRole()).matches()) {
+			throw new KarthiException(BaseError.INVALID_REQUEST);
+		}
+	}
+
+	public static void validateUserActive(UserActiveRequestDto request) {
+		if (request == null || request.getUserId() == null || !USER_ID.matcher(request.getUserId()).matches() || request.getActive() == null) {
+			throw new KarthiException(BaseError.INVALID_REQUEST);
+		}
+	}
+
+	// Shape only: whether the email is that user's is decided in the BSS.
+	public static void validateUserRemove(UserRemoveRequestDto request) {
+		if (request == null || request.getUserId() == null || !USER_ID.matcher(request.getUserId()).matches() || request.getEmail() == null
+				|| request.getEmail().isBlank() || request.getEmail().length() > WealthConstants.EMAIL_MAX_LENGTH) {
 			throw new KarthiException(BaseError.INVALID_REQUEST);
 		}
 	}

@@ -84,6 +84,9 @@ import com.wealth.common.model.dto.admin.ThirdPartySaveRequestDto;
 import com.wealth.common.model.dto.admin.RoleCreateRequestDto;
 import com.wealth.common.model.dto.admin.RoleDto;
 import com.wealth.common.model.dto.admin.UserAccessDto;
+import com.wealth.common.model.dto.admin.UserActiveRequestDto;
+import com.wealth.common.model.dto.admin.UserRemoveRequestDto;
+import com.wealth.common.model.dto.admin.UserRemovedDto;
 import com.wealth.common.model.dto.admin.UserRoleRequestDto;
 import com.wealth.common.model.dto.menu.NavMenuDto;
 import com.wealth.common.model.dto.admin.ConnectionRequestDto;
@@ -496,6 +499,16 @@ public interface WealthFeignClient {
 	ResponseEntity<ApiResponse<UserAccessDto, Void>> adminSetUserRole(
 			@RequestHeader(WealthConstants.HEADER_AUTHORIZATION) String authorization,
 			@RequestHeader(value = WealthConstants.HEADER_FORWARDED_FOR, required = false) String ip, @RequestBody UserRoleRequestDto request);
+
+	@PostMapping(WealthConstants.BSS_ADMIN_BASE + WealthConstants.USERS_SET_ACTIVE)
+	ResponseEntity<ApiResponse<UserAccessDto, Void>> adminSetUserActive(
+			@RequestHeader(WealthConstants.HEADER_AUTHORIZATION) String authorization,
+			@RequestHeader(value = WealthConstants.HEADER_FORWARDED_FOR, required = false) String ip, @RequestBody UserActiveRequestDto request);
+
+	@PostMapping(WealthConstants.BSS_ADMIN_BASE + WealthConstants.USERS_REMOVE)
+	ResponseEntity<ApiResponse<UserRemovedDto, Void>> adminRemoveUser(
+			@RequestHeader(WealthConstants.HEADER_AUTHORIZATION) String authorization,
+			@RequestHeader(value = WealthConstants.HEADER_FORWARDED_FOR, required = false) String ip, @RequestBody UserRemoveRequestDto request);
 
 	@PostMapping(WealthConstants.BSS_THIRD_PARTY_BASE + WealthConstants.THIRD_PARTY_LIST)
 	ResponseEntity<ApiResponse<List<ThirdPartyDto>, Void>> thirdPartyList(

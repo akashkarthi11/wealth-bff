@@ -15,6 +15,9 @@ import com.wealth.common.model.dto.admin.RecordsRequestDto;
 import com.wealth.common.model.dto.admin.RoleCreateRequestDto;
 import com.wealth.common.model.dto.admin.RoleDto;
 import com.wealth.common.model.dto.admin.UserAccessDto;
+import com.wealth.common.model.dto.admin.UserActiveRequestDto;
+import com.wealth.common.model.dto.admin.UserRemoveRequestDto;
+import com.wealth.common.model.dto.admin.UserRemovedDto;
 import com.wealth.common.model.dto.admin.UserRoleRequestDto;
 import com.wealth.common.model.dto.admin.RoleMenusDto;
 import com.wealth.common.model.dto.admin.RolesOverviewDto;
@@ -64,6 +67,20 @@ public class AdminController extends WealthBaseController implements IfAdminCont
 		LOGGER.info("Entering setUserRole BFF");
 		AdminValidator.validateUserRole(request);
 		return handleResponse(feignClient.adminSetUserRole(authorization, RequestHeaderUtil.getIp(), request));
+	}
+
+	@Override
+	public ResponseEntity<ApiResponse<UserAccessDto, Void>> setUserActive(String authorization, UserActiveRequestDto request) throws KarthiException {
+		LOGGER.info("Entering setUserActive BFF");
+		AdminValidator.validateUserActive(request);
+		return handleResponse(feignClient.adminSetUserActive(authorization, RequestHeaderUtil.getIp(), request));
+	}
+
+	@Override
+	public ResponseEntity<ApiResponse<UserRemovedDto, Void>> removeUser(String authorization, UserRemoveRequestDto request) throws KarthiException {
+		LOGGER.info("Entering removeUser BFF");
+		AdminValidator.validateUserRemove(request);
+		return handleResponse(feignClient.adminRemoveUser(authorization, RequestHeaderUtil.getIp(), request));
 	}
 
 	@Override
