@@ -7,6 +7,7 @@
 # Re-run 2026-12-12: wealth-common now has copyKeyFrom on the provider save request.
 # Re-run 2026-12-12 (2): wealth-common now has the AI verdict fields on the Order Blocks board row.
 # Re-run 2026-12-14: wealth-common now has linkedOn on the payment candidate.
+# Re-run 2026-12-14 (2): wealth-common now has youtubeId on the movie and the party.
 name: Deploy BFF to server 65
 
 on:
