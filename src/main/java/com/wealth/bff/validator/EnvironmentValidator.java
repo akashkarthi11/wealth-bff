@@ -133,10 +133,14 @@ public final class EnvironmentValidator {
 		}
 	}
 
-	// The Gmail job settings: a body with a short list of intervals. The BSS decides which numbers are allowed.
+	// The Gmail job settings: a body with a short list of intervals (and, when sent, a short list for the statements read). The BSS decides which numbers are allowed.
 	public static void validateGmailJobs(GmailJobSettingsDto request) {
 		if (request == null || request.getMinutes() == null || request.getMinutes().isEmpty() || request.getMinutes().size() > WealthConstants.JOB_MINUTES_LIST_MAX
 				|| request.getMinutes().stream().anyMatch(java.util.Objects::isNull)) {
+			throw new KarthiException(BaseError.INVALID_REQUEST);
+		}
+		if (request.getStatementMinutes() != null && (request.getStatementMinutes().isEmpty() || request.getStatementMinutes().size() > WealthConstants.JOB_MINUTES_LIST_MAX
+				|| request.getStatementMinutes().stream().anyMatch(java.util.Objects::isNull))) {
 			throw new KarthiException(BaseError.INVALID_REQUEST);
 		}
 	}

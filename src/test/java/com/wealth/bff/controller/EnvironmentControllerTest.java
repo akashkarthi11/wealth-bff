@@ -95,11 +95,20 @@ class EnvironmentControllerTest {
 		assertEquals(body, controller.gmailJobsUpdate("Bearer t", ok).getBody());
 		assertEquals(HttpStatus.ACCEPTED, controller.gmailJobsReset("Bearer t").getStatusCode());
 
-		for (com.wealth.common.model.dto.admin.GmailJobSettingsDto bad : java.util.Arrays.asList(null, gmailJobs(null), gmailJobs(java.util.List.of()), gmailJobs(java.util.Arrays.asList(5, null)),
+		com.wealth.common.model.dto.admin.GmailJobSettingsDto emptyStatements = gmailJobs(java.util.List.of(15));
+		emptyStatements.setStatementMinutes(java.util.List.of());
+		com.wealth.common.model.dto.admin.GmailJobSettingsDto nullStatement = gmailJobs(java.util.List.of(15));
+		nullStatement.setStatementMinutes(java.util.Arrays.asList(5, null));
+		com.wealth.common.model.dto.admin.GmailJobSettingsDto goodStatements = gmailJobs(java.util.List.of(15));
+		goodStatements.setStatementMinutes(java.util.List.of(30, 60));
+		when(feign.environmentGmailJobsUpdate("Bearer t", "203.0.113.5", goodStatements)).thenReturn(ResponseEntity.ok(body));
+		assertEquals(body, controller.gmailJobsUpdate("Bearer t", goodStatements).getBody());
+
+		for (com.wealth.common.model.dto.admin.GmailJobSettingsDto bad : java.util.Arrays.asList(null, gmailJobs(null), gmailJobs(java.util.List.of()), gmailJobs(java.util.Arrays.asList(5, null)), emptyStatements, nullStatement,
 				gmailJobs(java.util.List.of(1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11)))) {
 			assertEquals(BaseError.INVALID_REQUEST, assertThrows(KarthiException.class, () -> controller.gmailJobsUpdate("Bearer t", bad)).getMessage());
 		}
-		verify(feign, times(1)).environmentGmailJobsUpdate(any(), any(), any());
+		verify(feign, times(2)).environmentGmailJobsUpdate(any(), any(), any());
 	}
 
 	@Test

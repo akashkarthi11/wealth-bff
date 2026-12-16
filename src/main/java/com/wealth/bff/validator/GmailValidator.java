@@ -70,9 +70,9 @@ public final class GmailValidator {
 		}
 	}
 
-	// The timed read: at least the switch or the interval. The BSS decides which intervals an admin allows.
+	// The timed read: at least the switch or one of the two intervals (alerts, statements). The BSS decides which intervals an admin allows.
 	public static void validateAutoSave(GmailAutoSaveRequestDto request) {
-		if (request == null || (request.getAutoFetch() == null && request.getIntervalMinutes() == null)) {
+		if (request == null || (request.getAutoFetch() == null && request.getIntervalMinutes() == null && request.getStatementIntervalMinutes() == null)) {
 			throw new KarthiException(BaseError.GMAIL_REQUEST_INVALID);
 		}
 	}
