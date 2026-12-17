@@ -815,6 +815,11 @@ public interface WealthFeignClient {
 			@RequestHeader(WealthConstants.HEADER_AUTHORIZATION) String authorization,
 			@RequestHeader(value = WealthConstants.HEADER_FORWARDED_FOR, required = false) String ip);
 
+	@PostMapping(value = WealthConstants.BSS_AI_CHAT_BASE + WealthConstants.AI_CHAT_ASK, consumes = "text/plain")
+	ResponseEntity<ApiResponse<String, Void>> aiChatAsk(
+			@RequestHeader(WealthConstants.HEADER_AUTHORIZATION) String authorization,
+			@RequestHeader(value = WealthConstants.HEADER_FORWARDED_FOR, required = false) String ip, @RequestBody String prompt);
+
 	@PostMapping(WealthConstants.BSS_API_USAGE_BASE + WealthConstants.API_USAGE_LIST)
 	ResponseEntity<ApiResponse<ApiUsageDto, Void>> apiUsageList(
 			@RequestHeader(WealthConstants.HEADER_AUTHORIZATION) String authorization,

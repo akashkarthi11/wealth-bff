@@ -147,6 +147,13 @@ public final class WealthConstants {
 	public static final String API_USAGE_BASE = API_BASE + "/advisor/api-usage";
 	public static final String BSS_API_USAGE_BASE = "/wealth-service/api/v1/advisor/api-usage";
 	public static final String API_USAGE_LIST = "/list";
+	public static final String AI_CHAT_BASE = API_BASE + "/ai-chat";
+	public static final String BSS_AI_CHAT_BASE = "/wealth-service/api/v1/ai-chat";
+	public static final String AI_CHAT_ASK = "/ask";
+	public static final String AI_CHAT_STREAM = "/stream";
+	public static final int AI_CHAT_STREAM_CONNECT_SECONDS = 5;
+	public static final int AI_CHAT_STREAM_WAIT_SECONDS = 90;
+	public static final int AI_CHAT_PROMPT_MAX = 4000;
 	public static final String JVM_BASE = API_BASE + "/system/jvm";
 	public static final String BSS_JVM_BASE = "/wealth-service/api/v1/system/jvm";
 	public static final String JVM_STATUS = "/status";
