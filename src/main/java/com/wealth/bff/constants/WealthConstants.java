@@ -154,6 +154,7 @@ public final class WealthConstants {
 	public static final int AI_CHAT_STREAM_CONNECT_SECONDS = 5;
 	public static final int AI_CHAT_STREAM_WAIT_SECONDS = 90;
 	public static final int AI_CHAT_PROMPT_MAX = 4000;
+	public static final int AI_CHAT_HISTORY_MAX = 10;
 	public static final String JVM_BASE = API_BASE + "/system/jvm";
 	public static final String BSS_JVM_BASE = "/wealth-service/api/v1/system/jvm";
 	public static final String JVM_STATUS = "/status";

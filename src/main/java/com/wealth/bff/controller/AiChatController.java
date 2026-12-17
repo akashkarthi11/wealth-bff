@@ -8,6 +8,9 @@ import java.net.http.HttpRequest;
 import java.net.http.HttpResponse;
 import java.time.Duration;
 
+import com.fasterxml.jackson.core.JsonProcessingException;
+import com.fasterxml.jackson.databind.ObjectMapper;
+
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.RestController;
@@ -22,6 +25,7 @@ import com.wealth.common.generic.ApiResponse;
 import com.wealth.common.generic.BaseError;
 import com.wealth.common.generic.KarthiException;
 import com.wealth.common.logger.KarthiLogger;
+import com.wealth.common.model.dto.aichat.AiChatRequestDto;
 import com.wealth.common.utils.generic.RequestHeaderUtil;
 
 @RestController
@@ -30,6 +34,8 @@ public class AiChatController extends WealthBaseController implements IfAiChatCo
 	private static final KarthiLogger LOGGER = new KarthiLogger(AiChatController.class);
 	private static final HttpClient STREAM_CLIENT = HttpClient.newBuilder()
 			.connectTimeout(Duration.ofSeconds(WealthConstants.AI_CHAT_STREAM_CONNECT_SECONDS)).build();
+
+	private static final ObjectMapper MAPPER = new ObjectMapper();
 
 	private final WealthFeignClient feignClient;
 	private final BssEndpoint bssEndpoint;
@@ -40,23 +46,23 @@ public class AiChatController extends WealthBaseController implements IfAiChatCo
 	}
 
 	@Override
-	public ResponseEntity<ApiResponse<String, Void>> ask(String authorization, String prompt) throws KarthiException {
+	public ResponseEntity<ApiResponse<String, Void>> ask(String authorization, AiChatRequestDto request) throws KarthiException {
 		LOGGER.info("Entering ai chat ask BFF");
-		AiChatValidator.validate(prompt);
-		return handleResponse(feignClient.aiChatAsk(authorization, RequestHeaderUtil.getIp(), prompt));
+		AiChatValidator.validate(request);
+		return handleResponse(feignClient.aiChatAsk(authorization, RequestHeaderUtil.getIp(), request));
 	}
 
 	@Override
-	public ResponseEntity<StreamingResponseBody> stream(String authorization, String prompt) throws KarthiException {
+	public ResponseEntity<StreamingResponseBody> stream(String authorization, AiChatRequestDto request) throws KarthiException {
 		LOGGER.info("Entering ai chat stream BFF");
-		AiChatValidator.validate(prompt);
-		HttpRequest request = HttpRequest.newBuilder(URI.create(bssEndpoint.current() + WealthConstants.BSS_AI_CHAT_BASE + WealthConstants.AI_CHAT_STREAM))
+		AiChatValidator.validate(request);
+		HttpRequest bssRequest = HttpRequest.newBuilder(URI.create(bssEndpoint.current() + WealthConstants.BSS_AI_CHAT_BASE + WealthConstants.AI_CHAT_STREAM))
 				.timeout(Duration.ofSeconds(WealthConstants.AI_CHAT_STREAM_WAIT_SECONDS))
-				.header(WealthConstants.HEADER_AUTHORIZATION, authorization).header("Content-Type", "text/plain")
-				.POST(HttpRequest.BodyPublishers.ofString(prompt)).build();
+				.header(WealthConstants.HEADER_AUTHORIZATION, authorization).header("Content-Type", "application/json")
+				.POST(HttpRequest.BodyPublishers.ofString(json(request))).build();
 		HttpResponse<InputStream> upstream;
 		try {
-			upstream = STREAM_CLIENT.send(request, HttpResponse.BodyHandlers.ofInputStream());
+			upstream = STREAM_CLIENT.send(bssRequest, HttpResponse.BodyHandlers.ofInputStream());
 		} catch (IOException ex) {
 			LOGGER.warn("ai chat stream BSS not reachable " + ex.getClass().getSimpleName());
 			throw new KarthiException(BaseError.GENERIC_EXCEPTION);
@@ -77,5 +83,13 @@ public class AiChatController extends WealthBaseController implements IfAiChatCo
 		String type = upstream.headers().firstValue("Content-Type").orElse("application/json");
 		return ResponseEntity.status(HttpStatus.valueOf(upstream.statusCode())).header("Content-Type", type).header("Cache-Control", "no-cache, no-transform")
 				.body(body);
+	}
+
+	private static String json(AiChatRequestDto request) {
+		try {
+			return MAPPER.writeValueAsString(request);
+		} catch (JsonProcessingException ex) {
+			throw new KarthiException(BaseError.INVALID_REQUEST);
+		}
 	}
 }

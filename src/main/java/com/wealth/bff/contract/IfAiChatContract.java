@@ -10,17 +10,18 @@ import org.springframework.web.servlet.mvc.method.annotation.StreamingResponseBo
 import com.wealth.bff.constants.WealthConstants;
 import com.wealth.common.generic.ApiResponse;
 import com.wealth.common.generic.KarthiException;
+import com.wealth.common.model.dto.aichat.AiChatRequestDto;
 
-// AI chat: one question in, one answer out, answered by the BSS. Any signed-in user.
+// AI chat: a question and the last few messages in, the answer out, answered by the BSS. Any signed-in user.
 @RequestMapping(WealthConstants.AI_CHAT_BASE)
 public interface IfAiChatContract {
 
-	@PostMapping(value = WealthConstants.AI_CHAT_ASK, consumes = "text/plain")
+	@PostMapping(WealthConstants.AI_CHAT_ASK)
 	ResponseEntity<ApiResponse<String, Void>> ask(@RequestHeader(WealthConstants.HEADER_AUTHORIZATION) String authorization,
-			@RequestBody String prompt) throws KarthiException;
+			@RequestBody AiChatRequestDto request) throws KarthiException;
 
 	// The same answer as a stream of pieces, passed on as the BSS writes them. A refusal answers the usual envelope.
-	@PostMapping(value = WealthConstants.AI_CHAT_STREAM, consumes = "text/plain")
+	@PostMapping(WealthConstants.AI_CHAT_STREAM)
 	ResponseEntity<StreamingResponseBody> stream(@RequestHeader(WealthConstants.HEADER_AUTHORIZATION) String authorization,
-			@RequestBody String prompt) throws KarthiException;
+			@RequestBody AiChatRequestDto request) throws KarthiException;
 }

@@ -57,6 +57,7 @@ import com.wealth.common.model.dto.account.AccountSplitDto;
 import com.wealth.common.model.dto.account.AccountSubtypeDto;
 import com.wealth.common.model.dto.account.AccountsOverviewDto;
 import com.wealth.common.model.dto.admin.ApiUsageDto;
+import com.wealth.common.model.dto.aichat.AiChatRequestDto;
 import com.wealth.common.model.dto.admin.ApiUsageRequestDto;
 import com.wealth.common.model.dto.admin.ConnectionDto;
 import com.wealth.common.model.dto.admin.DatabaseCopyJobSettingsDto;
@@ -815,10 +816,10 @@ public interface WealthFeignClient {
 			@RequestHeader(WealthConstants.HEADER_AUTHORIZATION) String authorization,
 			@RequestHeader(value = WealthConstants.HEADER_FORWARDED_FOR, required = false) String ip);
 
-	@PostMapping(value = WealthConstants.BSS_AI_CHAT_BASE + WealthConstants.AI_CHAT_ASK, consumes = "text/plain")
+	@PostMapping(WealthConstants.BSS_AI_CHAT_BASE + WealthConstants.AI_CHAT_ASK)
 	ResponseEntity<ApiResponse<String, Void>> aiChatAsk(
 			@RequestHeader(WealthConstants.HEADER_AUTHORIZATION) String authorization,
-			@RequestHeader(value = WealthConstants.HEADER_FORWARDED_FOR, required = false) String ip, @RequestBody String prompt);
+			@RequestHeader(value = WealthConstants.HEADER_FORWARDED_FOR, required = false) String ip, @RequestBody AiChatRequestDto request);
 
 	@PostMapping(WealthConstants.BSS_API_USAGE_BASE + WealthConstants.API_USAGE_LIST)
 	ResponseEntity<ApiResponse<ApiUsageDto, Void>> apiUsageList(
