@@ -13,7 +13,7 @@ import com.wealth.common.model.dto.tax.TaxInputsDto;
 import com.wealth.common.model.dto.tax.TaxRequestDto;
 import com.wealth.common.model.dto.tax.TaxSummaryDto;
 
-// The signed-in user's income tax estimate for one tax year. Every call is for the caller's own data.
+// The signed-in user's income tax estimate and investments for one tax year. Every call is for the caller's own data.
 @RequestMapping(WealthConstants.TAX_BASE)
 public interface IfTaxContract {
 
