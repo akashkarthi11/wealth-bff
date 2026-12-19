@@ -1496,4 +1496,27 @@ public interface WealthFeignClient {
 			@RequestHeader(value = WealthConstants.HEADER_FORWARDED_FOR, required = false) String ip,
 			@RequestBody Map<String, Object> request);
 
+	@PostMapping(WealthConstants.BSS_PASSKEYS_BASE + WealthConstants.PASSKEY_LOGIN_START)
+	ResponseEntity<ApiResponse<com.wealth.common.model.dto.passkey.PasskeyStartDto, Void>> passkeyLoginStart(
+			@RequestHeader(value = WealthConstants.HEADER_FORWARDED_FOR, required = false) String ip, @RequestBody com.wealth.common.model.dto.passkey.PasskeyStartRequestDto request);
+
+	@PostMapping(WealthConstants.BSS_PASSKEYS_BASE + WealthConstants.PASSKEY_LOGIN_FINISH)
+	ResponseEntity<ApiResponse<LoginResponseDto, Void>> passkeyLoginFinish(
+			@RequestHeader(value = WealthConstants.HEADER_FORWARDED_FOR, required = false) String ip, @RequestBody com.wealth.common.model.dto.passkey.PasskeyFinishRequestDto request);
+
+	@PostMapping(WealthConstants.BSS_PASSKEYS_BASE + WealthConstants.PASSKEY_REGISTER_START)
+	ResponseEntity<ApiResponse<com.wealth.common.model.dto.passkey.PasskeyStartDto, Void>> passkeyRegisterStart(@RequestHeader(WealthConstants.HEADER_AUTHORIZATION) String authorization,
+			@RequestHeader(value = WealthConstants.HEADER_FORWARDED_FOR, required = false) String ip, @RequestBody com.wealth.common.model.dto.passkey.PasskeyStartRequestDto request);
+
+	@PostMapping(WealthConstants.BSS_PASSKEYS_BASE + WealthConstants.PASSKEY_REGISTER_FINISH)
+	ResponseEntity<ApiResponse<com.wealth.common.model.dto.passkey.PasskeyListDto, Void>> passkeyRegisterFinish(@RequestHeader(WealthConstants.HEADER_AUTHORIZATION) String authorization,
+			@RequestHeader(value = WealthConstants.HEADER_FORWARDED_FOR, required = false) String ip, @RequestBody com.wealth.common.model.dto.passkey.PasskeyFinishRequestDto request);
+
+	@PostMapping(WealthConstants.BSS_PASSKEYS_BASE + WealthConstants.PASSKEY_LIST)
+	ResponseEntity<ApiResponse<com.wealth.common.model.dto.passkey.PasskeyListDto, Void>> passkeyList(@RequestHeader(WealthConstants.HEADER_AUTHORIZATION) String authorization,
+			@RequestHeader(value = WealthConstants.HEADER_FORWARDED_FOR, required = false) String ip);
+
+	@PostMapping(WealthConstants.BSS_PASSKEYS_BASE + WealthConstants.PASSKEY_REMOVE)
+	ResponseEntity<ApiResponse<com.wealth.common.model.dto.passkey.PasskeyListDto, Void>> passkeyRemove(@RequestHeader(WealthConstants.HEADER_AUTHORIZATION) String authorization,
+			@RequestHeader(value = WealthConstants.HEADER_FORWARDED_FOR, required = false) String ip, @RequestBody com.wealth.common.model.dto.IdRequestDto request);
 }
