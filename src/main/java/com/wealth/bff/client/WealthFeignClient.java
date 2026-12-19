@@ -752,6 +752,14 @@ public interface WealthFeignClient {
 	ResponseEntity<ApiResponse<com.wealth.common.model.dto.reward.OffersDto, Void>> rewardsOfferDelete(@RequestHeader(WealthConstants.HEADER_AUTHORIZATION) String authorization,
 			@RequestHeader(value = WealthConstants.HEADER_FORWARDED_FOR, required = false) String ip, @RequestBody com.wealth.common.model.dto.IdRequestDto request);
 
+	@PostMapping(WealthConstants.BSS_TAX_BASE + WealthConstants.TAX_SUMMARY)
+	ResponseEntity<ApiResponse<com.wealth.common.model.dto.tax.TaxSummaryDto, Void>> taxSummary(@RequestHeader(WealthConstants.HEADER_AUTHORIZATION) String authorization,
+			@RequestHeader(value = WealthConstants.HEADER_FORWARDED_FOR, required = false) String ip, @RequestBody com.wealth.common.model.dto.tax.TaxRequestDto request);
+
+	@PostMapping(WealthConstants.BSS_TAX_BASE + WealthConstants.TAX_INPUTS_SAVE)
+	ResponseEntity<ApiResponse<com.wealth.common.model.dto.tax.TaxSummaryDto, Void>> taxInputsSave(@RequestHeader(WealthConstants.HEADER_AUTHORIZATION) String authorization,
+			@RequestHeader(value = WealthConstants.HEADER_FORWARDED_FOR, required = false) String ip, @RequestBody com.wealth.common.model.dto.tax.TaxInputsDto request);
+
 	@PostMapping(WealthConstants.BSS_STOCKS_BASE + WealthConstants.STOCKS_SEARCH)
 	ResponseEntity<ApiResponse<com.wealth.common.model.dto.invest.StockListDto, Void>> stocksSearch(@RequestHeader(WealthConstants.HEADER_AUTHORIZATION) String authorization,
 			@RequestHeader(value = WealthConstants.HEADER_FORWARDED_FOR, required = false) String ip, @RequestBody com.wealth.common.model.dto.invest.StockSearchRequestDto request);

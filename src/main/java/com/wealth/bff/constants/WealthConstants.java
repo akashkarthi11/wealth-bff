@@ -438,6 +438,15 @@ public final class WealthConstants {
 	public static final String REWARDS_OFFERS = "/offers";
 	public static final String REWARDS_OFFER_SAVE = "/offers/save";
 	public static final String REWARDS_OFFER_DELETE = "/offers/delete";
+
+	// Tax: the signed-in user's income tax estimate for one tax year.
+	public static final String TAX_BASE = API_BASE + "/tax";
+	public static final String BSS_TAX_BASE = "/wealth-service/api/v1/tax";
+	public static final String TAX_SUMMARY = "/summary";
+	public static final String TAX_INPUTS_SAVE = "/inputs/save";
+	public static final java.math.BigDecimal TAX_AMOUNT_EDGE_MAX = new java.math.BigDecimal("10000000000");
+	public static final int TAX_YEAR_EDGE_MIN = 2000;
+	public static final int TAX_YEAR_EDGE_MAX = 2100;
 	public static final String STOCKS_BASE = API_BASE + "/stocks";
 	public static final String BSS_STOCKS_BASE = "/wealth-service/api/v1/stocks";
 	public static final String STOCKS_SEARCH = "/search";
