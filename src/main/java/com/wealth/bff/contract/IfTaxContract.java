@@ -22,4 +22,7 @@ public interface IfTaxContract {
 
 	@PostMapping(WealthConstants.TAX_INPUTS_SAVE)
 	ResponseEntity<ApiResponse<TaxSummaryDto, Void>> saveInputs(@RequestHeader(WealthConstants.HEADER_AUTHORIZATION) String authorization, @RequestBody TaxInputsDto request) throws KarthiException;
+
+	@PostMapping(WealthConstants.TAX_HOLDING_DATE_SAVE)
+	ResponseEntity<ApiResponse<TaxSummaryDto, Void>> saveHoldingDate(@RequestHeader(WealthConstants.HEADER_AUTHORIZATION) String authorization, @RequestBody com.wealth.common.model.dto.tax.TaxHoldingDateDto request) throws KarthiException;
 }

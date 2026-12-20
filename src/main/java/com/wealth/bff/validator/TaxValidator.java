@@ -33,6 +33,16 @@ public final class TaxValidator {
 		}
 	}
 
+	public static void validateHoldingDate(com.wealth.common.model.dto.tax.TaxHoldingDateDto request) {
+		if (request == null || !year(request.getTaxYear()) || !uuid(request.getAccountId()) || !uuid(request.getInstrumentId()) || (request.getBoughtOn() != null && request.getBoughtOn().length() > 10)) {
+			throw new KarthiException(BaseError.INVALID_REQUEST);
+		}
+	}
+
+	private static boolean uuid(String value) {
+		return value != null && value.length() == 36;
+	}
+
 	private static boolean year(int value) {
 		return value >= WealthConstants.TAX_YEAR_EDGE_MIN && value <= WealthConstants.TAX_YEAR_EDGE_MAX;
 	}

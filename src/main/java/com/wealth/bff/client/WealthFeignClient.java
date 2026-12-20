@@ -1519,4 +1519,7 @@ public interface WealthFeignClient {
 	@PostMapping(WealthConstants.BSS_PASSKEYS_BASE + WealthConstants.PASSKEY_REMOVE)
 	ResponseEntity<ApiResponse<com.wealth.common.model.dto.passkey.PasskeyListDto, Void>> passkeyRemove(@RequestHeader(WealthConstants.HEADER_AUTHORIZATION) String authorization,
 			@RequestHeader(value = WealthConstants.HEADER_FORWARDED_FOR, required = false) String ip, @RequestBody com.wealth.common.model.dto.IdRequestDto request);
+	@PostMapping(WealthConstants.BSS_TAX_BASE + WealthConstants.TAX_HOLDING_DATE_SAVE)
+	ResponseEntity<ApiResponse<com.wealth.common.model.dto.tax.TaxSummaryDto, Void>> taxHoldingDateSave(@RequestHeader(WealthConstants.HEADER_AUTHORIZATION) String authorization,
+			@RequestHeader(value = WealthConstants.HEADER_FORWARDED_FOR, required = false) String ip, @RequestBody com.wealth.common.model.dto.tax.TaxHoldingDateDto request);
 }

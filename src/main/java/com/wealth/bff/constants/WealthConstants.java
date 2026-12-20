@@ -444,6 +444,7 @@ public final class WealthConstants {
 	public static final String BSS_TAX_BASE = "/wealth-service/api/v1/tax";
 	public static final String TAX_SUMMARY = "/summary";
 	public static final String TAX_INPUTS_SAVE = "/inputs/save";
+	public static final String TAX_HOLDING_DATE_SAVE = "/holding-date/save";
 	public static final java.math.BigDecimal TAX_AMOUNT_EDGE_MAX = new java.math.BigDecimal("10000000000");
 	public static final int TAX_YEAR_EDGE_MIN = 2000;
 	public static final int TAX_YEAR_EDGE_MAX = 2100;

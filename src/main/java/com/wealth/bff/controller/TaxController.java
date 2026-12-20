@@ -38,4 +38,11 @@ public class TaxController extends WealthBaseController implements IfTaxContract
 		TaxValidator.validateInputs(request);
 		return handleResponse(feignClient.taxInputsSave(authorization, RequestHeaderUtil.getIp(), request));
 	}
+
+	@Override
+	public ResponseEntity<ApiResponse<TaxSummaryDto, Void>> saveHoldingDate(String authorization, com.wealth.common.model.dto.tax.TaxHoldingDateDto request) throws KarthiException {
+		LOGGER.info("Entering tax saveHoldingDate BFF");
+		TaxValidator.validateHoldingDate(request);
+		return handleResponse(feignClient.taxHoldingDateSave(authorization, RequestHeaderUtil.getIp(), request));
+	}
 }
