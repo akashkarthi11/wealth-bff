@@ -731,6 +731,11 @@ public interface WealthFeignClient {
 			@RequestHeader(value = WealthConstants.HEADER_FORWARDED_FOR, required = false) String ip,
 			@RequestBody(required = false) BrokerHistoryRequestDto request);
 
+	@PostMapping(WealthConstants.BSS_BROKER_BASE + WealthConstants.BROKER_VALUES)
+	ResponseEntity<ApiResponse<BrokerUserSaveRequestDto, Void>> brokerValues(
+			@RequestHeader(WealthConstants.HEADER_AUTHORIZATION) String authorization,
+			@RequestHeader(value = WealthConstants.HEADER_FORWARDED_FOR, required = false) String ip);
+
 	@PostMapping(WealthConstants.BSS_BROKER_BASE + WealthConstants.BROKER_REMOVE)
 	ResponseEntity<ApiResponse<Boolean, Void>> brokerRemove(
 			@RequestHeader(WealthConstants.HEADER_AUTHORIZATION) String authorization,

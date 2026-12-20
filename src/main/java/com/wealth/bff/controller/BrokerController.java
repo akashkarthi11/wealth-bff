@@ -65,6 +65,12 @@ public class BrokerController extends WealthBaseController implements IfBrokerCo
 	}
 
 	@Override
+	public ResponseEntity<ApiResponse<BrokerUserSaveRequestDto, Void>> values(String authorization) throws KarthiException {
+		LOGGER.info("Entering broker values BFF");
+		return handleResponse(feignClient.brokerValues(authorization, RequestHeaderUtil.getIp()));
+	}
+
+	@Override
 	public ResponseEntity<ApiResponse<Boolean, Void>> remove(String authorization) throws KarthiException {
 		LOGGER.info("Entering broker remove BFF");
 		return handleResponse(feignClient.brokerRemove(authorization, RequestHeaderUtil.getIp()));

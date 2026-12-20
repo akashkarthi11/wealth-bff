@@ -428,6 +428,7 @@ public final class WealthConstants {
 	public static final String BROKER_HISTORY = "/history";
 	public static final String BROKER_HISTORY_STATUS = "/history-status";
 	public static final String BROKER_REMOVE = "/remove";
+	public static final String BROKER_VALUES = "/values";
 	public static final int BROKER_VALUE_EDGE_MAX = 200;
 	public static final String INDSTOCKS_BASE = API_BASE + "/indstocks";
 	public static final String BSS_INDSTOCKS_BASE = "/wealth-service/api/v1/indstocks";
