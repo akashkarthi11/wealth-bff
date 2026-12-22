@@ -1557,4 +1557,8 @@ public interface WealthFeignClient {
 	@PostMapping(WealthConstants.BSS_INTERNAL_JOB_FEED_BASE + WealthConstants.INTERNAL_JOB_FEED_INGEST)
 	ResponseEntity<ApiResponse<Integer, Void>> internalJobFeedIngest(@RequestHeader(value = WealthConstants.HEADER_SERVICE_KEY, required = false) String serviceKey,
 			@RequestBody com.wealth.common.model.dto.jobs.JobFeedBatchDto batch);
+
+	@PostMapping(WealthConstants.BSS_JOBS_BASE + WealthConstants.JOBS_ALERTS_FETCH)
+	ResponseEntity<ApiResponse<com.wealth.common.model.dto.jobs.JobAlertResultDto, Void>> jobsAlertsFetch(@RequestHeader(WealthConstants.HEADER_AUTHORIZATION) String authorization,
+			@RequestHeader(value = WealthConstants.HEADER_FORWARDED_FOR, required = false) String ip);
 }

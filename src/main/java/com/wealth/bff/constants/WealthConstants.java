@@ -557,6 +557,7 @@ public final class WealthConstants {
 	public static final int JOBS_EDGE_RESUME_MAX = 3_000_000;
 	public static final int JOBS_EDGE_ID_LENGTH = 36;
 	public static final String JOBS_HIDE = "/hide";
+	public static final String JOBS_ALERTS_FETCH = "/alerts/fetch";
 	public static final String BSS_INTERNAL_JOB_FEED_BASE = "/wealth-service/api/v1/internal/job-feed";
 	public static final String INTERNAL_JOB_FEED_TARGETS = "/targets";
 	public static final String INTERNAL_JOB_FEED_INGEST = "/ingest";

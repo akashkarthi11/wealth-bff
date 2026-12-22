@@ -28,6 +28,9 @@ public interface IfJobsContract {
 	@PostMapping(WealthConstants.JOBS_CLEAR)
 	ResponseEntity<ApiResponse<JobSearchDto, Void>> clear(@RequestHeader(WealthConstants.HEADER_AUTHORIZATION) String authorization) throws KarthiException;
 
+	@PostMapping(WealthConstants.JOBS_ALERTS_FETCH)
+	ResponseEntity<ApiResponse<com.wealth.common.model.dto.jobs.JobAlertResultDto, Void>> fetchAlerts(@RequestHeader(WealthConstants.HEADER_AUTHORIZATION) String authorization) throws KarthiException;
+
 	@PostMapping(WealthConstants.JOBS_HIDE)
 	ResponseEntity<ApiResponse<JobSearchDto, Void>> hide(@RequestHeader(WealthConstants.HEADER_AUTHORIZATION) String authorization, @RequestBody IdRequestDto request) throws KarthiException;
 

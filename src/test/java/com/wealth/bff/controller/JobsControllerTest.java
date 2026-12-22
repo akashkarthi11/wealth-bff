@@ -102,4 +102,13 @@ class JobsControllerTest {
 		assertThrows(KarthiException.class, () -> controller.hide("Bearer t", bad));
 		assertThrows(KarthiException.class, () -> controller.hide("Bearer t", null));
 	}
+
+	@Test
+	void alertsFetchIsForwardedWithTheCallersTokenAndAddress() {
+		WealthFeignClient feign = mock(WealthFeignClient.class);
+		RequestHeaderUtil.setIp("203.0.113.5");
+		ApiResponse<com.wealth.common.model.dto.jobs.JobAlertResultDto, Void> body = new ApiResponse<>();
+		when(feign.jobsAlertsFetch("Bearer t", "203.0.113.5")).thenReturn(ResponseEntity.ok(body));
+		assertEquals(body, new JobsController(feign).fetchAlerts("Bearer t").getBody());
+	}
 }

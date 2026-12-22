@@ -47,6 +47,12 @@ public class JobsController extends WealthBaseController implements IfJobsContra
 	}
 
 	@Override
+	public ResponseEntity<ApiResponse<com.wealth.common.model.dto.jobs.JobAlertResultDto, Void>> fetchAlerts(String authorization) throws KarthiException {
+		LOGGER.info("Entering jobs alerts fetch BFF");
+		return handleResponse(feignClient.jobsAlertsFetch(authorization, RequestHeaderUtil.getIp()));
+	}
+
+	@Override
 	public ResponseEntity<ApiResponse<JobSearchDto, Void>> hide(String authorization, IdRequestDto request) throws KarthiException {
 		LOGGER.info("Entering jobs hide BFF");
 		JobsValidator.validateId(request);
