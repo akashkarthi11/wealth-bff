@@ -555,4 +555,14 @@ public final class WealthConstants {
 	public static final int JOBS_EDGE_TEXT_MAX = 100;
 	public static final int JOBS_EDGE_LIST_MAX = 30;
 	public static final int JOBS_EDGE_RESUME_MAX = 3_000_000;
+	public static final int JOBS_EDGE_ID_LENGTH = 36;
+	public static final String JOBS_HIDE = "/hide";
+	public static final String BSS_INTERNAL_JOB_FEED_BASE = "/wealth-service/api/v1/internal/job-feed";
+	public static final String INTERNAL_JOB_FEED_TARGETS = "/targets";
+	public static final String INTERNAL_JOB_FEED_INGEST = "/ingest";
+	public static final String JOB_FEED_API_BASE = "https://api.adzuna.com/v1/api/jobs/";
+	public static final int JOB_FEED_PAUSE_MS = 2000;
+	public static final String JOB_FEED_TIME_ZONE = "Asia/Kolkata";
+	public static final int JOB_FEED_TIMEOUT_SECONDS = 20;
+	public static final int JOB_FEED_MAX_DAYS_OLD = 30;
 }

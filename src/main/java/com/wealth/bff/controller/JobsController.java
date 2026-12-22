@@ -9,6 +9,7 @@ import com.wealth.bff.validator.JobsValidator;
 import com.wealth.common.generic.ApiResponse;
 import com.wealth.common.generic.KarthiException;
 import com.wealth.common.logger.KarthiLogger;
+import com.wealth.common.model.dto.IdRequestDto;
 import com.wealth.common.model.dto.jobs.JobProfileDto;
 import com.wealth.common.model.dto.jobs.JobResumeRequestDto;
 import com.wealth.common.model.dto.jobs.JobResumeSuggestionDto;
@@ -43,6 +44,13 @@ public class JobsController extends WealthBaseController implements IfJobsContra
 	public ResponseEntity<ApiResponse<JobSearchDto, Void>> clear(String authorization) throws KarthiException {
 		LOGGER.info("Entering jobs clear BFF");
 		return handleResponse(feignClient.jobsClear(authorization, RequestHeaderUtil.getIp()));
+	}
+
+	@Override
+	public ResponseEntity<ApiResponse<JobSearchDto, Void>> hide(String authorization, IdRequestDto request) throws KarthiException {
+		LOGGER.info("Entering jobs hide BFF");
+		JobsValidator.validateId(request);
+		return handleResponse(feignClient.jobsHide(authorization, RequestHeaderUtil.getIp(), request));
 	}
 
 	@Override

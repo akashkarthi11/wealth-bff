@@ -9,6 +9,7 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import com.wealth.bff.constants.WealthConstants;
 import com.wealth.common.generic.ApiResponse;
 import com.wealth.common.generic.KarthiException;
+import com.wealth.common.model.dto.IdRequestDto;
 import com.wealth.common.model.dto.jobs.JobProfileDto;
 import com.wealth.common.model.dto.jobs.JobResumeRequestDto;
 import com.wealth.common.model.dto.jobs.JobResumeSuggestionDto;
@@ -26,6 +27,9 @@ public interface IfJobsContract {
 
 	@PostMapping(WealthConstants.JOBS_CLEAR)
 	ResponseEntity<ApiResponse<JobSearchDto, Void>> clear(@RequestHeader(WealthConstants.HEADER_AUTHORIZATION) String authorization) throws KarthiException;
+
+	@PostMapping(WealthConstants.JOBS_HIDE)
+	ResponseEntity<ApiResponse<JobSearchDto, Void>> hide(@RequestHeader(WealthConstants.HEADER_AUTHORIZATION) String authorization, @RequestBody IdRequestDto request) throws KarthiException;
 
 	@PostMapping(WealthConstants.JOBS_RESUME_PARSE)
 	ResponseEntity<ApiResponse<JobResumeSuggestionDto, Void>> parseResume(@RequestHeader(WealthConstants.HEADER_AUTHORIZATION) String authorization, @RequestBody JobResumeRequestDto request) throws KarthiException;

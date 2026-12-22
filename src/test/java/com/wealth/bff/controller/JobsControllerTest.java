@@ -86,4 +86,20 @@ class JobsControllerTest {
 		assertThrows(KarthiException.class, () -> controller.parseResume("Bearer t", big));
 		verify(feign, never()).jobsResumeParse(any(), any(), any());
 	}
+
+	@Test
+	void hideIsForwardedForAValidIdAndRefusedOtherwise() {
+		WealthFeignClient feign = mock(WealthFeignClient.class);
+		RequestHeaderUtil.setIp("203.0.113.5");
+		com.wealth.common.model.dto.IdRequestDto request = new com.wealth.common.model.dto.IdRequestDto();
+		request.setId("22222222-2222-2222-2222-222222222222");
+		ApiResponse<JobSearchDto, Void> body = new ApiResponse<>();
+		when(feign.jobsHide("Bearer t", "203.0.113.5", request)).thenReturn(ResponseEntity.ok(body));
+		JobsController controller = new JobsController(feign);
+		assertEquals(body, controller.hide("Bearer t", request).getBody());
+		com.wealth.common.model.dto.IdRequestDto bad = new com.wealth.common.model.dto.IdRequestDto();
+		bad.setId("short");
+		assertThrows(KarthiException.class, () -> controller.hide("Bearer t", bad));
+		assertThrows(KarthiException.class, () -> controller.hide("Bearer t", null));
+	}
 }

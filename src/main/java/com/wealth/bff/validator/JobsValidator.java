@@ -5,6 +5,7 @@ import java.util.List;
 import com.wealth.bff.constants.WealthConstants;
 import com.wealth.common.generic.BaseError;
 import com.wealth.common.generic.KarthiException;
+import com.wealth.common.model.dto.IdRequestDto;
 import com.wealth.common.model.dto.jobs.JobProfileDto;
 import com.wealth.common.model.dto.jobs.JobResumeRequestDto;
 
@@ -34,5 +35,11 @@ public final class JobsValidator {
 
 	private static boolean badList(List<String> values) {
 		return values != null && (values.size() > WealthConstants.JOBS_EDGE_LIST_MAX || values.stream().anyMatch(v -> bad(v)));
+	}
+
+	public static void validateId(IdRequestDto request) {
+		if (request == null || request.getId() == null || request.getId().length() != WealthConstants.JOBS_EDGE_ID_LENGTH) {
+			throw new KarthiException(BaseError.INVALID_REQUEST);
+		}
 	}
 }
