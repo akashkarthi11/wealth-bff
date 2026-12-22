@@ -1527,4 +1527,20 @@ public interface WealthFeignClient {
 	@PostMapping(WealthConstants.BSS_TAX_BASE + WealthConstants.TAX_HOLDING_DATE_SAVE)
 	ResponseEntity<ApiResponse<com.wealth.common.model.dto.tax.TaxSummaryDto, Void>> taxHoldingDateSave(@RequestHeader(WealthConstants.HEADER_AUTHORIZATION) String authorization,
 			@RequestHeader(value = WealthConstants.HEADER_FORWARDED_FOR, required = false) String ip, @RequestBody com.wealth.common.model.dto.tax.TaxHoldingDateDto request);
+
+	@PostMapping(WealthConstants.BSS_JOBS_BASE + WealthConstants.JOBS_GET)
+	ResponseEntity<ApiResponse<com.wealth.common.model.dto.jobs.JobSearchDto, Void>> jobsGet(@RequestHeader(WealthConstants.HEADER_AUTHORIZATION) String authorization,
+			@RequestHeader(value = WealthConstants.HEADER_FORWARDED_FOR, required = false) String ip);
+
+	@PostMapping(WealthConstants.BSS_JOBS_BASE + WealthConstants.JOBS_SAVE)
+	ResponseEntity<ApiResponse<com.wealth.common.model.dto.jobs.JobSearchDto, Void>> jobsSave(@RequestHeader(WealthConstants.HEADER_AUTHORIZATION) String authorization,
+			@RequestHeader(value = WealthConstants.HEADER_FORWARDED_FOR, required = false) String ip, @RequestBody com.wealth.common.model.dto.jobs.JobProfileDto request);
+
+	@PostMapping(WealthConstants.BSS_JOBS_BASE + WealthConstants.JOBS_CLEAR)
+	ResponseEntity<ApiResponse<com.wealth.common.model.dto.jobs.JobSearchDto, Void>> jobsClear(@RequestHeader(WealthConstants.HEADER_AUTHORIZATION) String authorization,
+			@RequestHeader(value = WealthConstants.HEADER_FORWARDED_FOR, required = false) String ip);
+
+	@PostMapping(WealthConstants.BSS_JOBS_BASE + WealthConstants.JOBS_RESUME_PARSE)
+	ResponseEntity<ApiResponse<com.wealth.common.model.dto.jobs.JobResumeSuggestionDto, Void>> jobsResumeParse(@RequestHeader(WealthConstants.HEADER_AUTHORIZATION) String authorization,
+			@RequestHeader(value = WealthConstants.HEADER_FORWARDED_FOR, required = false) String ip, @RequestBody com.wealth.common.model.dto.jobs.JobResumeRequestDto request);
 }

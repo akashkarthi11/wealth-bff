@@ -544,4 +544,15 @@ public final class WealthConstants {
 	public static final String STATUS_UP = "UP";
 	public static final String STATUS_DOWN = "DOWN";
 	public static final String STATUS_UNKNOWN = "UNKNOWN";
+
+	// Job search: the signed-in user's answers, search links and resume suggestions.
+	public static final String JOBS_BASE = API_BASE + "/jobs";
+	public static final String BSS_JOBS_BASE = "/wealth-service/api/v1/jobs";
+	public static final String JOBS_GET = "/get";
+	public static final String JOBS_SAVE = "/save";
+	public static final String JOBS_CLEAR = "/clear";
+	public static final String JOBS_RESUME_PARSE = "/resume/parse";
+	public static final int JOBS_EDGE_TEXT_MAX = 100;
+	public static final int JOBS_EDGE_LIST_MAX = 30;
+	public static final int JOBS_EDGE_RESUME_MAX = 3_000_000;
 }
