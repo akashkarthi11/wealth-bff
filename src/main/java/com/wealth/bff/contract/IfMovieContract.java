@@ -74,6 +74,7 @@ public interface IfMovieContract {
 	ResponseEntity<ApiResponse<MoviePartyStateDto, Void>> partyState(@RequestHeader(WealthConstants.HEADER_AUTHORIZATION) String authorization,
 			@RequestBody MoviePartyIdRequestDto request) throws KarthiException;
 
+	// Host or guest control; action source (host only) sets where everyone watches from.
 	@PostMapping(WealthConstants.MOVIE_PARTY_CONTROL)
 	ResponseEntity<ApiResponse<MoviePartyStateDto, Void>> partyControl(@RequestHeader(WealthConstants.HEADER_AUTHORIZATION) String authorization,
 			@RequestBody MoviePartyControlRequestDto request) throws KarthiException;
