@@ -92,6 +92,34 @@ class CategoryRulesControllerTest {
 	}
 
 	@Test
+	void aGroupIsForwardedWhenItIsOneShortWordAndRefusedOtherwise() {
+		CategorySetRequestDto set = ask("11111111-1111-1111-1111-111111111111", "Gold");
+		set.setKind("investment");
+		ApiResponse<CategorySetResultDto, Void> saved = new ApiResponse<>();
+		when(feign.transactionsCategorySet("Bearer t", "203.0.113.5", set)).thenReturn(ResponseEntity.ok(saved));
+		var move = renameOf("expense", "investment", "investment");
+		move.setToKind("investment");
+		ApiResponse<CategorySetResultDto, Void> moved = new ApiResponse<>();
+		when(feign.transactionsCategoryRename("Bearer t", "203.0.113.5", move)).thenReturn(ResponseEntity.ok(moved));
+
+		assertEquals(saved, controller.categorySet("Bearer t", set).getBody());
+		assertEquals(moved, controller.categoryRename("Bearer t", move).getBody());
+
+		WealthFeignClient untouched = mock(WealthFeignClient.class);
+		CategoryRulesController strict = new CategoryRulesController(untouched);
+		for (String bad : new String[] { "Investments!", "two words", "x".repeat(21) }) {
+			CategorySetRequestDto badSet = ask("11111111-1111-1111-1111-111111111111", "Gold");
+			badSet.setKind(bad);
+			var badMove = renameOf("expense", "a", "a");
+			badMove.setToKind(bad);
+			assertEquals(BaseError.INVALID_REQUEST, assertThrows(KarthiException.class, () -> strict.categorySet("Bearer t", badSet)).getMessage());
+			assertEquals(BaseError.INVALID_REQUEST, assertThrows(KarthiException.class, () -> strict.categorySimilar("Bearer t", badSet)).getMessage());
+			assertEquals(BaseError.INVALID_REQUEST, assertThrows(KarthiException.class, () -> strict.categoryRename("Bearer t", badMove)).getMessage());
+		}
+		verifyNoInteractions(untouched);
+	}
+
+	@Test
 	void similarMayComeWithoutACategoryButNotWithoutAnId() {
 		CategorySetRequestDto request = ask("11111111-1111-1111-1111-111111111111", null);
 		ApiResponse<CategorySimilarDto, Void> body = new ApiResponse<>();
