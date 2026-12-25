@@ -110,7 +110,7 @@ class VideoIdeasControllerTest {
 		ObjectMapper mapper = new ObjectMapper();
 		String fromBss = "{\"agentReady\":true,\"youtubeReady\":true,\"ideas\":[{\"title\":\"The last date for a late tax return\",\"trend\":{\"level\":\"high\",\"score\":5,"
 				+ "\"videoData\":true,\"stories\":38,\"storyDays\":2,\"topStories\":1,\"search\":\"itr deadline\",\"deadlineDays\":6,\"videos7\":12,\"views7\":420000,\"videos30\":30,"
-				+ "\"bigChannels30\":3,\"topVideoTitle\":\"A video\",\"topVideoChannel\":\"A channel\",\"topVideoUrl\":\"https://www.youtube.com/watch?v=abcdefghijk\",\"topVideoViews\":90000},"
+				+ "\"bigChannels30\":3,\"topVideoTitle\":\"A video\",\"topVideoChannel\":\"A channel\",\"topVideoUrl\":\"https://www.youtube.com/watch?v=abcdefghijk\",\"topVideoViews\":90000,\"keywords\":[\"itr deadline\",\"belated return\"]},"
 				+ "\"sources\":[{\"kind\":\"video\",\"title\":\"A video\",\"publisher\":\"A channel\",\"url\":\"https://www.youtube.com/watch?v=abcdefghijk\",\"date\":\"2026-12-23\",\"views\":90000}]},"
 				+ "{\"title\":\"An older idea\"}]}";
 		JsonNode out = mapper.readTree(mapper.writeValueAsString(mapper.readValue(fromBss, VideoIdeasDto.class)));
@@ -126,6 +126,7 @@ class VideoIdeasControllerTest {
 		assertEquals(420000L, trend.path("views7").asLong());
 		assertEquals(3, trend.path("bigChannels30").asInt());
 		assertEquals("https://www.youtube.com/watch?v=abcdefghijk", trend.path("topVideoUrl").asText());
+		assertEquals("[\"itr deadline\",\"belated return\"]", trend.path("keywords").toString());
 		assertEquals(90000L, out.path("ideas").path(0).path("sources").path(0).path("views").asLong());
 		assertTrue(out.path("ideas").path(1).path("trend").isNull());
 	}
