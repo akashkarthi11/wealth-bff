@@ -720,6 +720,11 @@ public interface WealthFeignClient {
 			@RequestHeader(WealthConstants.HEADER_AUTHORIZATION) String authorization,
 			@RequestHeader(value = WealthConstants.HEADER_FORWARDED_FOR, required = false) String ip);
 
+	@PostMapping(WealthConstants.BSS_BROKER_BASE + WealthConstants.BROKER_FETCH_ALL)
+	ResponseEntity<ApiResponse<com.wealth.common.model.dto.admin.BrokerFetchAllDto, Void>> brokerFetchAll(
+			@RequestHeader(WealthConstants.HEADER_AUTHORIZATION) String authorization,
+			@RequestHeader(value = WealthConstants.HEADER_FORWARDED_FOR, required = false) String ip);
+
 	@PostMapping(WealthConstants.BSS_BROKER_BASE + WealthConstants.BROKER_HISTORY_STATUS)
 	ResponseEntity<ApiResponse<BrokerHistoryResultDto, Void>> brokerHistoryStatus(
 			@RequestHeader(WealthConstants.HEADER_AUTHORIZATION) String authorization,

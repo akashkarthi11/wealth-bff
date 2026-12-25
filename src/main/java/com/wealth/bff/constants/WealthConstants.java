@@ -425,6 +425,7 @@ public final class WealthConstants {
 	public static final String BROKER_SAVE = "/save";
 	public static final String BROKER_TEST = "/test";
 	public static final String BROKER_FETCH = "/fetch";
+	public static final String BROKER_FETCH_ALL = "/fetch-all";
 	public static final String BROKER_HISTORY = "/history";
 	public static final String BROKER_HISTORY_STATUS = "/history-status";
 	public static final String BROKER_REMOVE = "/remove";

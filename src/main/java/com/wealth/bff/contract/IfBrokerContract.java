@@ -9,6 +9,7 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import com.wealth.bff.constants.WealthConstants;
 import com.wealth.common.generic.ApiResponse;
 import com.wealth.common.generic.KarthiException;
+import com.wealth.common.model.dto.admin.BrokerFetchAllDto;
 import com.wealth.common.model.dto.admin.BrokerHistoryRequestDto;
 import com.wealth.common.model.dto.admin.BrokerHistoryResultDto;
 import com.wealth.common.model.dto.admin.BrokerUserSaveRequestDto;
@@ -30,6 +31,10 @@ public interface IfBrokerContract {
 
 	@PostMapping(WealthConstants.BROKER_FETCH)
 	ResponseEntity<ApiResponse<BrokerUserStatusDto, Void>> fetch(@RequestHeader(WealthConstants.HEADER_AUTHORIZATION) String authorization) throws KarthiException;
+
+	// Every connected broker of the caller, then all holdings.
+	@PostMapping(WealthConstants.BROKER_FETCH_ALL)
+	ResponseEntity<ApiResponse<BrokerFetchAllDto, Void>> fetchAll(@RequestHeader(WealthConstants.HEADER_AUTHORIZATION) String authorization) throws KarthiException;
 
 	@PostMapping(WealthConstants.BROKER_HISTORY_STATUS)
 	ResponseEntity<ApiResponse<BrokerHistoryResultDto, Void>> historyStatus(@RequestHeader(WealthConstants.HEADER_AUTHORIZATION) String authorization) throws KarthiException;

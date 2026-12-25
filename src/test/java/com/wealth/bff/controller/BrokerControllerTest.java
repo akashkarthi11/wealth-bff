@@ -56,6 +56,10 @@ class BrokerControllerTest {
 		when(feign.brokerHistoryStatus(any(), any())).thenReturn(ResponseEntity.ok(history));
 		assertEquals(history, controller.historyStatus("Bearer t").getBody());
 		verify(feign).brokerHistoryStatus(eq("Bearer t"), any());
+		ApiResponse<com.wealth.common.model.dto.admin.BrokerFetchAllDto, Void> all = new ApiResponse<>();
+		when(feign.brokerFetchAll(any(), any())).thenReturn(ResponseEntity.ok(all));
+		assertEquals(all, controller.fetchAll("Bearer t").getBody());
+		verify(feign).brokerFetchAll(eq("Bearer t"), any());
 		controller.remove("Bearer t");
 
 		BrokerUserSaveRequestDto login = new BrokerUserSaveRequestDto();
