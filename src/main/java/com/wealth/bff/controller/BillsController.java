@@ -83,4 +83,11 @@ public class BillsController extends WealthBaseController implements IfBillsCont
 		BillsValidator.validateLink(request);
 		return handleResponse(feignClient.billsSubscriptionLink(authorization, RequestHeaderUtil.getIp(), request));
 	}
+
+	@Override
+	public ResponseEntity<ApiResponse<SubscriptionsDto, Void>> skipSubscription(String authorization, IdRequestDto request) throws KarthiException {
+		LOGGER.info("Entering skipSubscription BFF");
+		BillsValidator.validateSkip(request);
+		return handleResponse(feignClient.billsSubscriptionSkip(authorization, RequestHeaderUtil.getIp(), request));
+	}
 }

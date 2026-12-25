@@ -143,4 +143,17 @@ class BillsControllerTest {
 		assertEquals(BaseError.INVALID_REQUEST, code(() -> controller.linkSubscriptionPayment("Bearer t", bad)));
 		assertEquals(BaseError.INVALID_REQUEST, code(() -> controller.subscriptionPayments("Bearer t", null)));
 	}
+
+	@Test
+	void skippingASubscriptionIsCheckedAtTheEdgeThenForwarded() {
+		com.wealth.common.model.dto.IdRequestDto ok = new com.wealth.common.model.dto.IdRequestDto();
+		ok.setId(ID);
+		ApiResponse<SubscriptionsDto, Void> body = new ApiResponse<>();
+		when(feign.billsSubscriptionSkip("Bearer t", "203.0.113.5", ok)).thenReturn(ResponseEntity.ok(body));
+		assertEquals(body, controller.skipSubscription("Bearer t", ok).getBody());
+
+		com.wealth.common.model.dto.IdRequestDto bad = new com.wealth.common.model.dto.IdRequestDto();
+		bad.setId("x");
+		assertEquals(BaseError.INVALID_REQUEST, code(() -> controller.skipSubscription("Bearer t", bad)));
+	}
 }

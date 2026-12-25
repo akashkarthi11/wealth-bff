@@ -132,6 +132,7 @@ public final class WealthConstants {
 	public static final String BILLS_SUBSCRIPTION_STATUS = "/subscriptions/status";
 	public static final String BILLS_SUBSCRIPTION_PAYMENTS = "/subscriptions/payments";
 	public static final String BILLS_SUBSCRIPTION_LINK = "/subscriptions/link";
+	public static final String BILLS_SUBSCRIPTION_SKIP = "/subscriptions/skip";
 	public static final int BILL_NAME_MAX_LENGTH = 60;
 	public static final int BILL_WORD_MAX_LENGTH = 30;
 	public static final String ENV_GMAIL_JOBS_GET = "/jobs/gmail/get";
