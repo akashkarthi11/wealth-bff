@@ -2,6 +2,7 @@ package com.wealth.bff.controller;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertThrows;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 import static org.mockito.Mockito.mock;
 import static org.mockito.Mockito.verifyNoInteractions;
 import static org.mockito.Mockito.when;
@@ -10,6 +11,8 @@ import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.Test;
 import org.springframework.http.ResponseEntity;
 
+import com.fasterxml.jackson.databind.JsonNode;
+import com.fasterxml.jackson.databind.ObjectMapper;
 import com.wealth.bff.client.WealthFeignClient;
 import com.wealth.common.generic.ApiResponse;
 import com.wealth.common.generic.KarthiException;
@@ -99,6 +102,32 @@ class VideoIdeasControllerTest {
 		assertEquals(body, controller.add("Bearer t", idea).getBody());
 		assertEquals(body, controller.add("Bearer t", bare).getBody());
 		assertEquals(body, controller.decide("Bearer t", move).getBody());
+	}
+
+	// The BFF reads the BSS answer into the shared classes and writes it out again: a field they do not know would be lost on the way.
+	@Test
+	void theTrendTheBssSendsIsStillThereAfterTheBffReadsAndWritesIt() throws Exception {
+		ObjectMapper mapper = new ObjectMapper();
+		String fromBss = "{\"agentReady\":true,\"youtubeReady\":true,\"ideas\":[{\"title\":\"The last date for a late tax return\",\"trend\":{\"level\":\"high\",\"score\":5,"
+				+ "\"videoData\":true,\"stories\":38,\"storyDays\":2,\"topStories\":1,\"search\":\"itr deadline\",\"deadlineDays\":6,\"videos7\":12,\"views7\":420000,\"videos30\":30,"
+				+ "\"bigChannels30\":3,\"topVideoTitle\":\"A video\",\"topVideoChannel\":\"A channel\",\"topVideoUrl\":\"https://www.youtube.com/watch?v=abcdefghijk\",\"topVideoViews\":90000},"
+				+ "\"sources\":[{\"kind\":\"video\",\"title\":\"A video\",\"publisher\":\"A channel\",\"url\":\"https://www.youtube.com/watch?v=abcdefghijk\",\"date\":\"2026-12-23\",\"views\":90000}]},"
+				+ "{\"title\":\"An older idea\"}]}";
+		JsonNode out = mapper.readTree(mapper.writeValueAsString(mapper.readValue(fromBss, VideoIdeasDto.class)));
+
+		assertTrue(out.path("youtubeReady").asBoolean());
+		JsonNode trend = out.path("ideas").path(0).path("trend");
+		assertEquals("high", trend.path("level").asText());
+		assertEquals(5, trend.path("score").asInt());
+		assertTrue(trend.path("videoData").asBoolean());
+		assertEquals(38, trend.path("stories").asInt());
+		assertEquals("itr deadline", trend.path("search").asText());
+		assertEquals(6, trend.path("deadlineDays").asInt());
+		assertEquals(420000L, trend.path("views7").asLong());
+		assertEquals(3, trend.path("bigChannels30").asInt());
+		assertEquals("https://www.youtube.com/watch?v=abcdefghijk", trend.path("topVideoUrl").asText());
+		assertEquals(90000L, out.path("ideas").path(0).path("sources").path(0).path("views").asLong());
+		assertTrue(out.path("ideas").path(1).path("trend").isNull());
 	}
 
 	@Test
