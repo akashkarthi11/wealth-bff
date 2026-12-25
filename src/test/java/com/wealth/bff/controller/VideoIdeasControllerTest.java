@@ -1,0 +1,117 @@
+package com.wealth.bff.controller;
+
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertThrows;
+import static org.mockito.Mockito.mock;
+import static org.mockito.Mockito.verifyNoInteractions;
+import static org.mockito.Mockito.when;
+
+import org.junit.jupiter.api.AfterEach;
+import org.junit.jupiter.api.Test;
+import org.springframework.http.ResponseEntity;
+
+import com.wealth.bff.client.WealthFeignClient;
+import com.wealth.common.generic.ApiResponse;
+import com.wealth.common.generic.KarthiException;
+import com.wealth.common.model.dto.videoideas.VideoIdeaDecisionDto;
+import com.wealth.common.model.dto.videoideas.VideoIdeaDto;
+import com.wealth.common.model.dto.videoideas.VideoIdeasDto;
+import com.wealth.common.utils.generic.RequestHeaderUtil;
+
+class VideoIdeasControllerTest {
+
+	private static final String ID = "11111111-1111-1111-1111-111111111111";
+
+	@AfterEach
+	void tearDown() {
+		RequestHeaderUtil.clear();
+	}
+
+	private static VideoIdeaDecisionDto decision(String id, String what) {
+		VideoIdeaDecisionDto request = new VideoIdeaDecisionDto();
+		request.setId(id);
+		request.setDecision(what);
+		return request;
+	}
+
+	@Test
+	void viewAndGatherAreForwardedWithTheCallersTokenAndAddress() {
+		WealthFeignClient feign = mock(WealthFeignClient.class);
+		RequestHeaderUtil.setIp("203.0.113.5");
+		ApiResponse<VideoIdeasDto, Void> body = new ApiResponse<>();
+		when(feign.videoIdeasView("Bearer t", "203.0.113.5")).thenReturn(ResponseEntity.ok(body));
+		when(feign.videoIdeasGather("Bearer t", "203.0.113.5")).thenReturn(ResponseEntity.ok(body));
+
+		VideoIdeasController controller = new VideoIdeasController(feign);
+		assertEquals(body, controller.view("Bearer t").getBody());
+		assertEquals(body, controller.gather("Bearer t").getBody());
+	}
+
+	@Test
+	void aWellShapedDecisionIsForwarded() {
+		WealthFeignClient feign = mock(WealthFeignClient.class);
+		RequestHeaderUtil.setIp("203.0.113.5");
+		VideoIdeaDecisionDto request = decision(ID, "approve");
+		ApiResponse<VideoIdeasDto, Void> body = new ApiResponse<>();
+		when(feign.videoIdeasDecide("Bearer t", "203.0.113.5", request)).thenReturn(ResponseEntity.ok(body));
+
+		assertEquals(body, new VideoIdeasController(feign).decide("Bearer t", request).getBody());
+	}
+
+	@Test
+	void aBadlyShapedDecisionNeverReachesTheBss() {
+		WealthFeignClient feign = mock(WealthFeignClient.class);
+		VideoIdeasController controller = new VideoIdeasController(feign);
+		assertThrows(KarthiException.class, () -> controller.decide("Bearer t", null));
+		assertThrows(KarthiException.class, () -> controller.decide("Bearer t", decision("short", "approve")));
+		assertThrows(KarthiException.class, () -> controller.decide("Bearer t", decision(ID, null)));
+		assertThrows(KarthiException.class, () -> controller.decide("Bearer t", decision(ID, " ")));
+		assertThrows(KarthiException.class, () -> controller.decide("Bearer t", decision(ID, "x".repeat(11))));
+		VideoIdeaDecisionDto badDay = decision(ID, "plan");
+		badDay.setPlannedOn("31 Dec");
+		assertThrows(KarthiException.class, () -> controller.decide("Bearer t", badDay));
+		verifyNoInteractions(feign);
+	}
+
+	private static VideoIdeaDto own(String title, String angle, String format, String plannedOn) {
+		VideoIdeaDto request = new VideoIdeaDto();
+		request.setTitle(title);
+		request.setAngle(angle);
+		request.setFormat(format);
+		request.setPlannedOn(plannedOn);
+		return request;
+	}
+
+	@Test
+	void anOwnIdeaAndAMoveToAnotherDayAreForwarded() {
+		WealthFeignClient feign = mock(WealthFeignClient.class);
+		RequestHeaderUtil.setIp("203.0.113.5");
+		ApiResponse<VideoIdeasDto, Void> body = new ApiResponse<>();
+		VideoIdeaDto idea = own("x".repeat(100), "y".repeat(400), "short", "2026-12-31");
+		VideoIdeaDto bare = own("Only a title", null, null, null);
+		VideoIdeaDecisionDto move = decision(ID, "plan");
+		move.setPlannedOn("2026-12-31");
+		when(feign.videoIdeasAdd("Bearer t", "203.0.113.5", idea)).thenReturn(ResponseEntity.ok(body));
+		when(feign.videoIdeasAdd("Bearer t", "203.0.113.5", bare)).thenReturn(ResponseEntity.ok(body));
+		when(feign.videoIdeasDecide("Bearer t", "203.0.113.5", move)).thenReturn(ResponseEntity.ok(body));
+
+		VideoIdeasController controller = new VideoIdeasController(feign);
+		assertEquals(body, controller.add("Bearer t", idea).getBody());
+		assertEquals(body, controller.add("Bearer t", bare).getBody());
+		assertEquals(body, controller.decide("Bearer t", move).getBody());
+	}
+
+	@Test
+	void aBadlyShapedOwnIdeaNeverReachesTheBss() {
+		WealthFeignClient feign = mock(WealthFeignClient.class);
+		VideoIdeasController controller = new VideoIdeasController(feign);
+		assertThrows(KarthiException.class, () -> controller.add("Bearer t", null));
+		assertThrows(KarthiException.class, () -> controller.add("Bearer t", own(null, null, null, null)));
+		assertThrows(KarthiException.class, () -> controller.add("Bearer t", own(" ", null, null, null)));
+		assertThrows(KarthiException.class, () -> controller.add("Bearer t", own("x".repeat(101), null, null, null)));
+		assertThrows(KarthiException.class, () -> controller.add("Bearer t", own("Mine", "y".repeat(401), null, null)));
+		assertThrows(KarthiException.class, () -> controller.add("Bearer t", own("Mine", null, "x".repeat(11), null)));
+		assertThrows(KarthiException.class, () -> controller.add("Bearer t", own("Mine", null, null, "31 Dec")));
+		verifyNoInteractions(feign);
+	}
+}

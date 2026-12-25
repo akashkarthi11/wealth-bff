@@ -959,6 +959,27 @@ public interface WealthFeignClient {
 	ResponseEntity<ApiResponse<Integer, Void>> internalDiscover2RunDue(
 			@RequestHeader(value = WealthConstants.HEADER_SERVICE_KEY, required = false) String serviceKey);
 
+	@PostMapping(WealthConstants.BSS_VIDEO_IDEAS_BASE + WealthConstants.VIDEO_IDEAS_VIEW)
+	ResponseEntity<ApiResponse<com.wealth.common.model.dto.videoideas.VideoIdeasDto, Void>> videoIdeasView(@RequestHeader(WealthConstants.HEADER_AUTHORIZATION) String authorization,
+			@RequestHeader(value = WealthConstants.HEADER_FORWARDED_FOR, required = false) String ip);
+
+	@PostMapping(WealthConstants.BSS_VIDEO_IDEAS_BASE + WealthConstants.VIDEO_IDEAS_GATHER)
+	ResponseEntity<ApiResponse<com.wealth.common.model.dto.videoideas.VideoIdeasDto, Void>> videoIdeasGather(@RequestHeader(WealthConstants.HEADER_AUTHORIZATION) String authorization,
+			@RequestHeader(value = WealthConstants.HEADER_FORWARDED_FOR, required = false) String ip);
+
+	@PostMapping(WealthConstants.BSS_VIDEO_IDEAS_BASE + WealthConstants.VIDEO_IDEAS_DECIDE)
+	ResponseEntity<ApiResponse<com.wealth.common.model.dto.videoideas.VideoIdeasDto, Void>> videoIdeasDecide(@RequestHeader(WealthConstants.HEADER_AUTHORIZATION) String authorization,
+			@RequestHeader(value = WealthConstants.HEADER_FORWARDED_FOR, required = false) String ip, @RequestBody com.wealth.common.model.dto.videoideas.VideoIdeaDecisionDto request);
+
+	@PostMapping(WealthConstants.BSS_VIDEO_IDEAS_BASE + WealthConstants.VIDEO_IDEAS_ADD)
+	ResponseEntity<ApiResponse<com.wealth.common.model.dto.videoideas.VideoIdeasDto, Void>> videoIdeasAdd(@RequestHeader(WealthConstants.HEADER_AUTHORIZATION) String authorization,
+			@RequestHeader(value = WealthConstants.HEADER_FORWARDED_FOR, required = false) String ip, @RequestBody com.wealth.common.model.dto.videoideas.VideoIdeaDto request);
+
+	// Service to service: the BFF's once-a-minute tick for the daily Video ideas run (shared service key, no user token). Returns 1 when the run was started.
+	@PostMapping(WealthConstants.BSS_INTERNAL_VIDEO_IDEAS_BASE + WealthConstants.INTERNAL_VIDEO_IDEAS_RUN_DUE)
+	ResponseEntity<ApiResponse<Integer, Void>> internalVideoIdeasRunDue(
+			@RequestHeader(value = WealthConstants.HEADER_SERVICE_KEY, required = false) String serviceKey);
+
 	@PostMapping(WealthConstants.BSS_MENUS_BASE + WealthConstants.MENUS_LIST)
 	ResponseEntity<ApiResponse<List<NavMenuDto>, Void>> menusList(
 			@RequestHeader(WealthConstants.HEADER_AUTHORIZATION) String authorization,

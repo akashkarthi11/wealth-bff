@@ -195,6 +195,20 @@ public final class WealthConstants {
 	public static final String DISCOVER2_SETTINGS_RESET = "/settings/reset";
 	public static final String BSS_INTERNAL_DISCOVER2_BASE = "/wealth-service/api/v1/internal/discover2";
 	public static final String INTERNAL_DISCOVER2_RUN_DUE = "/run-due";
+	// Video ideas: topics for the owner's explainer videos, gathered by the AI agent. Admin only (the BSS checks the role).
+	public static final String VIDEO_IDEAS_BASE = API_BASE + "/video-ideas";
+	public static final String BSS_VIDEO_IDEAS_BASE = "/wealth-service/api/v1/video-ideas";
+	public static final String VIDEO_IDEAS_VIEW = "/view";
+	public static final String VIDEO_IDEAS_GATHER = "/gather";
+	public static final String VIDEO_IDEAS_DECIDE = "/decide";
+	public static final String VIDEO_IDEAS_ADD = "/add";
+	public static final String BSS_INTERNAL_VIDEO_IDEAS_BASE = "/wealth-service/api/v1/internal/video-ideas";
+	public static final String INTERNAL_VIDEO_IDEAS_RUN_DUE = "/run-due";
+	public static final int VIDEO_IDEAS_EDGE_ID_LENGTH = 36;
+	public static final int VIDEO_IDEAS_EDGE_DECISION_MAX = 10;
+	public static final int VIDEO_IDEAS_EDGE_DAY_LENGTH = 10;
+	public static final int VIDEO_IDEAS_EDGE_TITLE_MAX = 100;
+	public static final int VIDEO_IDEAS_EDGE_ANGLE_MAX = 400;
 	public static final int API_USAGE_DAYS_MAX = 30;
 	public static final String BSS_INTERNAL_USAGE_BASE = "/wealth-service/api/v1/internal/usage";
 	public static final String INTERNAL_USAGE_RECORD = "/record";
