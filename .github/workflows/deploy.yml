@@ -9,6 +9,7 @@
 # Re-run 2026-12-14: wealth-common now has linkedOn on the payment candidate.
 # Re-run 2026-12-14 (2): wealth-common now has youtubeId on the movie and the party.
 # Re-run 2026-12-21: wealth-common now has the trading signal on the Order Blocks board row.
+# Re-run 2026-12-25: wealth-common now has the cash of each broker on the investments.
 name: Deploy BFF to server 65
 
 on:
