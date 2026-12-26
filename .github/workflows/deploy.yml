@@ -12,6 +12,7 @@
 # Re-run 2026-12-25: wealth-common now has the cash of each broker on the investments.
 # Re-run 2026-12-26: wealth-common now has the publish time on the video idea.
 # Re-run 2026-12-26 (2): wealth-common now has the YouTube and blog reports on the video ideas.
+# Re-run 2026-12-26 (3): wealth-common now says on which day a video or post came out.
 name: Deploy BFF to server 65
 
 on:
