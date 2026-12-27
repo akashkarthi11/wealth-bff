@@ -206,6 +206,14 @@ public final class WealthConstants {
 	public static final String VIDEO_IDEAS_ADD = "/add";
 	// Which of the user's channels a Video ideas call is about; none sent = the first.
 	public static final String VIDEO_IDEAS_CHANNEL_PARAM = "channelId";
+	public static final String VIDEO_IDEAS_CHANNELS = "/channels";
+	public static final String VIDEO_IDEAS_CHANNEL_SAVE = "/channels/save";
+	public static final int VIDEO_CHANNEL_EDGE_TITLE_MAX = 80;
+	public static final int VIDEO_CHANNEL_EDGE_TEXT_MAX = 200;
+	public static final int VIDEO_CHANNEL_EDGE_WORDS_MAX = 24;
+	public static final int VIDEO_CHANNEL_EDGE_WORD_MAX = 60;
+	public static final int VIDEO_CHANNEL_EDGE_LIST_MAX = 7;
+	public static final int VIDEO_CHANNEL_EDGE_TIME_LENGTH = 5;
 	public static final String BSS_INTERNAL_VIDEO_IDEAS_BASE = "/wealth-service/api/v1/internal/video-ideas";
 	public static final String INTERNAL_VIDEO_IDEAS_RUN_DUE = "/run-due";
 	public static final int VIDEO_IDEAS_EDGE_ID_LENGTH = 36;

@@ -16,6 +16,8 @@ import com.fasterxml.jackson.databind.ObjectMapper;
 import com.wealth.bff.client.WealthFeignClient;
 import com.wealth.common.generic.ApiResponse;
 import com.wealth.common.generic.KarthiException;
+import com.wealth.common.model.dto.videoideas.VideoChannelDto;
+import com.wealth.common.model.dto.videoideas.VideoChannelsDto;
 import com.wealth.common.model.dto.videoideas.VideoIdeaDecisionDto;
 import com.wealth.common.model.dto.videoideas.VideoIdeaDto;
 import com.wealth.common.model.dto.videoideas.VideoIdeasDto;
@@ -46,8 +48,8 @@ class VideoIdeasControllerTest {
 		when(feign.videoIdeasGather("Bearer t", "203.0.113.5", null)).thenReturn(ResponseEntity.ok(body));
 
 		VideoIdeasController controller = new VideoIdeasController(feign);
-		assertEquals(body, controller.view("Bearer t", null).getBody());
-		assertEquals(body, controller.gather("Bearer t", " ").getBody());
+		assertEquals(body, controller.view("Bearer t", null, null).getBody());
+		assertEquals(body, controller.gather("Bearer t", " ", null).getBody());
 	}
 
 	@Test
@@ -59,14 +61,63 @@ class VideoIdeasControllerTest {
 		when(feign.videoIdeasGather("Bearer t", "203.0.113.5", ID)).thenReturn(ResponseEntity.ok(body));
 
 		VideoIdeasController controller = new VideoIdeasController(feign);
-		assertEquals(body, controller.view("Bearer t", ID).getBody());
-		assertEquals(body, controller.gather("Bearer t", ID).getBody());
-		assertThrows(KarthiException.class, () -> controller.view("Bearer t", "not-an-id"));
-		assertThrows(KarthiException.class, () -> controller.gather("Bearer t", ID + "x"));
+		assertEquals(body, controller.view("Bearer t", ID, null).getBody());
+		assertEquals(body, controller.gather("Bearer t", ID, null).getBody());
+		assertThrows(KarthiException.class, () -> controller.view("Bearer t", "not-an-id", null));
+		assertThrows(KarthiException.class, () -> controller.gather("Bearer t", ID + "x", null));
+		// The web app sends the channel in the body.
+		assertEquals(body, controller.view("Bearer t", null, channel(ID)).getBody());
+		assertThrows(KarthiException.class, () -> controller.gather("Bearer t", null, channel("short")));
 		VideoIdeaDto own = new VideoIdeaDto();
 		own.setTitle("My idea");
 		own.setChannelId("not-an-id");
 		assertThrows(KarthiException.class, () -> controller.add("Bearer t", own));
+	}
+
+	private static VideoChannelDto channel(String id) {
+		VideoChannelDto request = new VideoChannelDto();
+		request.setId(id);
+		request.setTitle("Tamil Kitchen");
+		request.setLongTime("17:00");
+		request.setShortTime("18:00");
+		return request;
+	}
+
+	@Test
+	void theChannelListAndAWellShapedSaveAreForwarded() {
+		WealthFeignClient feign = mock(WealthFeignClient.class);
+		RequestHeaderUtil.setIp("203.0.113.5");
+		ApiResponse<VideoChannelsDto, Void> body = new ApiResponse<>();
+		VideoChannelDto fresh = channel(null);
+		VideoChannelDto mine = channel(ID);
+		when(feign.videoChannels("Bearer t", "203.0.113.5")).thenReturn(ResponseEntity.ok(body));
+		when(feign.videoChannelSave("Bearer t", "203.0.113.5", fresh)).thenReturn(ResponseEntity.ok(body));
+		when(feign.videoChannelSave("Bearer t", "203.0.113.5", mine)).thenReturn(ResponseEntity.ok(body));
+		VideoIdeasController controller = new VideoIdeasController(feign);
+		assertEquals(body, controller.channels("Bearer t").getBody());
+		assertEquals(body, controller.saveChannel("Bearer t", fresh).getBody());
+		assertEquals(body, controller.saveChannel("Bearer t", mine).getBody());
+	}
+
+	@Test
+	void aBadlyShapedChannelNeverReachesTheBss() {
+		WealthFeignClient feign = mock(WealthFeignClient.class);
+		VideoIdeasController controller = new VideoIdeasController(feign);
+		VideoChannelDto noName = channel(null);
+		noName.setTitle(" ");
+		VideoChannelDto longName = channel(null);
+		longName.setTitle("x".repeat(81));
+		VideoChannelDto badId = channel("short");
+		VideoChannelDto noTime = channel(null);
+		noTime.setLongTime(null);
+		VideoChannelDto longWord = channel(null);
+		longWord.setSearchWords(java.util.List.of("x".repeat(61)));
+		VideoChannelDto longLine = channel(null);
+		longLine.setDescriptionLine("x".repeat(201));
+		for (VideoChannelDto bad : java.util.Arrays.asList(null, noName, longName, badId, noTime, longWord, longLine)) {
+			assertThrows(KarthiException.class, () -> controller.saveChannel("Bearer t", bad));
+		}
+		verifyNoInteractions(feign);
 	}
 
 	@Test
