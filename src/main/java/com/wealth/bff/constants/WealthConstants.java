@@ -204,6 +204,8 @@ public final class WealthConstants {
 	public static final String VIDEO_IDEAS_GATHER = "/gather";
 	public static final String VIDEO_IDEAS_DECIDE = "/decide";
 	public static final String VIDEO_IDEAS_ADD = "/add";
+	// Which of the user's channels a Video ideas call is about; none sent = the first.
+	public static final String VIDEO_IDEAS_CHANNEL_PARAM = "channelId";
 	public static final String BSS_INTERNAL_VIDEO_IDEAS_BASE = "/wealth-service/api/v1/internal/video-ideas";
 	public static final String INTERNAL_VIDEO_IDEAS_RUN_DUE = "/run-due";
 	public static final int VIDEO_IDEAS_EDGE_ID_LENGTH = 36;

@@ -42,12 +42,31 @@ class VideoIdeasControllerTest {
 		WealthFeignClient feign = mock(WealthFeignClient.class);
 		RequestHeaderUtil.setIp("203.0.113.5");
 		ApiResponse<VideoIdeasDto, Void> body = new ApiResponse<>();
-		when(feign.videoIdeasView("Bearer t", "203.0.113.5")).thenReturn(ResponseEntity.ok(body));
-		when(feign.videoIdeasGather("Bearer t", "203.0.113.5")).thenReturn(ResponseEntity.ok(body));
+		when(feign.videoIdeasView("Bearer t", "203.0.113.5", null)).thenReturn(ResponseEntity.ok(body));
+		when(feign.videoIdeasGather("Bearer t", "203.0.113.5", null)).thenReturn(ResponseEntity.ok(body));
 
 		VideoIdeasController controller = new VideoIdeasController(feign);
-		assertEquals(body, controller.view("Bearer t").getBody());
-		assertEquals(body, controller.gather("Bearer t").getBody());
+		assertEquals(body, controller.view("Bearer t", null).getBody());
+		assertEquals(body, controller.gather("Bearer t", " ").getBody());
+	}
+
+	@Test
+	void theChannelAskedForGoesOnAndAMisshapenOneIsRefused() {
+		WealthFeignClient feign = mock(WealthFeignClient.class);
+		RequestHeaderUtil.setIp("203.0.113.5");
+		ApiResponse<VideoIdeasDto, Void> body = new ApiResponse<>();
+		when(feign.videoIdeasView("Bearer t", "203.0.113.5", ID)).thenReturn(ResponseEntity.ok(body));
+		when(feign.videoIdeasGather("Bearer t", "203.0.113.5", ID)).thenReturn(ResponseEntity.ok(body));
+
+		VideoIdeasController controller = new VideoIdeasController(feign);
+		assertEquals(body, controller.view("Bearer t", ID).getBody());
+		assertEquals(body, controller.gather("Bearer t", ID).getBody());
+		assertThrows(KarthiException.class, () -> controller.view("Bearer t", "not-an-id"));
+		assertThrows(KarthiException.class, () -> controller.gather("Bearer t", ID + "x"));
+		VideoIdeaDto own = new VideoIdeaDto();
+		own.setTitle("My idea");
+		own.setChannelId("not-an-id");
+		assertThrows(KarthiException.class, () -> controller.add("Bearer t", own));
 	}
 
 	@Test

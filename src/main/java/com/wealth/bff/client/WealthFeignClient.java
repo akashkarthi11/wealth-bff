@@ -972,11 +972,13 @@ public interface WealthFeignClient {
 
 	@PostMapping(WealthConstants.BSS_VIDEO_IDEAS_BASE + WealthConstants.VIDEO_IDEAS_VIEW)
 	ResponseEntity<ApiResponse<com.wealth.common.model.dto.videoideas.VideoIdeasDto, Void>> videoIdeasView(@RequestHeader(WealthConstants.HEADER_AUTHORIZATION) String authorization,
-			@RequestHeader(value = WealthConstants.HEADER_FORWARDED_FOR, required = false) String ip);
+			@RequestHeader(value = WealthConstants.HEADER_FORWARDED_FOR, required = false) String ip,
+			@org.springframework.web.bind.annotation.RequestParam(value = WealthConstants.VIDEO_IDEAS_CHANNEL_PARAM, required = false) String channelId);
 
 	@PostMapping(WealthConstants.BSS_VIDEO_IDEAS_BASE + WealthConstants.VIDEO_IDEAS_GATHER)
 	ResponseEntity<ApiResponse<com.wealth.common.model.dto.videoideas.VideoIdeasDto, Void>> videoIdeasGather(@RequestHeader(WealthConstants.HEADER_AUTHORIZATION) String authorization,
-			@RequestHeader(value = WealthConstants.HEADER_FORWARDED_FOR, required = false) String ip);
+			@RequestHeader(value = WealthConstants.HEADER_FORWARDED_FOR, required = false) String ip,
+			@org.springframework.web.bind.annotation.RequestParam(value = WealthConstants.VIDEO_IDEAS_CHANNEL_PARAM, required = false) String channelId);
 
 	@PostMapping(WealthConstants.BSS_VIDEO_IDEAS_BASE + WealthConstants.VIDEO_IDEAS_DECIDE)
 	ResponseEntity<ApiResponse<com.wealth.common.model.dto.videoideas.VideoIdeasDto, Void>> videoIdeasDecide(@RequestHeader(WealthConstants.HEADER_AUTHORIZATION) String authorization,

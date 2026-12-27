@@ -27,15 +27,15 @@ public class VideoIdeasController extends WealthBaseController implements IfVide
 	}
 
 	@Override
-	public ResponseEntity<ApiResponse<VideoIdeasDto, Void>> view(String authorization) throws KarthiException {
+	public ResponseEntity<ApiResponse<VideoIdeasDto, Void>> view(String authorization, String channelId) throws KarthiException {
 		LOGGER.info("Entering video ideas view BFF");
-		return handleResponse(feignClient.videoIdeasView(authorization, RequestHeaderUtil.getIp()));
+		return handleResponse(feignClient.videoIdeasView(authorization, RequestHeaderUtil.getIp(), channel(channelId)));
 	}
 
 	@Override
-	public ResponseEntity<ApiResponse<VideoIdeasDto, Void>> gather(String authorization) throws KarthiException {
+	public ResponseEntity<ApiResponse<VideoIdeasDto, Void>> gather(String authorization, String channelId) throws KarthiException {
 		LOGGER.info("Entering video ideas gather BFF");
-		return handleResponse(feignClient.videoIdeasGather(authorization, RequestHeaderUtil.getIp()));
+		return handleResponse(feignClient.videoIdeasGather(authorization, RequestHeaderUtil.getIp(), channel(channelId)));
 	}
 
 	// Edge check only: the shape. The BSS checks the idea and the decision.
@@ -55,10 +55,22 @@ public class VideoIdeasController extends WealthBaseController implements IfVide
 		LOGGER.info("Entering video ideas add BFF");
 		if (request == null || request.getTitle() == null || request.getTitle().isBlank() || request.getTitle().length() > WealthConstants.VIDEO_IDEAS_EDGE_TITLE_MAX
 				|| (request.getAngle() != null && request.getAngle().length() > WealthConstants.VIDEO_IDEAS_EDGE_ANGLE_MAX)
-				|| (request.getFormat() != null && request.getFormat().length() > WealthConstants.VIDEO_IDEAS_EDGE_DECISION_MAX) || !dayShaped(request.getPlannedOn())) {
+				|| (request.getFormat() != null && request.getFormat().length() > WealthConstants.VIDEO_IDEAS_EDGE_DECISION_MAX) || !dayShaped(request.getPlannedOn()) || !channelShaped(request.getChannelId())) {
 			throw new KarthiException(BaseError.INVALID_REQUEST);
 		}
 		return handleResponse(feignClient.videoIdeasAdd(authorization, RequestHeaderUtil.getIp(), request));
+	}
+
+	// Edge check only: no channel (sent on as none), or a text as long as an id. The BSS checks that the channel is the caller's.
+	private static String channel(String channelId) {
+		if (!channelShaped(channelId)) {
+			throw new KarthiException(BaseError.INVALID_REQUEST);
+		}
+		return channelId == null || channelId.isBlank() ? null : channelId;
+	}
+
+	private static boolean channelShaped(String channelId) {
+		return channelId == null || channelId.isBlank() || channelId.length() == WealthConstants.VIDEO_IDEAS_EDGE_ID_LENGTH;
 	}
 
 	// No day, or a text as long as yyyy-MM-dd.
