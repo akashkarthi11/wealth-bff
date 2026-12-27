@@ -1213,6 +1213,12 @@ public interface WealthFeignClient {
 			@RequestBody com.wealth.common.model.dto.people.ShareUpdateRequestDto request);
 
 	// Public: no token. Only the caller's address is passed on, for the BSS rate limit.
+	@PostMapping(WealthConstants.BSS_OPEN_BASE + WealthConstants.OPEN_MENU)
+	ResponseEntity<ApiResponse<List<com.wealth.common.model.dto.open.OpenMenuDto>, Void>> openMenu(@RequestHeader(value = WealthConstants.HEADER_FORWARDED_FOR, required = false) String ip);
+
+	@PostMapping(WealthConstants.BSS_OPEN_BASE + WealthConstants.OPEN_BANK_RATES)
+	ResponseEntity<ApiResponse<List<com.wealth.common.model.dto.open.OpenBankRateDto>, Void>> openBankRates(@RequestHeader(value = WealthConstants.HEADER_FORWARDED_FOR, required = false) String ip);
+
 	@PostMapping(WealthConstants.BSS_LEND_VIEW_BASE + WealthConstants.LEND_VIEW_VIEW)
 	ResponseEntity<ApiResponse<com.wealth.common.model.dto.people.LendViewDto, Void>> lendView(
 			@RequestHeader(value = WealthConstants.HEADER_FORWARDED_FOR, required = false) String ip,

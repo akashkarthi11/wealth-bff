@@ -379,6 +379,11 @@ public final class WealthConstants {
 	public static final String LEND_VIEW_PAID = "/paid";
 	public static final String LEND_VIEW_REMARK = "/remark";
 	public static final int PEOPLE_DECISION_MAX_LENGTH = 8;
+	// public: the menus of the blog role and their pages (the BSS keeps the list of menus that may be public)
+	public static final String OPEN_BASE = API_BASE + "/open";
+	public static final String BSS_OPEN_BASE = "/wealth-service/api/v1/open";
+	public static final String OPEN_MENU = "/menu";
+	public static final String OPEN_BANK_RATES = "/bank-rates";
 	public static final String LEND_VIEW_BASE = API_BASE + "/lend-view";
 	public static final String BSS_LEND_VIEW_BASE = "/wealth-service/api/v1/lend-view";
 	public static final String LEND_VIEW_VIEW = "/view";
