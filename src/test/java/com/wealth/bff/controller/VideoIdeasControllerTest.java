@@ -18,6 +18,7 @@ import com.wealth.common.generic.ApiResponse;
 import com.wealth.common.generic.KarthiException;
 import com.wealth.common.model.dto.videoideas.AiKeyDto;
 import com.wealth.common.model.dto.videoideas.AiKeysDto;
+import com.wealth.common.model.dto.videoideas.VideoChannelConnectDto;
 import com.wealth.common.model.dto.videoideas.VideoChannelDto;
 import com.wealth.common.model.dto.videoideas.VideoChannelsDto;
 import com.wealth.common.model.dto.videoideas.VideoGuideDto;
@@ -101,6 +102,48 @@ class VideoIdeasControllerTest {
 		assertEquals(body, controller.channels("Bearer t").getBody());
 		assertEquals(body, controller.saveChannel("Bearer t", fresh).getBody());
 		assertEquals(body, controller.saveChannel("Bearer t", mine).getBody());
+	}
+
+	@Test
+	void aConnectStartNeedsOneChannelAndAReturnAddress() {
+		WealthFeignClient feign = mock(WealthFeignClient.class);
+		RequestHeaderUtil.setIp("203.0.113.5");
+		ApiResponse<VideoChannelConnectDto, Void> page = new ApiResponse<>();
+		VideoChannelConnectDto mine = connect(ID, "https://app.example/my-connections/gmail/callback", null, null);
+		when(feign.videoChannelYoutubeConnectUrl("Bearer t", "203.0.113.5", mine)).thenReturn(ResponseEntity.ok(page));
+		VideoIdeasController controller = new VideoIdeasController(feign);
+		assertEquals(page, controller.channelYoutubeConnectUrl("Bearer t", mine).getBody());
+		for (VideoChannelConnectDto bad : java.util.Arrays.asList(null, connect(null, "https://app.example/x", null, null), connect("short", "https://app.example/x", null, null), connect(ID, null, null, null),
+				connect(ID, " ", null, null), connect(ID, "https://app.example/" + "x".repeat(300), null, null))) {
+			assertThrows(KarthiException.class, () -> controller.channelYoutubeConnectUrl("Bearer t", bad));
+		}
+		org.mockito.Mockito.verify(feign, org.mockito.Mockito.times(1)).videoChannelYoutubeConnectUrl(org.mockito.ArgumentMatchers.any(), org.mockito.ArgumentMatchers.any(), org.mockito.ArgumentMatchers.any());
+	}
+
+	@Test
+	void aConnectFinishNeedsTheCodeTheStateAndTheReturnAddress() {
+		WealthFeignClient feign = mock(WealthFeignClient.class);
+		RequestHeaderUtil.setIp("203.0.113.5");
+		ApiResponse<VideoChannelsDto, Void> done = new ApiResponse<>();
+		String address = "https://app.example/my-connections/gmail/callback";
+		VideoChannelConnectDto back = connect(null, address, "made-up-code", "yt.made-up-state");
+		when(feign.videoChannelYoutubeConnectFinish("Bearer t", "203.0.113.5", back)).thenReturn(ResponseEntity.ok(done));
+		VideoIdeasController controller = new VideoIdeasController(feign);
+		assertEquals(done, controller.channelYoutubeConnectFinish("Bearer t", back).getBody());
+		for (VideoChannelConnectDto bad : java.util.Arrays.asList(null, connect(null, address, null, "yt.s"), connect(null, address, " ", "yt.s"), connect(null, address, "c", null), connect(null, address, "c", ""),
+				connect(null, null, "c", "yt.s"), connect(null, address, "c".repeat(2001), "yt.s"), connect(null, address, "c", "s".repeat(2001)))) {
+			assertThrows(KarthiException.class, () -> controller.channelYoutubeConnectFinish("Bearer t", bad));
+		}
+		org.mockito.Mockito.verify(feign, org.mockito.Mockito.times(1)).videoChannelYoutubeConnectFinish(org.mockito.ArgumentMatchers.any(), org.mockito.ArgumentMatchers.any(), org.mockito.ArgumentMatchers.any());
+	}
+
+	private static VideoChannelConnectDto connect(String id, String redirectUri, String code, String state) {
+		VideoChannelConnectDto request = new VideoChannelConnectDto();
+		request.setId(id);
+		request.setRedirectUri(redirectUri);
+		request.setCode(code);
+		request.setState(state);
+		return request;
 	}
 
 	@Test

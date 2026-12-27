@@ -211,6 +211,10 @@ public final class WealthConstants {
 	// The channel's kept YouTube sign-in: ask Google whether it still works, or forget it.
 	public static final String VIDEO_IDEAS_CHANNEL_YOUTUBE_CHECK = "/channels/youtube/check";
 	public static final String VIDEO_IDEAS_CHANNEL_YOUTUBE_FORGET = "/channels/youtube/forget";
+	public static final String VIDEO_IDEAS_CHANNEL_YOUTUBE_CONNECT_URL = "/channels/youtube/connect-url";
+	public static final String VIDEO_IDEAS_CHANNEL_YOUTUBE_CONNECT_FINISH = "/channels/youtube/connect-finish";
+	public static final int VIDEO_IDEAS_EDGE_REDIRECT_MAX = 300;
+	public static final int VIDEO_IDEAS_EDGE_CODE_MAX = 2000;
 	// AI keys (one per AI tool) and the guides an AI reads for a channel. Admin only (the BSS checks the role).
 	public static final String VIDEO_IDEAS_AI_KEYS = "/ai-keys";
 	public static final String VIDEO_IDEAS_AI_KEY_CREATE = "/ai-keys/create";

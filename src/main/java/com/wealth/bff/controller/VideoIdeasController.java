@@ -14,6 +14,7 @@ import com.wealth.common.generic.KarthiException;
 import com.wealth.common.logger.KarthiLogger;
 import com.wealth.common.model.dto.videoideas.AiKeyDto;
 import com.wealth.common.model.dto.videoideas.AiKeysDto;
+import com.wealth.common.model.dto.videoideas.VideoChannelConnectDto;
 import com.wealth.common.model.dto.videoideas.VideoChannelDto;
 import com.wealth.common.model.dto.videoideas.VideoChannelsDto;
 import com.wealth.common.model.dto.videoideas.VideoGuideDto;
@@ -105,6 +106,27 @@ public class VideoIdeasController extends WealthBaseController implements IfVide
 		return handleResponse(feignClient.videoChannelYoutubeForget(authorization, RequestHeaderUtil.getIp(), named(request)));
 	}
 
+	// Edge check only: an id of the right length and a return address of a sane length. The BSS checks the channel and the address itself.
+	@Override
+	public ResponseEntity<ApiResponse<VideoChannelConnectDto, Void>> channelYoutubeConnectUrl(String authorization, VideoChannelConnectDto request) throws KarthiException {
+		LOGGER.info("Entering video channel YouTube connect start BFF");
+		if (request == null || request.getId() == null || request.getId().length() != WealthConstants.VIDEO_IDEAS_EDGE_ID_LENGTH || !sized(request.getRedirectUri(), WealthConstants.VIDEO_IDEAS_EDGE_REDIRECT_MAX)) {
+			throw new KarthiException(BaseError.INVALID_REQUEST);
+		}
+		return handleResponse(feignClient.videoChannelYoutubeConnectUrl(authorization, RequestHeaderUtil.getIp(), request));
+	}
+
+	// Edge check only: the code and the state are there and not oversized. Neither is logged.
+	@Override
+	public ResponseEntity<ApiResponse<VideoChannelsDto, Void>> channelYoutubeConnectFinish(String authorization, VideoChannelConnectDto request) throws KarthiException {
+		LOGGER.info("Entering video channel YouTube connect finish BFF");
+		if (request == null || !sized(request.getCode(), WealthConstants.VIDEO_IDEAS_EDGE_CODE_MAX) || !sized(request.getState(), WealthConstants.VIDEO_IDEAS_EDGE_CODE_MAX)
+				|| !sized(request.getRedirectUri(), WealthConstants.VIDEO_IDEAS_EDGE_REDIRECT_MAX)) {
+			throw new KarthiException(BaseError.INVALID_REQUEST);
+		}
+		return handleResponse(feignClient.videoChannelYoutubeConnectFinish(authorization, RequestHeaderUtil.getIp(), request));
+	}
+
 	@Override
 	public ResponseEntity<ApiResponse<AiKeysDto, Void>> aiKeys(String authorization) throws KarthiException {
 		LOGGER.info("Entering video AI keys list BFF");
@@ -186,6 +208,11 @@ public class VideoIdeasController extends WealthBaseController implements IfVide
 			throw new KarthiException(BaseError.INVALID_REQUEST);
 		}
 		return request;
+	}
+
+	// A text that is there and not longer than max.
+	private static boolean sized(String text, int max) {
+		return text != null && !text.isBlank() && text.length() <= max;
 	}
 
 	private static boolean longer(String text, int max) {

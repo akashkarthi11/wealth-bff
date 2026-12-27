@@ -12,6 +12,7 @@ import com.wealth.common.generic.ApiResponse;
 import com.wealth.common.generic.KarthiException;
 import com.wealth.common.model.dto.videoideas.AiKeyDto;
 import com.wealth.common.model.dto.videoideas.AiKeysDto;
+import com.wealth.common.model.dto.videoideas.VideoChannelConnectDto;
 import com.wealth.common.model.dto.videoideas.VideoChannelDto;
 import com.wealth.common.model.dto.videoideas.VideoChannelsDto;
 import com.wealth.common.model.dto.videoideas.VideoGuideDto;
@@ -51,6 +52,14 @@ public interface IfVideoIdeasContract {
 
 	@PostMapping(WealthConstants.VIDEO_IDEAS_CHANNEL_YOUTUBE_FORGET)
 	ResponseEntity<ApiResponse<VideoChannelsDto, Void>> forgetChannelYoutube(@RequestHeader(WealthConstants.HEADER_AUTHORIZATION) String authorization, @RequestBody VideoChannelDto request) throws KarthiException;
+
+	// Connect with Google for one channel: id and redirectUri in, Google's page out.
+	@PostMapping(WealthConstants.VIDEO_IDEAS_CHANNEL_YOUTUBE_CONNECT_URL)
+	ResponseEntity<ApiResponse<VideoChannelConnectDto, Void>> channelYoutubeConnectUrl(@RequestHeader(WealthConstants.HEADER_AUTHORIZATION) String authorization, @RequestBody VideoChannelConnectDto request) throws KarthiException;
+
+	// What Google sent back: code, state and the same redirectUri.
+	@PostMapping(WealthConstants.VIDEO_IDEAS_CHANNEL_YOUTUBE_CONNECT_FINISH)
+	ResponseEntity<ApiResponse<VideoChannelsDto, Void>> channelYoutubeConnectFinish(@RequestHeader(WealthConstants.HEADER_AUTHORIZATION) String authorization, @RequestBody VideoChannelConnectDto request) throws KarthiException;
 
 	// The AI keys of the caller. The key itself comes back once, in the answer to a create.
 	@PostMapping(WealthConstants.VIDEO_IDEAS_AI_KEYS)
