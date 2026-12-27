@@ -110,4 +110,22 @@ class CustomerUserControllerTest {
 		change.setNewPassword("p".repeat(201));
 		org.junit.jupiter.api.Assertions.assertThrows(com.wealth.common.generic.KarthiException.class, () -> controller.changePassword("Bearer t", change));
 	}
+
+	@Test
+	void deletingYourOwnAccountNeedsAnEmailAndAPasswordAtTheEdgeThenGoesOnWithTheToken() {
+		when(feign.deleteOwnAccount(any(), any(), any())).thenReturn(org.springframework.http.ResponseEntity.ok(new com.wealth.common.generic.ApiResponse<>()));
+		com.wealth.common.model.dto.customer.AccountDeleteRequestDto delete = new com.wealth.common.model.dto.customer.AccountDeleteRequestDto();
+		delete.setEmail("b@example.com");
+		delete.setCurrentPassword("current-password-1");
+		controller.deleteOwnAccount("Bearer t", delete);
+		org.mockito.Mockito.verify(feign).deleteOwnAccount("Bearer t", "203.0.113.5", delete);
+
+		delete.setCurrentPassword("");
+		org.junit.jupiter.api.Assertions.assertThrows(com.wealth.common.generic.KarthiException.class, () -> controller.deleteOwnAccount("Bearer t", delete));
+		delete.setCurrentPassword("current-password-1");
+		delete.setEmail("not an email");
+		org.junit.jupiter.api.Assertions.assertThrows(com.wealth.common.generic.KarthiException.class, () -> controller.deleteOwnAccount("Bearer t", delete));
+		org.junit.jupiter.api.Assertions.assertThrows(com.wealth.common.generic.KarthiException.class, () -> controller.deleteOwnAccount("Bearer t", null));
+		org.mockito.Mockito.verify(feign, org.mockito.Mockito.times(1)).deleteOwnAccount(any(), any(), any());
+	}
 }

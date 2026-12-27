@@ -9,6 +9,7 @@ import com.wealth.bff.validator.CustomerUserValidator;
 import com.wealth.common.generic.ApiResponse;
 import com.wealth.common.generic.KarthiException;
 import com.wealth.common.logger.KarthiLogger;
+import com.wealth.common.model.dto.customer.AccountDeleteRequestDto;
 import com.wealth.common.model.dto.customer.LoginRequestDto;
 import com.wealth.common.model.dto.customer.LoginResponseDto;
 import com.wealth.common.model.dto.customer.PasswordChangeRequestDto;
@@ -68,6 +69,13 @@ public class CustomerUserController extends WealthBaseController implements IfCu
 		LOGGER.info("Entering changePassword BFF");
 		CustomerUserValidator.validatePasswordChange(request);
 		return handleResponse(feignClient.changePassword(authorization, RequestHeaderUtil.getIp(), request));
+	}
+
+	@Override
+	public ResponseEntity<ApiResponse<Boolean, Void>> deleteOwnAccount(String authorization, AccountDeleteRequestDto request) throws KarthiException {
+		LOGGER.info("Entering deleteOwnAccount BFF");
+		CustomerUserValidator.validateAccountDelete(request);
+		return handleResponse(feignClient.deleteOwnAccount(authorization, RequestHeaderUtil.getIp(), request));
 	}
 
 	@Override

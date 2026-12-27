@@ -9,6 +9,7 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import com.wealth.bff.constants.WealthConstants;
 import com.wealth.common.generic.ApiResponse;
 import com.wealth.common.generic.KarthiException;
+import com.wealth.common.model.dto.customer.AccountDeleteRequestDto;
 import com.wealth.common.model.dto.customer.LoginRequestDto;
 import com.wealth.common.model.dto.customer.LoginResponseDto;
 import com.wealth.common.model.dto.customer.PasswordChangeRequestDto;
@@ -49,6 +50,12 @@ public interface IfCustomerUserContract {
 	ResponseEntity<ApiResponse<Boolean, Void>> changePassword(
 			@RequestHeader(WealthConstants.HEADER_AUTHORIZATION) String authorization,
 			@RequestBody PasswordChangeRequestDto request) throws KarthiException;
+
+	// The signed-in user deletes their own account; the BSS checks the password and the typed email and decides who is refused.
+	@PostMapping(WealthConstants.ACCOUNT_DELETE)
+	ResponseEntity<ApiResponse<Boolean, Void>> deleteOwnAccount(
+			@RequestHeader(WealthConstants.HEADER_AUTHORIZATION) String authorization,
+			@RequestBody AccountDeleteRequestDto request) throws KarthiException;
 
 	// Admin only, decided in the BSS.
 	@PostMapping(WealthConstants.PASSWORD_RESET)

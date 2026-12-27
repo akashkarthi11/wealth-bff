@@ -116,6 +116,7 @@ import com.wealth.common.model.dto.admin.RecordsRequestDto;
 import com.wealth.common.model.dto.admin.RoleMenusDto;
 import com.wealth.common.model.dto.admin.RolesOverviewDto;
 import com.wealth.common.model.dto.admin.SnapshotDto;
+import com.wealth.common.model.dto.customer.AccountDeleteRequestDto;
 import com.wealth.common.model.dto.customer.LoginRequestDto;
 import com.wealth.common.model.dto.customer.LoginResponseDto;
 import com.wealth.common.model.dto.customer.PasswordChangeRequestDto;
@@ -162,6 +163,12 @@ public interface WealthFeignClient {
 			@RequestHeader(WealthConstants.HEADER_AUTHORIZATION) String authorization,
 			@RequestHeader(value = WealthConstants.HEADER_FORWARDED_FOR, required = false) String ip,
 			@RequestBody PasswordChangeRequestDto request);
+
+	@PostMapping(WealthConstants.BSS_USERS_BASE + WealthConstants.ACCOUNT_DELETE)
+	ResponseEntity<ApiResponse<Boolean, Void>> deleteOwnAccount(
+			@RequestHeader(WealthConstants.HEADER_AUTHORIZATION) String authorization,
+			@RequestHeader(value = WealthConstants.HEADER_FORWARDED_FOR, required = false) String ip,
+			@RequestBody AccountDeleteRequestDto request);
 
 	@PostMapping(WealthConstants.BSS_USERS_BASE + WealthConstants.PASSWORD_RESET)
 	ResponseEntity<ApiResponse<Boolean, Void>> resetPassword(

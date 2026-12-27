@@ -5,6 +5,7 @@ import java.util.regex.Pattern;
 import com.wealth.bff.constants.WealthConstants;
 import com.wealth.common.generic.BaseError;
 import com.wealth.common.generic.KarthiException;
+import com.wealth.common.model.dto.customer.AccountDeleteRequestDto;
 import com.wealth.common.model.dto.customer.LoginRequestDto;
 import com.wealth.common.model.dto.customer.PasswordChangeRequestDto;
 import com.wealth.common.model.dto.customer.ProfileSaveRequestDto;
@@ -50,6 +51,12 @@ public final class CustomerUserValidator {
 		requireBody(request);
 		validatePassword(request.getCurrentPassword());
 		validatePassword(request.getNewPassword());
+	}
+
+	public static void validateAccountDelete(AccountDeleteRequestDto request) {
+		requireBody(request);
+		validateEmail(request.getEmail());
+		validatePassword(request.getCurrentPassword());
 	}
 
 	private static boolean fine(String value, int max) {

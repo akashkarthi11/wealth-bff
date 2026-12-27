@@ -25,6 +25,7 @@ public final class WealthConstants {
 	public static final String PASSWORD_RESET = "/password/reset";
 	public static final String PROFILE_SAVE = "/profile/save";
 	public static final String PASSWORD_CHANGE = "/password/change";
+	public static final String ACCOUNT_DELETE = "/account/delete";
 	public static final int PROFILE_NAME_EDGE_MAX = 60;
 	public static final int PROFILE_MOBILE_EDGE_MAX = 20;
 	public static final int PROFILE_CODE_EDGE_MAX = 40;
