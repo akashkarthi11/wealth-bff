@@ -992,6 +992,14 @@ public interface WealthFeignClient {
 	ResponseEntity<ApiResponse<com.wealth.common.model.dto.videoideas.VideoChannelsDto, Void>> videoChannelSave(@RequestHeader(WealthConstants.HEADER_AUTHORIZATION) String authorization,
 			@RequestHeader(value = WealthConstants.HEADER_FORWARDED_FOR, required = false) String ip, @RequestBody com.wealth.common.model.dto.videoideas.VideoChannelDto request);
 
+	@PostMapping(WealthConstants.BSS_VIDEO_IDEAS_BASE + WealthConstants.VIDEO_IDEAS_CHANNEL_YOUTUBE_CHECK)
+	ResponseEntity<ApiResponse<com.wealth.common.model.dto.videoideas.VideoChannelsDto, Void>> videoChannelYoutubeCheck(@RequestHeader(WealthConstants.HEADER_AUTHORIZATION) String authorization,
+			@RequestHeader(value = WealthConstants.HEADER_FORWARDED_FOR, required = false) String ip, @RequestBody com.wealth.common.model.dto.videoideas.VideoChannelDto request);
+
+	@PostMapping(WealthConstants.BSS_VIDEO_IDEAS_BASE + WealthConstants.VIDEO_IDEAS_CHANNEL_YOUTUBE_FORGET)
+	ResponseEntity<ApiResponse<com.wealth.common.model.dto.videoideas.VideoChannelsDto, Void>> videoChannelYoutubeForget(@RequestHeader(WealthConstants.HEADER_AUTHORIZATION) String authorization,
+			@RequestHeader(value = WealthConstants.HEADER_FORWARDED_FOR, required = false) String ip, @RequestBody com.wealth.common.model.dto.videoideas.VideoChannelDto request);
+
 	@PostMapping(WealthConstants.BSS_VIDEO_IDEAS_BASE + WealthConstants.VIDEO_IDEAS_ADD)
 	ResponseEntity<ApiResponse<com.wealth.common.model.dto.videoideas.VideoIdeasDto, Void>> videoIdeasAdd(@RequestHeader(WealthConstants.HEADER_AUTHORIZATION) String authorization,
 			@RequestHeader(value = WealthConstants.HEADER_FORWARDED_FOR, required = false) String ip, @RequestBody com.wealth.common.model.dto.videoideas.VideoIdeaDto request);

@@ -84,6 +84,27 @@ public class VideoIdeasController extends WealthBaseController implements IfVide
 		return handleResponse(feignClient.videoChannelSave(authorization, RequestHeaderUtil.getIp(), request));
 	}
 
+	// Edge check only: an id of the right length. The BSS checks that the channel is the caller's.
+	@Override
+	public ResponseEntity<ApiResponse<VideoChannelsDto, Void>> checkChannelYoutube(String authorization, VideoChannelDto request) throws KarthiException {
+		LOGGER.info("Entering video channel YouTube sign-in check BFF");
+		return handleResponse(feignClient.videoChannelYoutubeCheck(authorization, RequestHeaderUtil.getIp(), named(request)));
+	}
+
+	@Override
+	public ResponseEntity<ApiResponse<VideoChannelsDto, Void>> forgetChannelYoutube(String authorization, VideoChannelDto request) throws KarthiException {
+		LOGGER.info("Entering video channel YouTube sign-in forget BFF");
+		return handleResponse(feignClient.videoChannelYoutubeForget(authorization, RequestHeaderUtil.getIp(), named(request)));
+	}
+
+	// The request when it names one channel; anything else is refused.
+	private static VideoChannelDto named(VideoChannelDto request) {
+		if (request == null || request.getId() == null || request.getId().length() != WealthConstants.VIDEO_IDEAS_EDGE_ID_LENGTH) {
+			throw new KarthiException(BaseError.INVALID_REQUEST);
+		}
+		return request;
+	}
+
 	private static boolean longer(String text, int max) {
 		return text != null && text.length() > max;
 	}

@@ -100,6 +100,30 @@ class VideoIdeasControllerTest {
 	}
 
 	@Test
+	void aSigninCheckAndForgetNeedOneChannel() {
+		WealthFeignClient feign = mock(WealthFeignClient.class);
+		RequestHeaderUtil.setIp("203.0.113.5");
+		ApiResponse<VideoChannelsDto, Void> checked = new ApiResponse<>();
+		ApiResponse<VideoChannelsDto, Void> forgotten = new ApiResponse<>();
+		VideoChannelDto mine = new VideoChannelDto();
+		mine.setId(ID);
+		when(feign.videoChannelYoutubeCheck("Bearer t", "203.0.113.5", mine)).thenReturn(ResponseEntity.ok(checked));
+		when(feign.videoChannelYoutubeForget("Bearer t", "203.0.113.5", mine)).thenReturn(ResponseEntity.ok(forgotten));
+		VideoIdeasController controller = new VideoIdeasController(feign);
+		assertEquals(checked, controller.checkChannelYoutube("Bearer t", mine).getBody());
+		assertEquals(forgotten, controller.forgetChannelYoutube("Bearer t", mine).getBody());
+		VideoChannelDto none = new VideoChannelDto();
+		VideoChannelDto badId = new VideoChannelDto();
+		badId.setId("short");
+		for (VideoChannelDto bad : java.util.Arrays.asList(null, none, badId)) {
+			assertThrows(KarthiException.class, () -> controller.checkChannelYoutube("Bearer t", bad));
+			assertThrows(KarthiException.class, () -> controller.forgetChannelYoutube("Bearer t", bad));
+		}
+		org.mockito.Mockito.verify(feign, org.mockito.Mockito.times(1)).videoChannelYoutubeCheck(org.mockito.ArgumentMatchers.any(), org.mockito.ArgumentMatchers.any(), org.mockito.ArgumentMatchers.any());
+		org.mockito.Mockito.verify(feign, org.mockito.Mockito.times(1)).videoChannelYoutubeForget(org.mockito.ArgumentMatchers.any(), org.mockito.ArgumentMatchers.any(), org.mockito.ArgumentMatchers.any());
+	}
+
+	@Test
 	void aBadlyShapedChannelNeverReachesTheBss() {
 		WealthFeignClient feign = mock(WealthFeignClient.class);
 		VideoIdeasController controller = new VideoIdeasController(feign);

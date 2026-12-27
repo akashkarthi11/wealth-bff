@@ -208,6 +208,9 @@ public final class WealthConstants {
 	public static final String VIDEO_IDEAS_CHANNEL_PARAM = "channelId";
 	public static final String VIDEO_IDEAS_CHANNELS = "/channels";
 	public static final String VIDEO_IDEAS_CHANNEL_SAVE = "/channels/save";
+	// The channel's kept YouTube sign-in: ask Google whether it still works, or forget it.
+	public static final String VIDEO_IDEAS_CHANNEL_YOUTUBE_CHECK = "/channels/youtube/check";
+	public static final String VIDEO_IDEAS_CHANNEL_YOUTUBE_FORGET = "/channels/youtube/forget";
 	public static final int VIDEO_CHANNEL_EDGE_TITLE_MAX = 80;
 	public static final int VIDEO_CHANNEL_EDGE_TEXT_MAX = 200;
 	public static final int VIDEO_CHANNEL_EDGE_WORDS_MAX = 24;
