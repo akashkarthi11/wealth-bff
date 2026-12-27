@@ -1000,6 +1000,40 @@ public interface WealthFeignClient {
 	ResponseEntity<ApiResponse<com.wealth.common.model.dto.videoideas.VideoChannelsDto, Void>> videoChannelYoutubeForget(@RequestHeader(WealthConstants.HEADER_AUTHORIZATION) String authorization,
 			@RequestHeader(value = WealthConstants.HEADER_FORWARDED_FOR, required = false) String ip, @RequestBody com.wealth.common.model.dto.videoideas.VideoChannelDto request);
 
+	@PostMapping(WealthConstants.BSS_VIDEO_IDEAS_BASE + WealthConstants.VIDEO_IDEAS_AI_KEYS)
+	ResponseEntity<ApiResponse<com.wealth.common.model.dto.videoideas.AiKeysDto, Void>> videoAiKeys(@RequestHeader(WealthConstants.HEADER_AUTHORIZATION) String authorization,
+			@RequestHeader(value = WealthConstants.HEADER_FORWARDED_FOR, required = false) String ip);
+
+	@PostMapping(WealthConstants.BSS_VIDEO_IDEAS_BASE + WealthConstants.VIDEO_IDEAS_AI_KEY_CREATE)
+	ResponseEntity<ApiResponse<com.wealth.common.model.dto.videoideas.AiKeysDto, Void>> videoAiKeyCreate(@RequestHeader(WealthConstants.HEADER_AUTHORIZATION) String authorization,
+			@RequestHeader(value = WealthConstants.HEADER_FORWARDED_FOR, required = false) String ip, @RequestBody com.wealth.common.model.dto.videoideas.AiKeyDto request);
+
+	@PostMapping(WealthConstants.BSS_VIDEO_IDEAS_BASE + WealthConstants.VIDEO_IDEAS_AI_KEY_REVOKE)
+	ResponseEntity<ApiResponse<com.wealth.common.model.dto.videoideas.AiKeysDto, Void>> videoAiKeyRevoke(@RequestHeader(WealthConstants.HEADER_AUTHORIZATION) String authorization,
+			@RequestHeader(value = WealthConstants.HEADER_FORWARDED_FOR, required = false) String ip, @RequestBody com.wealth.common.model.dto.videoideas.AiKeyDto request);
+
+	@PostMapping(WealthConstants.BSS_VIDEO_IDEAS_BASE + WealthConstants.VIDEO_IDEAS_AI_KEY_CALLS)
+	ResponseEntity<ApiResponse<com.wealth.common.model.dto.videoideas.AiKeysDto, Void>> videoAiKeyCalls(@RequestHeader(WealthConstants.HEADER_AUTHORIZATION) String authorization,
+			@RequestHeader(value = WealthConstants.HEADER_FORWARDED_FOR, required = false) String ip, @RequestBody com.wealth.common.model.dto.videoideas.AiKeyDto request);
+
+	@PostMapping(WealthConstants.BSS_VIDEO_IDEAS_BASE + WealthConstants.VIDEO_IDEAS_GUIDES)
+	ResponseEntity<ApiResponse<com.wealth.common.model.dto.videoideas.VideoGuidesDto, Void>> videoGuides(@RequestHeader(WealthConstants.HEADER_AUTHORIZATION) String authorization,
+			@RequestHeader(value = WealthConstants.HEADER_FORWARDED_FOR, required = false) String ip, @RequestBody com.wealth.common.model.dto.videoideas.VideoGuideDto request);
+
+	@PostMapping(WealthConstants.BSS_VIDEO_IDEAS_BASE + WealthConstants.VIDEO_IDEAS_GUIDE_SAVE)
+	ResponseEntity<ApiResponse<com.wealth.common.model.dto.videoideas.VideoGuidesDto, Void>> videoGuideSave(@RequestHeader(WealthConstants.HEADER_AUTHORIZATION) String authorization,
+			@RequestHeader(value = WealthConstants.HEADER_FORWARDED_FOR, required = false) String ip, @RequestBody com.wealth.common.model.dto.videoideas.VideoGuideDto request);
+
+	@PostMapping(WealthConstants.BSS_VIDEO_IDEAS_BASE + WealthConstants.VIDEO_IDEAS_GUIDE_RESTORE)
+	ResponseEntity<ApiResponse<com.wealth.common.model.dto.videoideas.VideoGuidesDto, Void>> videoGuideRestore(@RequestHeader(WealthConstants.HEADER_AUTHORIZATION) String authorization,
+			@RequestHeader(value = WealthConstants.HEADER_FORWARDED_FOR, required = false) String ip, @RequestBody com.wealth.common.model.dto.videoideas.VideoGuideDto request);
+
+	// Public: no token. The AI's key is in the body; the caller's address is passed on for the BSS rate limit.
+	@PostMapping(WealthConstants.BSS_AI_KEY_CALL)
+	ResponseEntity<ApiResponse<com.wealth.common.model.dto.videoideas.AiCallResultDto, Void>> aiKeyCall(
+			@RequestHeader(value = WealthConstants.HEADER_FORWARDED_FOR, required = false) String ip,
+			@RequestBody com.wealth.common.model.dto.videoideas.AiCallRequestDto request);
+
 	@PostMapping(WealthConstants.BSS_VIDEO_IDEAS_BASE + WealthConstants.VIDEO_IDEAS_ADD)
 	ResponseEntity<ApiResponse<com.wealth.common.model.dto.videoideas.VideoIdeasDto, Void>> videoIdeasAdd(@RequestHeader(WealthConstants.HEADER_AUTHORIZATION) String authorization,
 			@RequestHeader(value = WealthConstants.HEADER_FORWARDED_FOR, required = false) String ip, @RequestBody com.wealth.common.model.dto.videoideas.VideoIdeaDto request);

@@ -211,6 +211,27 @@ public final class WealthConstants {
 	// The channel's kept YouTube sign-in: ask Google whether it still works, or forget it.
 	public static final String VIDEO_IDEAS_CHANNEL_YOUTUBE_CHECK = "/channels/youtube/check";
 	public static final String VIDEO_IDEAS_CHANNEL_YOUTUBE_FORGET = "/channels/youtube/forget";
+	// AI keys (one per AI tool) and the guides an AI reads for a channel. Admin only (the BSS checks the role).
+	public static final String VIDEO_IDEAS_AI_KEYS = "/ai-keys";
+	public static final String VIDEO_IDEAS_AI_KEY_CREATE = "/ai-keys/create";
+	public static final String VIDEO_IDEAS_AI_KEY_REVOKE = "/ai-keys/revoke";
+	public static final String VIDEO_IDEAS_AI_KEY_CALLS = "/ai-keys/calls";
+	public static final String VIDEO_IDEAS_GUIDES = "/guides";
+	public static final String VIDEO_IDEAS_GUIDE_SAVE = "/guides/save";
+	public static final String VIDEO_IDEAS_GUIDE_RESTORE = "/guides/restore";
+	public static final int AI_KEY_EDGE_NAME_MAX = 40;
+	public static final int AI_KEY_EDGE_CHANNELS_MAX = 10;
+	public static final int VIDEO_GUIDE_EDGE_BODY_MAX = 60000;
+	// Public (the interceptor lets the /ai-key prefix through): the one call an AI makes with its key, which is in the body.
+	public static final String AI_KEY_CALL = API_BASE + "/ai-key/call";
+	public static final String BSS_AI_KEY_CALL = "/wealth-service/api/v1/ai-key/call";
+	public static final int AI_CALL_EDGE_KEY_MAX = 60;
+	public static final int AI_CALL_EDGE_ID_MAX = 40;
+	public static final int AI_CALL_EDGE_TEXT_MAX = 60000;
+	public static final String AI_CALL_EDGE_NAME_PATTERN = "^[a-z-]{1,40}$";
+	public static final String AI_CALL_CODE_KEY_INVALID = "key_invalid";
+	public static final String AI_CALL_CODE_UNKNOWN_CALL = "unknown_call";
+	public static final String AI_CALL_CODE_REFUSED = "refused";
 	public static final int VIDEO_CHANNEL_EDGE_TITLE_MAX = 80;
 	public static final int VIDEO_CHANNEL_EDGE_TEXT_MAX = 200;
 	public static final int VIDEO_CHANNEL_EDGE_WORDS_MAX = 24;

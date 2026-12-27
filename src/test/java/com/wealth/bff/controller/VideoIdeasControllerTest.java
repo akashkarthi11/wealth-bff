@@ -16,8 +16,12 @@ import com.fasterxml.jackson.databind.ObjectMapper;
 import com.wealth.bff.client.WealthFeignClient;
 import com.wealth.common.generic.ApiResponse;
 import com.wealth.common.generic.KarthiException;
+import com.wealth.common.model.dto.videoideas.AiKeyDto;
+import com.wealth.common.model.dto.videoideas.AiKeysDto;
 import com.wealth.common.model.dto.videoideas.VideoChannelDto;
 import com.wealth.common.model.dto.videoideas.VideoChannelsDto;
+import com.wealth.common.model.dto.videoideas.VideoGuideDto;
+import com.wealth.common.model.dto.videoideas.VideoGuidesDto;
 import com.wealth.common.model.dto.videoideas.VideoIdeaDecisionDto;
 import com.wealth.common.model.dto.videoideas.VideoIdeaDto;
 import com.wealth.common.model.dto.videoideas.VideoIdeasDto;
@@ -237,5 +241,129 @@ class VideoIdeasControllerTest {
 		assertThrows(KarthiException.class, () -> controller.add("Bearer t", own("Mine", null, "x".repeat(11), null)));
 		assertThrows(KarthiException.class, () -> controller.add("Bearer t", own("Mine", null, null, "31 Dec")));
 		verifyNoInteractions(feign);
+	}
+
+	private static AiKeyDto key(String id, String name, String... channelIds) {
+		AiKeyDto request = new AiKeyDto();
+		request.setId(id);
+		request.setName(name);
+		request.setChannelIds(new java.util.ArrayList<>(java.util.Arrays.asList(channelIds)));
+		return request;
+	}
+
+	private static VideoGuideDto guide(String channelId, String kind, String body, Integer version) {
+		VideoGuideDto request = new VideoGuideDto();
+		request.setChannelId(channelId);
+		request.setKind(kind);
+		request.setBody(body);
+		request.setVersion(version);
+		return request;
+	}
+
+	@Test
+	void theAiKeysAreListedAndAWellShapedNewKeyIsForwarded() {
+		WealthFeignClient feign = mock(WealthFeignClient.class);
+		RequestHeaderUtil.setIp("203.0.113.5");
+		ApiResponse<AiKeysDto, Void> list = new ApiResponse<>();
+		ApiResponse<AiKeysDto, Void> made = new ApiResponse<>();
+		ApiResponse<AiKeysDto, Void> madeForAll = new ApiResponse<>();
+		AiKeyDto forOne = key(null, "Claude on the laptop", ID);
+		AiKeyDto forAll = key(null, "x".repeat(40));
+		when(feign.videoAiKeys("Bearer t", "203.0.113.5")).thenReturn(ResponseEntity.ok(list));
+		when(feign.videoAiKeyCreate("Bearer t", "203.0.113.5", forOne)).thenReturn(ResponseEntity.ok(made));
+		when(feign.videoAiKeyCreate("Bearer t", "203.0.113.5", forAll)).thenReturn(ResponseEntity.ok(madeForAll));
+
+		VideoIdeasController controller = new VideoIdeasController(feign);
+		assertEquals(list, controller.aiKeys("Bearer t").getBody());
+		assertEquals(made, controller.createAiKey("Bearer t", forOne).getBody());
+		assertEquals(madeForAll, controller.createAiKey("Bearer t", forAll).getBody());
+	}
+
+	@Test
+	void aBadlyShapedNewKeyNeverReachesTheBss() {
+		WealthFeignClient feign = mock(WealthFeignClient.class);
+		VideoIdeasController controller = new VideoIdeasController(feign);
+		String[] eleven = java.util.Collections.nCopies(11, ID).toArray(new String[0]);
+		assertThrows(KarthiException.class, () -> controller.createAiKey("Bearer t", null));
+		assertThrows(KarthiException.class, () -> controller.createAiKey("Bearer t", key(null, null)));
+		assertThrows(KarthiException.class, () -> controller.createAiKey("Bearer t", key(null, "  ")));
+		assertThrows(KarthiException.class, () -> controller.createAiKey("Bearer t", key(null, "x".repeat(41))));
+		assertThrows(KarthiException.class, () -> controller.createAiKey("Bearer t", key(null, "Claude", "not-an-id")));
+		assertThrows(KarthiException.class, () -> controller.createAiKey("Bearer t", key(null, "Claude", ID, null)));
+		assertThrows(KarthiException.class, () -> controller.createAiKey("Bearer t", key(null, "Claude", eleven)));
+		verifyNoInteractions(feign);
+	}
+
+	@Test
+	void cuttingAKeyNeedsItsIdAndTheCallsTakeOneKeyOrNone() {
+		WealthFeignClient feign = mock(WealthFeignClient.class);
+		RequestHeaderUtil.setIp("203.0.113.5");
+		ApiResponse<AiKeysDto, Void> cut = new ApiResponse<>();
+		ApiResponse<AiKeysDto, Void> calls = new ApiResponse<>();
+		AiKeyDto mine = key(ID, null);
+		when(feign.videoAiKeyRevoke("Bearer t", "203.0.113.5", mine)).thenReturn(ResponseEntity.ok(cut));
+		when(feign.videoAiKeyCalls(org.mockito.ArgumentMatchers.eq("Bearer t"), org.mockito.ArgumentMatchers.eq("203.0.113.5"), org.mockito.ArgumentMatchers.any())).thenReturn(ResponseEntity.ok(calls));
+
+		VideoIdeasController controller = new VideoIdeasController(feign);
+		assertEquals(cut, controller.revokeAiKey("Bearer t", mine).getBody());
+		for (AiKeyDto bad : java.util.Arrays.asList(null, key(null, "Claude"), key("short", null), key(ID + "x", null))) {
+			assertThrows(KarthiException.class, () -> controller.revokeAiKey("Bearer t", bad));
+		}
+		org.mockito.Mockito.verify(feign, org.mockito.Mockito.times(1)).videoAiKeyRevoke(org.mockito.ArgumentMatchers.any(), org.mockito.ArgumentMatchers.any(), org.mockito.ArgumentMatchers.any());
+
+		// No body = the calls of every key: an empty request goes on, never a null.
+		assertEquals(calls, controller.aiKeyCalls("Bearer t", null).getBody());
+		assertEquals(calls, controller.aiKeyCalls("Bearer t", mine).getBody());
+		assertThrows(KarthiException.class, () -> controller.aiKeyCalls("Bearer t", key("short", null)));
+		org.mockito.ArgumentCaptor<AiKeyDto> sent = org.mockito.ArgumentCaptor.forClass(AiKeyDto.class);
+		org.mockito.Mockito.verify(feign, org.mockito.Mockito.times(2)).videoAiKeyCalls(org.mockito.ArgumentMatchers.any(), org.mockito.ArgumentMatchers.any(), sent.capture());
+		assertEquals(null, sent.getAllValues().get(0).getId());
+		assertEquals(ID, sent.getAllValues().get(1).getId());
+	}
+
+	@Test
+	void theGuidesOfAChannelAreAskedForWithAKnownKindOrNone() {
+		WealthFeignClient feign = mock(WealthFeignClient.class);
+		RequestHeaderUtil.setIp("203.0.113.5");
+		ApiResponse<VideoGuidesDto, Void> body = new ApiResponse<>();
+		when(feign.videoGuides(org.mockito.ArgumentMatchers.eq("Bearer t"), org.mockito.ArgumentMatchers.eq("203.0.113.5"), org.mockito.ArgumentMatchers.any())).thenReturn(ResponseEntity.ok(body));
+
+		VideoIdeasController controller = new VideoIdeasController(feign);
+		assertEquals(body, controller.guides("Bearer t", null).getBody());
+		assertEquals(body, controller.guides("Bearer t", guide(ID, null, null, null)).getBody());
+		assertEquals(body, controller.guides("Bearer t", guide(ID, "", null, null)).getBody());
+		for (String kind : java.util.List.of("creator", "seo", "viewer_test", "lessons")) {
+			assertEquals(body, controller.guides("Bearer t", guide(ID, kind, null, null)).getBody());
+		}
+		assertThrows(KarthiException.class, () -> controller.guides("Bearer t", guide("short", "seo", null, null)));
+		assertThrows(KarthiException.class, () -> controller.guides("Bearer t", guide(ID, "money", null, null)));
+		assertThrows(KarthiException.class, () -> controller.guides("Bearer t", guide(ID, "SEO", null, null)));
+		org.mockito.Mockito.verify(feign, org.mockito.Mockito.times(7)).videoGuides(org.mockito.ArgumentMatchers.any(), org.mockito.ArgumentMatchers.any(), org.mockito.ArgumentMatchers.notNull());
+	}
+
+	@Test
+	void aGuideIsSavedWithATextAndPutBackWithAVersion() {
+		WealthFeignClient feign = mock(WealthFeignClient.class);
+		RequestHeaderUtil.setIp("203.0.113.5");
+		ApiResponse<VideoGuidesDto, Void> saved = new ApiResponse<>();
+		ApiResponse<VideoGuidesDto, Void> putBack = new ApiResponse<>();
+		VideoGuideDto text = guide(ID, "seo", "x".repeat(60000), null);
+		VideoGuideDto older = guide(ID, "lessons", null, 3);
+		when(feign.videoGuideSave("Bearer t", "203.0.113.5", text)).thenReturn(ResponseEntity.ok(saved));
+		when(feign.videoGuideRestore("Bearer t", "203.0.113.5", older)).thenReturn(ResponseEntity.ok(putBack));
+
+		VideoIdeasController controller = new VideoIdeasController(feign);
+		assertEquals(saved, controller.saveGuide("Bearer t", text).getBody());
+		assertEquals(putBack, controller.restoreGuide("Bearer t", older).getBody());
+
+		for (VideoGuideDto bad : java.util.Arrays.asList(null, guide(ID, null, "Text", null), guide(ID, "money", "Text", null), guide("short", "seo", "Text", null), guide(ID, "seo", null, null),
+				guide(ID, "seo", "   ", null), guide(ID, "seo", "x".repeat(60001), null))) {
+			assertThrows(KarthiException.class, () -> controller.saveGuide("Bearer t", bad));
+		}
+		for (VideoGuideDto bad : java.util.Arrays.asList(null, guide(ID, null, null, 1), guide(ID, "money", null, 1), guide("short", "seo", null, 1), guide(ID, "seo", null, null), guide(ID, "seo", null, 0))) {
+			assertThrows(KarthiException.class, () -> controller.restoreGuide("Bearer t", bad));
+		}
+		org.mockito.Mockito.verify(feign, org.mockito.Mockito.times(1)).videoGuideSave(org.mockito.ArgumentMatchers.any(), org.mockito.ArgumentMatchers.any(), org.mockito.ArgumentMatchers.any());
+		org.mockito.Mockito.verify(feign, org.mockito.Mockito.times(1)).videoGuideRestore(org.mockito.ArgumentMatchers.any(), org.mockito.ArgumentMatchers.any(), org.mockito.ArgumentMatchers.any());
 	}
 }

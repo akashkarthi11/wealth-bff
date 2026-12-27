@@ -10,8 +10,12 @@ import org.springframework.web.bind.annotation.RequestParam;
 import com.wealth.bff.constants.WealthConstants;
 import com.wealth.common.generic.ApiResponse;
 import com.wealth.common.generic.KarthiException;
+import com.wealth.common.model.dto.videoideas.AiKeyDto;
+import com.wealth.common.model.dto.videoideas.AiKeysDto;
 import com.wealth.common.model.dto.videoideas.VideoChannelDto;
 import com.wealth.common.model.dto.videoideas.VideoChannelsDto;
+import com.wealth.common.model.dto.videoideas.VideoGuideDto;
+import com.wealth.common.model.dto.videoideas.VideoGuidesDto;
 import com.wealth.common.model.dto.videoideas.VideoIdeaDecisionDto;
 import com.wealth.common.model.dto.videoideas.VideoIdeaDto;
 import com.wealth.common.model.dto.videoideas.VideoIdeasDto;
@@ -47,4 +51,32 @@ public interface IfVideoIdeasContract {
 
 	@PostMapping(WealthConstants.VIDEO_IDEAS_CHANNEL_YOUTUBE_FORGET)
 	ResponseEntity<ApiResponse<VideoChannelsDto, Void>> forgetChannelYoutube(@RequestHeader(WealthConstants.HEADER_AUTHORIZATION) String authorization, @RequestBody VideoChannelDto request) throws KarthiException;
+
+	// The AI keys of the caller. The key itself comes back once, in the answer to a create.
+	@PostMapping(WealthConstants.VIDEO_IDEAS_AI_KEYS)
+	ResponseEntity<ApiResponse<AiKeysDto, Void>> aiKeys(@RequestHeader(WealthConstants.HEADER_AUTHORIZATION) String authorization) throws KarthiException;
+
+	// name and channelIds are read (no channels = every channel of the caller).
+	@PostMapping(WealthConstants.VIDEO_IDEAS_AI_KEY_CREATE)
+	ResponseEntity<ApiResponse<AiKeysDto, Void>> createAiKey(@RequestHeader(WealthConstants.HEADER_AUTHORIZATION) String authorization, @RequestBody AiKeyDto request) throws KarthiException;
+
+	// Only the id is read. A cut key never works again.
+	@PostMapping(WealthConstants.VIDEO_IDEAS_AI_KEY_REVOKE)
+	ResponseEntity<ApiResponse<AiKeysDto, Void>> revokeAiKey(@RequestHeader(WealthConstants.HEADER_AUTHORIZATION) String authorization, @RequestBody AiKeyDto request) throws KarthiException;
+
+	// What the AI did: the newest calls of one key (id), or of every key (no id).
+	@PostMapping(WealthConstants.VIDEO_IDEAS_AI_KEY_CALLS)
+	ResponseEntity<ApiResponse<AiKeysDto, Void>> aiKeyCalls(@RequestHeader(WealthConstants.HEADER_AUTHORIZATION) String authorization, @RequestBody(required = false) AiKeyDto request) throws KarthiException;
+
+	// The guides of one channel (channelId; none = the first), with the versions of the kind asked for.
+	@PostMapping(WealthConstants.VIDEO_IDEAS_GUIDES)
+	ResponseEntity<ApiResponse<VideoGuidesDto, Void>> guides(@RequestHeader(WealthConstants.HEADER_AUTHORIZATION) String authorization, @RequestBody(required = false) VideoGuideDto request) throws KarthiException;
+
+	// kind and body are read: the text becomes a new version.
+	@PostMapping(WealthConstants.VIDEO_IDEAS_GUIDE_SAVE)
+	ResponseEntity<ApiResponse<VideoGuidesDto, Void>> saveGuide(@RequestHeader(WealthConstants.HEADER_AUTHORIZATION) String authorization, @RequestBody VideoGuideDto request) throws KarthiException;
+
+	// kind and version are read: that older version is saved again as the newest.
+	@PostMapping(WealthConstants.VIDEO_IDEAS_GUIDE_RESTORE)
+	ResponseEntity<ApiResponse<VideoGuidesDto, Void>> restoreGuide(@RequestHeader(WealthConstants.HEADER_AUTHORIZATION) String authorization, @RequestBody VideoGuideDto request) throws KarthiException;
 }

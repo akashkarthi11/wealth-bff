@@ -1,5 +1,7 @@
 package com.wealth.bff.controller;
 
+import java.util.Set;
+
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.RestController;
 
@@ -10,8 +12,12 @@ import com.wealth.common.generic.ApiResponse;
 import com.wealth.common.generic.BaseError;
 import com.wealth.common.generic.KarthiException;
 import com.wealth.common.logger.KarthiLogger;
+import com.wealth.common.model.dto.videoideas.AiKeyDto;
+import com.wealth.common.model.dto.videoideas.AiKeysDto;
 import com.wealth.common.model.dto.videoideas.VideoChannelDto;
 import com.wealth.common.model.dto.videoideas.VideoChannelsDto;
+import com.wealth.common.model.dto.videoideas.VideoGuideDto;
+import com.wealth.common.model.dto.videoideas.VideoGuidesDto;
 import com.wealth.common.model.dto.videoideas.VideoIdeaDecisionDto;
 import com.wealth.common.model.dto.videoideas.VideoIdeaDto;
 import com.wealth.common.model.dto.videoideas.VideoIdeasDto;
@@ -21,6 +27,8 @@ import com.wealth.common.utils.generic.RequestHeaderUtil;
 public class VideoIdeasController extends WealthBaseController implements IfVideoIdeasContract {
 
 	private static final KarthiLogger LOGGER = new KarthiLogger(VideoIdeasController.class);
+
+	private static final Set<String> GUIDE_KINDS = Set.of("creator", "seo", "viewer_test", "lessons");
 
 	private final WealthFeignClient feignClient;
 
@@ -95,6 +103,81 @@ public class VideoIdeasController extends WealthBaseController implements IfVide
 	public ResponseEntity<ApiResponse<VideoChannelsDto, Void>> forgetChannelYoutube(String authorization, VideoChannelDto request) throws KarthiException {
 		LOGGER.info("Entering video channel YouTube sign-in forget BFF");
 		return handleResponse(feignClient.videoChannelYoutubeForget(authorization, RequestHeaderUtil.getIp(), named(request)));
+	}
+
+	@Override
+	public ResponseEntity<ApiResponse<AiKeysDto, Void>> aiKeys(String authorization) throws KarthiException {
+		LOGGER.info("Entering video AI keys list BFF");
+		return handleResponse(feignClient.videoAiKeys(authorization, RequestHeaderUtil.getIp()));
+	}
+
+	// Edge check only: a name, and at most ten channels, each as long as an id. The BSS checks that the channels are the caller's.
+	@Override
+	public ResponseEntity<ApiResponse<AiKeysDto, Void>> createAiKey(String authorization, AiKeyDto request) throws KarthiException {
+		LOGGER.info("Entering video AI key create BFF");
+		if (request == null || request.getName() == null || request.getName().isBlank() || request.getName().length() > WealthConstants.AI_KEY_EDGE_NAME_MAX
+				|| request.getChannelIds().size() > WealthConstants.AI_KEY_EDGE_CHANNELS_MAX
+				|| request.getChannelIds().stream().anyMatch(id -> id == null || id.length() != WealthConstants.VIDEO_IDEAS_EDGE_ID_LENGTH)) {
+			throw new KarthiException(BaseError.INVALID_REQUEST);
+		}
+		return handleResponse(feignClient.videoAiKeyCreate(authorization, RequestHeaderUtil.getIp(), request));
+	}
+
+	// Edge check only: an id of the right length. The BSS checks that the key is the caller's.
+	@Override
+	public ResponseEntity<ApiResponse<AiKeysDto, Void>> revokeAiKey(String authorization, AiKeyDto request) throws KarthiException {
+		LOGGER.info("Entering video AI key revoke BFF");
+		if (request == null || request.getId() == null || request.getId().length() != WealthConstants.VIDEO_IDEAS_EDGE_ID_LENGTH) {
+			throw new KarthiException(BaseError.INVALID_REQUEST);
+		}
+		return handleResponse(feignClient.videoAiKeyRevoke(authorization, RequestHeaderUtil.getIp(), request));
+	}
+
+	// Edge check only: no key (every key), or an id of the right length.
+	@Override
+	public ResponseEntity<ApiResponse<AiKeysDto, Void>> aiKeyCalls(String authorization, AiKeyDto request) throws KarthiException {
+		LOGGER.info("Entering video AI key calls BFF");
+		AiKeyDto asked = request == null ? new AiKeyDto() : request;
+		if (!channelShaped(asked.getId())) {
+			throw new KarthiException(BaseError.INVALID_REQUEST);
+		}
+		return handleResponse(feignClient.videoAiKeyCalls(authorization, RequestHeaderUtil.getIp(), asked));
+	}
+
+	// Edge check only: no channel (the first) or an id of the right length, and no kind or a known one.
+	@Override
+	public ResponseEntity<ApiResponse<VideoGuidesDto, Void>> guides(String authorization, VideoGuideDto request) throws KarthiException {
+		LOGGER.info("Entering video guides view BFF");
+		VideoGuideDto asked = request == null ? new VideoGuideDto() : request;
+		if (!channelShaped(asked.getChannelId()) || (asked.getKind() != null && !asked.getKind().isBlank() && !GUIDE_KINDS.contains(asked.getKind()))) {
+			throw new KarthiException(BaseError.INVALID_REQUEST);
+		}
+		return handleResponse(feignClient.videoGuides(authorization, RequestHeaderUtil.getIp(), asked));
+	}
+
+	// Edge check only: a known kind and a text no longer than it can be stored. The BSS checks that the channel is the caller's.
+	@Override
+	public ResponseEntity<ApiResponse<VideoGuidesDto, Void>> saveGuide(String authorization, VideoGuideDto request) throws KarthiException {
+		LOGGER.info("Entering video guide save BFF");
+		if (!guideNamed(request) || request.getBody() == null || request.getBody().isBlank() || request.getBody().length() > WealthConstants.VIDEO_GUIDE_EDGE_BODY_MAX) {
+			throw new KarthiException(BaseError.INVALID_REQUEST);
+		}
+		return handleResponse(feignClient.videoGuideSave(authorization, RequestHeaderUtil.getIp(), request));
+	}
+
+	// Edge check only: a known kind and a version number.
+	@Override
+	public ResponseEntity<ApiResponse<VideoGuidesDto, Void>> restoreGuide(String authorization, VideoGuideDto request) throws KarthiException {
+		LOGGER.info("Entering video guide restore BFF");
+		if (!guideNamed(request) || request.getVersion() == null || request.getVersion() < 1) {
+			throw new KarthiException(BaseError.INVALID_REQUEST);
+		}
+		return handleResponse(feignClient.videoGuideRestore(authorization, RequestHeaderUtil.getIp(), request));
+	}
+
+	// A request that names one kind of guide of one channel (no channel = the first).
+	private static boolean guideNamed(VideoGuideDto request) {
+		return request != null && channelShaped(request.getChannelId()) && request.getKind() != null && GUIDE_KINDS.contains(request.getKind());
 	}
 
 	// The request when it names one channel; anything else is refused.
