@@ -210,6 +210,12 @@ public final class WealthConstants {
 	public static final int VIDEO_IDEAS_EDGE_DAY_LENGTH = 10;
 	public static final int VIDEO_IDEAS_EDGE_TITLE_MAX = 100;
 	public static final int VIDEO_IDEAS_EDGE_ANGLE_MAX = 400;
+	// The Rupee Basics blog, read inside the app. Admin only (the BSS checks the role).
+	public static final String BLOG_BASE = API_BASE + "/blog";
+	public static final String BSS_BLOG_BASE = "/wealth-service/api/v1/blog";
+	public static final String BLOG_VIEW = "/view";
+	public static final String BLOG_POST = "/post";
+	public static final int BLOG_EDGE_SLUG_MAX = 100;
 	public static final int API_USAGE_DAYS_MAX = 30;
 	public static final String BSS_INTERNAL_USAGE_BASE = "/wealth-service/api/v1/internal/usage";
 	public static final String INTERNAL_USAGE_RECORD = "/record";

@@ -979,6 +979,14 @@ public interface WealthFeignClient {
 	ResponseEntity<ApiResponse<com.wealth.common.model.dto.videoideas.VideoIdeasDto, Void>> videoIdeasAdd(@RequestHeader(WealthConstants.HEADER_AUTHORIZATION) String authorization,
 			@RequestHeader(value = WealthConstants.HEADER_FORWARDED_FOR, required = false) String ip, @RequestBody com.wealth.common.model.dto.videoideas.VideoIdeaDto request);
 
+	@PostMapping(WealthConstants.BSS_BLOG_BASE + WealthConstants.BLOG_VIEW)
+	ResponseEntity<ApiResponse<List<com.wealth.common.model.dto.blog.BlogPostDto>, Void>> blogView(@RequestHeader(WealthConstants.HEADER_AUTHORIZATION) String authorization,
+			@RequestHeader(value = WealthConstants.HEADER_FORWARDED_FOR, required = false) String ip);
+
+	@PostMapping(WealthConstants.BSS_BLOG_BASE + WealthConstants.BLOG_POST)
+	ResponseEntity<ApiResponse<com.wealth.common.model.dto.blog.BlogPostDto, Void>> blogPost(@RequestHeader(WealthConstants.HEADER_AUTHORIZATION) String authorization,
+			@RequestHeader(value = WealthConstants.HEADER_FORWARDED_FOR, required = false) String ip, @RequestBody com.wealth.common.model.dto.blog.BlogPostRequestDto request);
+
 	// Service to service: the BFF's once-a-minute tick for the daily Video ideas run (shared service key, no user token). Returns 1 when the run was started.
 	@PostMapping(WealthConstants.BSS_INTERNAL_VIDEO_IDEAS_BASE + WealthConstants.INTERNAL_VIDEO_IDEAS_RUN_DUE)
 	ResponseEntity<ApiResponse<Integer, Void>> internalVideoIdeasRunDue(

@@ -14,6 +14,7 @@
 # Re-run 2026-12-26 (2): wealth-common now has the YouTube and blog reports on the video ideas.
 # Re-run 2026-12-26 (3): wealth-common now says on which day a video or post came out.
 # Re-run 2026-12-26 (4): wealth-common now has the subscribers on the YouTube report.
+# Re-run 2026-12-27: wealth-common now has the posts of the blog.
 name: Deploy BFF to server 65
 
 on:
