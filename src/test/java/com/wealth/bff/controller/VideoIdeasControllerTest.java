@@ -375,13 +375,13 @@ class VideoIdeasControllerTest {
 		assertEquals(body, controller.guides("Bearer t", null).getBody());
 		assertEquals(body, controller.guides("Bearer t", guide(ID, null, null, null)).getBody());
 		assertEquals(body, controller.guides("Bearer t", guide(ID, "", null, null)).getBody());
-		for (String kind : java.util.List.of("creator", "seo", "viewer_test", "lessons")) {
+		for (String kind : java.util.List.of("creator", "seo", "viewer_test", "lessons", "restrictions")) {
 			assertEquals(body, controller.guides("Bearer t", guide(ID, kind, null, null)).getBody());
 		}
 		assertThrows(KarthiException.class, () -> controller.guides("Bearer t", guide("short", "seo", null, null)));
 		assertThrows(KarthiException.class, () -> controller.guides("Bearer t", guide(ID, "money", null, null)));
 		assertThrows(KarthiException.class, () -> controller.guides("Bearer t", guide(ID, "SEO", null, null)));
-		org.mockito.Mockito.verify(feign, org.mockito.Mockito.times(7)).videoGuides(org.mockito.ArgumentMatchers.any(), org.mockito.ArgumentMatchers.any(), org.mockito.ArgumentMatchers.notNull());
+		org.mockito.Mockito.verify(feign, org.mockito.Mockito.times(8)).videoGuides(org.mockito.ArgumentMatchers.any(), org.mockito.ArgumentMatchers.any(), org.mockito.ArgumentMatchers.notNull());
 	}
 
 	@Test
