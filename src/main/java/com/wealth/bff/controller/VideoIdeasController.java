@@ -29,7 +29,7 @@ public class VideoIdeasController extends WealthBaseController implements IfVide
 
 	private static final KarthiLogger LOGGER = new KarthiLogger(VideoIdeasController.class);
 
-	private static final Set<String> GUIDE_KINDS = Set.of("restrictions", "creator", "seo", "viewer_test", "lessons");
+	private static final Set<String> GUIDE_KINDS = Set.of("restrictions", "creator", "seo", "viewer_test", "lessons", "cartoon");
 
 	private final WealthFeignClient feignClient;
 
