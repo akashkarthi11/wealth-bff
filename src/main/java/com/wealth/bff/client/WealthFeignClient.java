@@ -1036,6 +1036,26 @@ public interface WealthFeignClient {
 	ResponseEntity<ApiResponse<com.wealth.common.model.dto.videoideas.VideoGuidesDto, Void>> videoGuideRestore(@RequestHeader(WealthConstants.HEADER_AUTHORIZATION) String authorization,
 			@RequestHeader(value = WealthConstants.HEADER_FORWARDED_FOR, required = false) String ip, @RequestBody com.wealth.common.model.dto.videoideas.VideoGuideDto request);
 
+	@PostMapping(WealthConstants.BSS_VIDEO_IDEAS_BASE + WealthConstants.VIDEO_IDEAS_RENDER)
+	ResponseEntity<ApiResponse<com.wealth.common.model.dto.videoideas.AiCallResultDto, Void>> renderLaptops(@RequestHeader(WealthConstants.HEADER_AUTHORIZATION) String authorization,
+			@RequestHeader(value = WealthConstants.HEADER_FORWARDED_FOR, required = false) String ip);
+
+	@PostMapping(WealthConstants.BSS_VIDEO_IDEAS_BASE + WealthConstants.VIDEO_IDEAS_RENDER_CREATE)
+	ResponseEntity<ApiResponse<com.wealth.common.model.dto.videoideas.AiCallResultDto, Void>> renderLaptopCreate(@RequestHeader(WealthConstants.HEADER_AUTHORIZATION) String authorization,
+			@RequestHeader(value = WealthConstants.HEADER_FORWARDED_FOR, required = false) String ip, @RequestBody com.wealth.common.model.dto.videoideas.AiKeyDto request);
+
+	@PostMapping(WealthConstants.BSS_VIDEO_IDEAS_BASE + WealthConstants.VIDEO_IDEAS_RENDER_REVOKE)
+	ResponseEntity<ApiResponse<com.wealth.common.model.dto.videoideas.AiCallResultDto, Void>> renderLaptopRevoke(@RequestHeader(WealthConstants.HEADER_AUTHORIZATION) String authorization,
+			@RequestHeader(value = WealthConstants.HEADER_FORWARDED_FOR, required = false) String ip, @RequestBody com.wealth.common.model.dto.videoideas.AiKeyDto request);
+
+	@PostMapping(WealthConstants.BSS_VIDEO_IDEAS_BASE + WealthConstants.VIDEO_IDEAS_RENDER_REMOVE)
+	ResponseEntity<ApiResponse<com.wealth.common.model.dto.videoideas.AiCallResultDto, Void>> renderLaptopRemove(@RequestHeader(WealthConstants.HEADER_AUTHORIZATION) String authorization,
+			@RequestHeader(value = WealthConstants.HEADER_FORWARDED_FOR, required = false) String ip, @RequestBody com.wealth.common.model.dto.videoideas.AiKeyDto request);
+
+	@PostMapping(WealthConstants.BSS_RENDER_KEY_CALL)
+	ResponseEntity<ApiResponse<com.wealth.common.model.dto.videoideas.AiCallResultDto, Void>> renderKeyCall(@RequestHeader(value = WealthConstants.HEADER_FORWARDED_FOR, required = false) String ip,
+			@RequestBody com.wealth.common.model.dto.videoideas.AiCallRequestDto request);
+
 	// Public: no token. The AI's key is in the body; the caller's address is passed on for the BSS rate limit.
 	@PostMapping(WealthConstants.BSS_AI_KEY_CALL)
 	ResponseEntity<ApiResponse<com.wealth.common.model.dto.videoideas.AiCallResultDto, Void>> aiKeyCall(

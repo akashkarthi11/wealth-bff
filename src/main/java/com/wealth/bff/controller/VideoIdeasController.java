@@ -12,6 +12,7 @@ import com.wealth.common.generic.ApiResponse;
 import com.wealth.common.generic.BaseError;
 import com.wealth.common.generic.KarthiException;
 import com.wealth.common.logger.KarthiLogger;
+import com.wealth.common.model.dto.videoideas.AiCallResultDto;
 import com.wealth.common.model.dto.videoideas.AiKeyDto;
 import com.wealth.common.model.dto.videoideas.AiKeysDto;
 import com.wealth.common.model.dto.videoideas.VideoChannelConnectDto;
@@ -131,6 +132,35 @@ public class VideoIdeasController extends WealthBaseController implements IfVide
 	public ResponseEntity<ApiResponse<AiKeysDto, Void>> aiKeys(String authorization) throws KarthiException {
 		LOGGER.info("Entering video AI keys list BFF");
 		return handleResponse(feignClient.videoAiKeys(authorization, RequestHeaderUtil.getIp()));
+	}
+
+	@Override
+	public ResponseEntity<ApiResponse<AiCallResultDto, Void>> renderLaptops(String authorization) throws KarthiException {
+		return handleResponse(feignClient.renderLaptops(authorization, RequestHeaderUtil.getIp()));
+	}
+
+	@Override
+	public ResponseEntity<ApiResponse<AiCallResultDto, Void>> createRenderLaptop(String authorization, AiKeyDto request) throws KarthiException {
+		if (request == null || request.getName() == null || request.getName().isBlank() || request.getName().length() > WealthConstants.AI_KEY_EDGE_NAME_MAX) {
+			throw new KarthiException(BaseError.INVALID_REQUEST);
+		}
+		return handleResponse(feignClient.renderLaptopCreate(authorization, RequestHeaderUtil.getIp(), request));
+	}
+
+	@Override
+	public ResponseEntity<ApiResponse<AiCallResultDto, Void>> revokeRenderLaptop(String authorization, AiKeyDto request) throws KarthiException {
+		if (request == null || request.getId() == null || request.getId().length() != WealthConstants.VIDEO_IDEAS_EDGE_ID_LENGTH) {
+			throw new KarthiException(BaseError.INVALID_REQUEST);
+		}
+		return handleResponse(feignClient.renderLaptopRevoke(authorization, RequestHeaderUtil.getIp(), request));
+	}
+
+	@Override
+	public ResponseEntity<ApiResponse<AiCallResultDto, Void>> removeRenderLaptop(String authorization, AiKeyDto request) throws KarthiException {
+		if (request == null || request.getId() == null || request.getId().length() != WealthConstants.VIDEO_IDEAS_EDGE_ID_LENGTH) {
+			throw new KarthiException(BaseError.INVALID_REQUEST);
+		}
+		return handleResponse(feignClient.renderLaptopRemove(authorization, RequestHeaderUtil.getIp(), request));
 	}
 
 	// Edge check only: a name, and at most ten channels, each as long as an id. The BSS checks that the channels are the caller's.

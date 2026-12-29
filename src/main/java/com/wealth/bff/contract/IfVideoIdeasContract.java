@@ -10,6 +10,7 @@ import org.springframework.web.bind.annotation.RequestParam;
 import com.wealth.bff.constants.WealthConstants;
 import com.wealth.common.generic.ApiResponse;
 import com.wealth.common.generic.KarthiException;
+import com.wealth.common.model.dto.videoideas.AiCallResultDto;
 import com.wealth.common.model.dto.videoideas.AiKeyDto;
 import com.wealth.common.model.dto.videoideas.AiKeysDto;
 import com.wealth.common.model.dto.videoideas.VideoChannelConnectDto;
@@ -62,6 +63,18 @@ public interface IfVideoIdeasContract {
 	ResponseEntity<ApiResponse<VideoChannelsDto, Void>> channelYoutubeConnectFinish(@RequestHeader(WealthConstants.HEADER_AUTHORIZATION) String authorization, @RequestBody VideoChannelConnectDto request) throws KarthiException;
 
 	// The AI keys of the caller. The key itself comes back once, in the answer to a create.
+	@PostMapping(WealthConstants.VIDEO_IDEAS_RENDER)
+	ResponseEntity<ApiResponse<AiCallResultDto, Void>> renderLaptops(@RequestHeader(WealthConstants.HEADER_AUTHORIZATION) String authorization) throws KarthiException;
+
+	@PostMapping(WealthConstants.VIDEO_IDEAS_RENDER_CREATE)
+	ResponseEntity<ApiResponse<AiCallResultDto, Void>> createRenderLaptop(@RequestHeader(WealthConstants.HEADER_AUTHORIZATION) String authorization, @RequestBody(required = false) AiKeyDto request) throws KarthiException;
+
+	@PostMapping(WealthConstants.VIDEO_IDEAS_RENDER_REVOKE)
+	ResponseEntity<ApiResponse<AiCallResultDto, Void>> revokeRenderLaptop(@RequestHeader(WealthConstants.HEADER_AUTHORIZATION) String authorization, @RequestBody(required = false) AiKeyDto request) throws KarthiException;
+
+	@PostMapping(WealthConstants.VIDEO_IDEAS_RENDER_REMOVE)
+	ResponseEntity<ApiResponse<AiCallResultDto, Void>> removeRenderLaptop(@RequestHeader(WealthConstants.HEADER_AUTHORIZATION) String authorization, @RequestBody(required = false) AiKeyDto request) throws KarthiException;
+
 	@PostMapping(WealthConstants.VIDEO_IDEAS_AI_KEYS)
 	ResponseEntity<ApiResponse<AiKeysDto, Void>> aiKeys(@RequestHeader(WealthConstants.HEADER_AUTHORIZATION) String authorization) throws KarthiException;
 

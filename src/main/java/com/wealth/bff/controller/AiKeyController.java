@@ -55,6 +55,20 @@ public class AiKeyController extends WealthBaseController implements IfAiKeyCont
 		return handleResponse(feignClient.aiKeyCall(ip, request));
 	}
 
+	// Same edge check as an AI call; the BSS checks the laptop's key and every size.
+	@Override
+	public ResponseEntity<ApiResponse<AiCallResultDto, Void>> render(AiCallRequestDto request) throws KarthiException {
+		if (request == null || request.getKey() == null || request.getKey().isBlank() || request.getKey().length() > WealthConstants.AI_CALL_EDGE_KEY_MAX) {
+			return refused(null, WealthConstants.AI_CALL_CODE_KEY_INVALID, NOTE_NO_KEY);
+		}
+		if (request.getCall() == null || !CALL_NAME.matcher(request.getCall()).matches()) {
+			return refused(null, WealthConstants.AI_CALL_CODE_UNKNOWN_CALL, NOTE_UNKNOWN_CALL);
+		}
+		String ip = RequestHeaderUtil.getIp();
+		request.setIp(ip);
+		return handleResponse(feignClient.renderKeyCall(ip, request));
+	}
+
 	private ResponseEntity<ApiResponse<AiCallResultDto, Void>> refused(String call, String code, String note) {
 		AiCallResultDto result = new AiCallResultDto();
 		result.setCall(call);

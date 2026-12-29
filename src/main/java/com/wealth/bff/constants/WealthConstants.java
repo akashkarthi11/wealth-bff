@@ -229,6 +229,13 @@ public final class WealthConstants {
 	// Public (the interceptor lets the /ai-key prefix through): the one call an AI makes with its key, which is in the body.
 	public static final String AI_KEY_CALL = API_BASE + "/ai-key/call";
 	public static final String BSS_AI_KEY_CALL = "/wealth-service/api/v1/ai-key/call";
+	// Render laptops: the owner's screen, and the public call a laptop makes with its key (under /ai-key, already public).
+	public static final String VIDEO_IDEAS_RENDER = "/render-laptops";
+	public static final String VIDEO_IDEAS_RENDER_CREATE = "/render-laptops/create";
+	public static final String VIDEO_IDEAS_RENDER_REVOKE = "/render-laptops/revoke";
+	public static final String VIDEO_IDEAS_RENDER_REMOVE = "/render-laptops/remove";
+	public static final String RENDER_KEY_CALL = API_BASE + "/ai-key/render";
+	public static final String BSS_RENDER_KEY_CALL = "/wealth-service/api/v1/ai-key/render";
 	public static final int AI_CALL_EDGE_KEY_MAX = 60;
 	public static final int AI_CALL_EDGE_ID_MAX = 40;
 	public static final int AI_CALL_EDGE_TEXT_MAX = 60000;

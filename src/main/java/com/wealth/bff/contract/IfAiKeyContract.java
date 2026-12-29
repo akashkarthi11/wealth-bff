@@ -15,4 +15,8 @@ public interface IfAiKeyContract {
 
 	@PostMapping(WealthConstants.AI_KEY_CALL)
 	ResponseEntity<ApiResponse<AiCallResultDto, Void>> call(@RequestBody(required = false) AiCallRequestDto request) throws KarthiException;
+
+	// The call a render laptop makes with its key.
+	@PostMapping(WealthConstants.RENDER_KEY_CALL)
+	ResponseEntity<ApiResponse<AiCallResultDto, Void>> render(@RequestBody(required = false) AiCallRequestDto request) throws KarthiException;
 }
