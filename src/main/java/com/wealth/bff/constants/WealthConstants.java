@@ -516,6 +516,9 @@ public final class WealthConstants {
 	public static final String REWARDS_OFFERS = "/offers";
 	public static final String REWARDS_OFFER_SAVE = "/offers/save";
 	public static final String REWARDS_OFFER_DELETE = "/offers/delete";
+	public static final String GROWW_BASE = API_BASE + "/groww";
+	public static final String BSS_GROWW_BASE = "/wealth-service/api/v1/groww";
+	public static final int GROWW_VALUE_EDGE_MAX = 2000;
 
 	// Tax: the signed-in user's income tax estimate for one tax year.
 	public static final String TAX_BASE = API_BASE + "/tax";
