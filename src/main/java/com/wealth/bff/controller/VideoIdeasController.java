@@ -156,6 +156,14 @@ public class VideoIdeasController extends WealthBaseController implements IfVide
 	}
 
 	@Override
+	public ResponseEntity<ApiResponse<AiCallResultDto, Void>> characters(String authorization, com.wealth.common.model.dto.videoideas.AiCallRequestDto request) throws KarthiException {
+		if (request == null || request.getCall() == null || !request.getCall().matches("[a-z]{1,20}")) {
+			throw new KarthiException(BaseError.INVALID_REQUEST);
+		}
+		return handleResponse(feignClient.videoCharacters(authorization, RequestHeaderUtil.getIp(), request));
+	}
+
+	@Override
 	public ResponseEntity<ApiResponse<AiCallResultDto, Void>> removeRenderLaptop(String authorization, AiKeyDto request) throws KarthiException {
 		if (request == null || request.getId() == null || request.getId().length() != WealthConstants.VIDEO_IDEAS_EDGE_ID_LENGTH) {
 			throw new KarthiException(BaseError.INVALID_REQUEST);
