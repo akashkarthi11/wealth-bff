@@ -119,21 +119,61 @@ public class VideoIdeasController extends WealthBaseController implements IfVide
 	@Override
 	public ResponseEntity<ApiResponse<VideoChannelConnectDto, Void>> channelYoutubeConnectUrl(String authorization, VideoChannelConnectDto request) throws KarthiException {
 		LOGGER.info("Entering video channel YouTube connect start BFF");
-		if (request == null || request.getId() == null || request.getId().length() != WealthConstants.VIDEO_IDEAS_EDGE_ID_LENGTH || !sized(request.getRedirectUri(), WealthConstants.VIDEO_IDEAS_EDGE_REDIRECT_MAX)) {
-			throw new KarthiException(BaseError.INVALID_REQUEST);
-		}
-		return handleResponse(feignClient.videoChannelYoutubeConnectUrl(authorization, RequestHeaderUtil.getIp(), request));
+		return handleResponse(feignClient.videoChannelYoutubeConnectUrl(authorization, RequestHeaderUtil.getIp(), connectStart(request)));
 	}
 
 	// Edge check only: the code and the state are there and not oversized. Neither is logged.
 	@Override
 	public ResponseEntity<ApiResponse<VideoChannelsDto, Void>> channelYoutubeConnectFinish(String authorization, VideoChannelConnectDto request) throws KarthiException {
 		LOGGER.info("Entering video channel YouTube connect finish BFF");
-		if (request == null || !sized(request.getCode(), WealthConstants.VIDEO_IDEAS_EDGE_CODE_MAX) || !sized(request.getState(), WealthConstants.VIDEO_IDEAS_EDGE_CODE_MAX)
-				|| !sized(request.getRedirectUri(), WealthConstants.VIDEO_IDEAS_EDGE_REDIRECT_MAX)) {
+		return handleResponse(feignClient.videoChannelYoutubeConnectFinish(authorization, RequestHeaderUtil.getIp(), connectBack(request)));
+	}
+
+	// The blog of a channel is connected the same way, with the same edge checks.
+	@Override
+	public ResponseEntity<ApiResponse<VideoChannelConnectDto, Void>> channelBlogConnectUrl(String authorization, VideoChannelConnectDto request) throws KarthiException {
+		LOGGER.info("Entering video channel blog connect start BFF");
+		return handleResponse(feignClient.videoChannelBlogConnectUrl(authorization, RequestHeaderUtil.getIp(), connectStart(request)));
+	}
+
+	@Override
+	public ResponseEntity<ApiResponse<VideoChannelsDto, Void>> channelBlogConnectFinish(String authorization, VideoChannelConnectDto request) throws KarthiException {
+		LOGGER.info("Entering video channel blog connect finish BFF");
+		return handleResponse(feignClient.videoChannelBlogConnectFinish(authorization, RequestHeaderUtil.getIp(), connectBack(request)));
+	}
+
+	// Edge check only: an id of the right length and, when a blog is named, a short id. The BSS checks the channel and the blog.
+	@Override
+	public ResponseEntity<ApiResponse<VideoChannelsDto, Void>> setChannelBlog(String authorization, VideoChannelDto request) throws KarthiException {
+		LOGGER.info("Entering video channel blog set BFF");
+		if (named(request).getBlogId() != null && request.getBlogId().length() > WealthConstants.VIDEO_IDEAS_EDGE_BLOG_ID_MAX) {
 			throw new KarthiException(BaseError.INVALID_REQUEST);
 		}
-		return handleResponse(feignClient.videoChannelYoutubeConnectFinish(authorization, RequestHeaderUtil.getIp(), request));
+		return handleResponse(feignClient.videoChannelBlogSet(authorization, RequestHeaderUtil.getIp(), request));
+	}
+
+	@Override
+	public ResponseEntity<ApiResponse<VideoChannelsDto, Void>> channelBlogs(String authorization, VideoChannelDto request) throws KarthiException {
+		LOGGER.info("Entering video channel blog blogs BFF");
+		return handleResponse(feignClient.videoChannelBlogBlogs(authorization, RequestHeaderUtil.getIp(), named(request)));
+	}
+
+	@Override
+	public ResponseEntity<ApiResponse<VideoChannelsDto, Void>> channelBlogPosts(String authorization, VideoChannelDto request) throws KarthiException {
+		LOGGER.info("Entering video channel blog posts BFF");
+		return handleResponse(feignClient.videoChannelBlogPosts(authorization, RequestHeaderUtil.getIp(), named(request)));
+	}
+
+	@Override
+	public ResponseEntity<ApiResponse<VideoChannelsDto, Void>> checkChannelBlog(String authorization, VideoChannelDto request) throws KarthiException {
+		LOGGER.info("Entering video channel blog sign-in check BFF");
+		return handleResponse(feignClient.videoChannelBlogCheck(authorization, RequestHeaderUtil.getIp(), named(request)));
+	}
+
+	@Override
+	public ResponseEntity<ApiResponse<VideoChannelsDto, Void>> forgetChannelBlog(String authorization, VideoChannelDto request) throws KarthiException {
+		LOGGER.info("Entering video channel blog sign-in forget BFF");
+		return handleResponse(feignClient.videoChannelBlogForget(authorization, RequestHeaderUtil.getIp(), named(request)));
 	}
 
 	@Override
@@ -261,6 +301,23 @@ public class VideoIdeasController extends WealthBaseController implements IfVide
 	// The request when it names one channel; anything else is refused.
 	private static VideoChannelDto named(VideoChannelDto request) {
 		if (request == null || request.getId() == null || request.getId().length() != WealthConstants.VIDEO_IDEAS_EDGE_ID_LENGTH) {
+			throw new KarthiException(BaseError.INVALID_REQUEST);
+		}
+		return request;
+	}
+
+	// A connect start: one channel and a return address of a sane length.
+	private static VideoChannelConnectDto connectStart(VideoChannelConnectDto request) {
+		if (request == null || request.getId() == null || request.getId().length() != WealthConstants.VIDEO_IDEAS_EDGE_ID_LENGTH || !sized(request.getRedirectUri(), WealthConstants.VIDEO_IDEAS_EDGE_REDIRECT_MAX)) {
+			throw new KarthiException(BaseError.INVALID_REQUEST);
+		}
+		return request;
+	}
+
+	// What Google sent back: the code, the state and the return address are there and not oversized.
+	private static VideoChannelConnectDto connectBack(VideoChannelConnectDto request) {
+		if (request == null || !sized(request.getCode(), WealthConstants.VIDEO_IDEAS_EDGE_CODE_MAX) || !sized(request.getState(), WealthConstants.VIDEO_IDEAS_EDGE_CODE_MAX)
+				|| !sized(request.getRedirectUri(), WealthConstants.VIDEO_IDEAS_EDGE_REDIRECT_MAX)) {
 			throw new KarthiException(BaseError.INVALID_REQUEST);
 		}
 		return request;

@@ -192,6 +192,53 @@ class VideoIdeasControllerTest {
 	}
 
 	@Test
+	void theBlogCallsNeedOneChannelAndPassThrough() {
+		WealthFeignClient feign = mock(WealthFeignClient.class);
+		RequestHeaderUtil.setIp("203.0.113.5");
+		ApiResponse<VideoChannelsDto, Void> list = new ApiResponse<>();
+		ApiResponse<VideoChannelConnectDto, Void> page = new ApiResponse<>();
+		String address = "https://app.example/my-connections/gmail/callback";
+		VideoChannelDto mine = new VideoChannelDto();
+		mine.setId(ID);
+		mine.setBlogId("1234567890");
+		VideoChannelConnectDto start = connect(ID, address, null, null);
+		VideoChannelConnectDto back = connect(null, address, "made-up-code", "blog.made-up-state");
+		when(feign.videoChannelBlogConnectUrl("Bearer t", "203.0.113.5", start)).thenReturn(ResponseEntity.ok(page));
+		when(feign.videoChannelBlogConnectFinish("Bearer t", "203.0.113.5", back)).thenReturn(ResponseEntity.ok(list));
+		when(feign.videoChannelBlogSet("Bearer t", "203.0.113.5", mine)).thenReturn(ResponseEntity.ok(list));
+		when(feign.videoChannelBlogBlogs("Bearer t", "203.0.113.5", mine)).thenReturn(ResponseEntity.ok(list));
+		when(feign.videoChannelBlogPosts("Bearer t", "203.0.113.5", mine)).thenReturn(ResponseEntity.ok(list));
+		when(feign.videoChannelBlogCheck("Bearer t", "203.0.113.5", mine)).thenReturn(ResponseEntity.ok(list));
+		when(feign.videoChannelBlogForget("Bearer t", "203.0.113.5", mine)).thenReturn(ResponseEntity.ok(list));
+		VideoIdeasController controller = new VideoIdeasController(feign);
+		assertEquals(page, controller.channelBlogConnectUrl("Bearer t", start).getBody());
+		assertEquals(list, controller.channelBlogConnectFinish("Bearer t", back).getBody());
+		assertEquals(list, controller.setChannelBlog("Bearer t", mine).getBody());
+		assertEquals(list, controller.channelBlogs("Bearer t", mine).getBody());
+		assertEquals(list, controller.channelBlogPosts("Bearer t", mine).getBody());
+		assertEquals(list, controller.checkChannelBlog("Bearer t", mine).getBody());
+		assertEquals(list, controller.forgetChannelBlog("Bearer t", mine).getBody());
+		VideoChannelDto badId = new VideoChannelDto();
+		badId.setId("short");
+		VideoChannelDto longBlog = new VideoChannelDto();
+		longBlog.setId(ID);
+		longBlog.setBlogId("1".repeat(31));
+		for (VideoChannelDto bad : java.util.Arrays.asList(null, new VideoChannelDto(), badId)) {
+			assertThrows(KarthiException.class, () -> controller.setChannelBlog("Bearer t", bad));
+			assertThrows(KarthiException.class, () -> controller.channelBlogs("Bearer t", bad));
+			assertThrows(KarthiException.class, () -> controller.channelBlogPosts("Bearer t", bad));
+			assertThrows(KarthiException.class, () -> controller.checkChannelBlog("Bearer t", bad));
+			assertThrows(KarthiException.class, () -> controller.forgetChannelBlog("Bearer t", bad));
+		}
+		assertThrows(KarthiException.class, () -> controller.setChannelBlog("Bearer t", longBlog));
+		assertThrows(KarthiException.class, () -> controller.channelBlogConnectUrl("Bearer t", connect(ID, null, null, null)));
+		assertThrows(KarthiException.class, () -> controller.channelBlogConnectFinish("Bearer t", connect(null, address, "c", null)));
+		org.mockito.Mockito.verify(feign, org.mockito.Mockito.times(1)).videoChannelBlogSet(org.mockito.ArgumentMatchers.any(), org.mockito.ArgumentMatchers.any(), org.mockito.ArgumentMatchers.any());
+		org.mockito.Mockito.verify(feign, org.mockito.Mockito.times(1)).videoChannelBlogConnectUrl(org.mockito.ArgumentMatchers.any(), org.mockito.ArgumentMatchers.any(), org.mockito.ArgumentMatchers.any());
+		org.mockito.Mockito.verify(feign, org.mockito.Mockito.times(1)).videoChannelBlogConnectFinish(org.mockito.ArgumentMatchers.any(), org.mockito.ArgumentMatchers.any(), org.mockito.ArgumentMatchers.any());
+	}
+
+	@Test
 	void aBadlyShapedChannelNeverReachesTheBss() {
 		WealthFeignClient feign = mock(WealthFeignClient.class);
 		VideoIdeasController controller = new VideoIdeasController(feign);

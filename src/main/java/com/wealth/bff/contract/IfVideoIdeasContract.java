@@ -66,6 +66,30 @@ public interface IfVideoIdeasContract {
 	@PostMapping(WealthConstants.VIDEO_IDEAS_CHANNEL_YOUTUBE_CONNECT_FINISH)
 	ResponseEntity<ApiResponse<VideoChannelsDto, Void>> channelYoutubeConnectFinish(@RequestHeader(WealthConstants.HEADER_AUTHORIZATION) String authorization, @RequestBody VideoChannelConnectDto request) throws KarthiException;
 
+	// A channel's own blog, connected the same way: id and redirectUri in, Google's page out; then code, state and redirectUri back.
+	@PostMapping(WealthConstants.VIDEO_IDEAS_CHANNEL_BLOG_CONNECT_URL)
+	ResponseEntity<ApiResponse<VideoChannelConnectDto, Void>> channelBlogConnectUrl(@RequestHeader(WealthConstants.HEADER_AUTHORIZATION) String authorization, @RequestBody VideoChannelConnectDto request) throws KarthiException;
+
+	@PostMapping(WealthConstants.VIDEO_IDEAS_CHANNEL_BLOG_CONNECT_FINISH)
+	ResponseEntity<ApiResponse<VideoChannelsDto, Void>> channelBlogConnectFinish(@RequestHeader(WealthConstants.HEADER_AUTHORIZATION) String authorization, @RequestBody VideoChannelConnectDto request) throws KarthiException;
+
+	// id with blogId = choose that blog; id without blogId = the switch as blogOn says.
+	@PostMapping(WealthConstants.VIDEO_IDEAS_CHANNEL_BLOG_SET)
+	ResponseEntity<ApiResponse<VideoChannelsDto, Void>> setChannelBlog(@RequestHeader(WealthConstants.HEADER_AUTHORIZATION) String authorization, @RequestBody VideoChannelDto request) throws KarthiException;
+
+	// Only the id is read in these four.
+	@PostMapping(WealthConstants.VIDEO_IDEAS_CHANNEL_BLOG_BLOGS)
+	ResponseEntity<ApiResponse<VideoChannelsDto, Void>> channelBlogs(@RequestHeader(WealthConstants.HEADER_AUTHORIZATION) String authorization, @RequestBody VideoChannelDto request) throws KarthiException;
+
+	@PostMapping(WealthConstants.VIDEO_IDEAS_CHANNEL_BLOG_POSTS)
+	ResponseEntity<ApiResponse<VideoChannelsDto, Void>> channelBlogPosts(@RequestHeader(WealthConstants.HEADER_AUTHORIZATION) String authorization, @RequestBody VideoChannelDto request) throws KarthiException;
+
+	@PostMapping(WealthConstants.VIDEO_IDEAS_CHANNEL_BLOG_CHECK)
+	ResponseEntity<ApiResponse<VideoChannelsDto, Void>> checkChannelBlog(@RequestHeader(WealthConstants.HEADER_AUTHORIZATION) String authorization, @RequestBody VideoChannelDto request) throws KarthiException;
+
+	@PostMapping(WealthConstants.VIDEO_IDEAS_CHANNEL_BLOG_FORGET)
+	ResponseEntity<ApiResponse<VideoChannelsDto, Void>> forgetChannelBlog(@RequestHeader(WealthConstants.HEADER_AUTHORIZATION) String authorization, @RequestBody VideoChannelDto request) throws KarthiException;
+
 	// The AI keys of the caller. The key itself comes back once, in the answer to a create.
 	@PostMapping(WealthConstants.VIDEO_IDEAS_RENDER)
 	ResponseEntity<ApiResponse<AiCallResultDto, Void>> renderLaptops(@RequestHeader(WealthConstants.HEADER_AUTHORIZATION) String authorization) throws KarthiException;

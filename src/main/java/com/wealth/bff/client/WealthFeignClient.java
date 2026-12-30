@@ -1034,6 +1034,34 @@ public interface WealthFeignClient {
 	ResponseEntity<ApiResponse<com.wealth.common.model.dto.videoideas.VideoChannelsDto, Void>> videoChannelYoutubeConnectFinish(@RequestHeader(WealthConstants.HEADER_AUTHORIZATION) String authorization,
 			@RequestHeader(value = WealthConstants.HEADER_FORWARDED_FOR, required = false) String ip, @RequestBody com.wealth.common.model.dto.videoideas.VideoChannelConnectDto request);
 
+	@PostMapping(WealthConstants.BSS_VIDEO_IDEAS_BASE + WealthConstants.VIDEO_IDEAS_CHANNEL_BLOG_CONNECT_URL)
+	ResponseEntity<ApiResponse<com.wealth.common.model.dto.videoideas.VideoChannelConnectDto, Void>> videoChannelBlogConnectUrl(@RequestHeader(WealthConstants.HEADER_AUTHORIZATION) String authorization,
+			@RequestHeader(value = WealthConstants.HEADER_FORWARDED_FOR, required = false) String ip, @RequestBody com.wealth.common.model.dto.videoideas.VideoChannelConnectDto request);
+
+	@PostMapping(WealthConstants.BSS_VIDEO_IDEAS_BASE + WealthConstants.VIDEO_IDEAS_CHANNEL_BLOG_CONNECT_FINISH)
+	ResponseEntity<ApiResponse<com.wealth.common.model.dto.videoideas.VideoChannelsDto, Void>> videoChannelBlogConnectFinish(@RequestHeader(WealthConstants.HEADER_AUTHORIZATION) String authorization,
+			@RequestHeader(value = WealthConstants.HEADER_FORWARDED_FOR, required = false) String ip, @RequestBody com.wealth.common.model.dto.videoideas.VideoChannelConnectDto request);
+
+	@PostMapping(WealthConstants.BSS_VIDEO_IDEAS_BASE + WealthConstants.VIDEO_IDEAS_CHANNEL_BLOG_SET)
+	ResponseEntity<ApiResponse<com.wealth.common.model.dto.videoideas.VideoChannelsDto, Void>> videoChannelBlogSet(@RequestHeader(WealthConstants.HEADER_AUTHORIZATION) String authorization,
+			@RequestHeader(value = WealthConstants.HEADER_FORWARDED_FOR, required = false) String ip, @RequestBody com.wealth.common.model.dto.videoideas.VideoChannelDto request);
+
+	@PostMapping(WealthConstants.BSS_VIDEO_IDEAS_BASE + WealthConstants.VIDEO_IDEAS_CHANNEL_BLOG_BLOGS)
+	ResponseEntity<ApiResponse<com.wealth.common.model.dto.videoideas.VideoChannelsDto, Void>> videoChannelBlogBlogs(@RequestHeader(WealthConstants.HEADER_AUTHORIZATION) String authorization,
+			@RequestHeader(value = WealthConstants.HEADER_FORWARDED_FOR, required = false) String ip, @RequestBody com.wealth.common.model.dto.videoideas.VideoChannelDto request);
+
+	@PostMapping(WealthConstants.BSS_VIDEO_IDEAS_BASE + WealthConstants.VIDEO_IDEAS_CHANNEL_BLOG_POSTS)
+	ResponseEntity<ApiResponse<com.wealth.common.model.dto.videoideas.VideoChannelsDto, Void>> videoChannelBlogPosts(@RequestHeader(WealthConstants.HEADER_AUTHORIZATION) String authorization,
+			@RequestHeader(value = WealthConstants.HEADER_FORWARDED_FOR, required = false) String ip, @RequestBody com.wealth.common.model.dto.videoideas.VideoChannelDto request);
+
+	@PostMapping(WealthConstants.BSS_VIDEO_IDEAS_BASE + WealthConstants.VIDEO_IDEAS_CHANNEL_BLOG_CHECK)
+	ResponseEntity<ApiResponse<com.wealth.common.model.dto.videoideas.VideoChannelsDto, Void>> videoChannelBlogCheck(@RequestHeader(WealthConstants.HEADER_AUTHORIZATION) String authorization,
+			@RequestHeader(value = WealthConstants.HEADER_FORWARDED_FOR, required = false) String ip, @RequestBody com.wealth.common.model.dto.videoideas.VideoChannelDto request);
+
+	@PostMapping(WealthConstants.BSS_VIDEO_IDEAS_BASE + WealthConstants.VIDEO_IDEAS_CHANNEL_BLOG_FORGET)
+	ResponseEntity<ApiResponse<com.wealth.common.model.dto.videoideas.VideoChannelsDto, Void>> videoChannelBlogForget(@RequestHeader(WealthConstants.HEADER_AUTHORIZATION) String authorization,
+			@RequestHeader(value = WealthConstants.HEADER_FORWARDED_FOR, required = false) String ip, @RequestBody com.wealth.common.model.dto.videoideas.VideoChannelDto request);
+
 	@PostMapping(WealthConstants.BSS_VIDEO_IDEAS_BASE + WealthConstants.VIDEO_IDEAS_AI_KEYS)
 	ResponseEntity<ApiResponse<com.wealth.common.model.dto.videoideas.AiKeysDto, Void>> videoAiKeys(@RequestHeader(WealthConstants.HEADER_AUTHORIZATION) String authorization,
 			@RequestHeader(value = WealthConstants.HEADER_FORWARDED_FOR, required = false) String ip);

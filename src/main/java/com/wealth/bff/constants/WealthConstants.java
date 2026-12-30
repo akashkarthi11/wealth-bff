@@ -215,6 +215,15 @@ public final class WealthConstants {
 	public static final String VIDEO_IDEAS_CHANNEL_REMOVE = "/channels/remove";
 	public static final String VIDEO_IDEAS_CHANNEL_YOUTUBE_CONNECT_URL = "/channels/youtube/connect-url";
 	public static final String VIDEO_IDEAS_CHANNEL_YOUTUBE_CONNECT_FINISH = "/channels/youtube/connect-finish";
+	// A channel's own blog: connect it with Google, choose the blog, switch it on, its posts, check and forget the sign-in.
+	public static final String VIDEO_IDEAS_CHANNEL_BLOG_CONNECT_URL = "/channels/blog/connect-url";
+	public static final String VIDEO_IDEAS_CHANNEL_BLOG_CONNECT_FINISH = "/channels/blog/connect-finish";
+	public static final String VIDEO_IDEAS_CHANNEL_BLOG_SET = "/channels/blog/set";
+	public static final String VIDEO_IDEAS_CHANNEL_BLOG_BLOGS = "/channels/blog/blogs";
+	public static final String VIDEO_IDEAS_CHANNEL_BLOG_POSTS = "/channels/blog/posts";
+	public static final String VIDEO_IDEAS_CHANNEL_BLOG_CHECK = "/channels/blog/check";
+	public static final String VIDEO_IDEAS_CHANNEL_BLOG_FORGET = "/channels/blog/forget";
+	public static final int VIDEO_IDEAS_EDGE_BLOG_ID_MAX = 30;
 	public static final int VIDEO_IDEAS_EDGE_REDIRECT_MAX = 300;
 	public static final int VIDEO_IDEAS_EDGE_CODE_MAX = 2000;
 	// AI keys (one per AI tool) and the guides an AI reads for a channel. Admin only (the BSS checks the role).

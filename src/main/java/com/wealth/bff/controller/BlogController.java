@@ -33,11 +33,12 @@ public class BlogController extends WealthBaseController implements IfBlogContra
 		return handleResponse(feignClient.blogView(authorization, RequestHeaderUtil.getIp()));
 	}
 
-	// Edge check only: a short name is given and is not too long. The BSS looks it up.
+	// Edge check only: a short name is given and is not too long, and a channel named with it has an id's length. The BSS looks it up.
 	@Override
 	public ResponseEntity<ApiResponse<BlogPostDto, Void>> post(String authorization, BlogPostRequestDto request) throws KarthiException {
 		LOGGER.info("Entering blog post BFF");
-		if (request == null || request.getSlug() == null || request.getSlug().isBlank() || request.getSlug().length() > WealthConstants.BLOG_EDGE_SLUG_MAX) {
+		if (request == null || request.getSlug() == null || request.getSlug().isBlank() || request.getSlug().length() > WealthConstants.BLOG_EDGE_SLUG_MAX
+				|| request.getChannelId() != null && !request.getChannelId().isEmpty() && request.getChannelId().length() != WealthConstants.VIDEO_IDEAS_EDGE_ID_LENGTH) {
 			throw new KarthiException(BaseError.INVALID_REQUEST);
 		}
 		return handleResponse(feignClient.blogPost(authorization, RequestHeaderUtil.getIp(), request));
