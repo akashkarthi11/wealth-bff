@@ -88,6 +88,7 @@ public class VideoIdeasController extends WealthBaseController implements IfVide
 				|| !timeShaped(request.getLongTime()) || !timeShaped(request.getShortTime()) || request.getLanguages().size() > WealthConstants.VIDEO_CHANNEL_EDGE_LIST_MAX
 				|| request.getLongDays().size() > WealthConstants.VIDEO_CHANNEL_EDGE_LIST_MAX || request.getShortDays().size() > WealthConstants.VIDEO_CHANNEL_EDGE_LIST_MAX
 				|| request.getSearchWords().size() > WealthConstants.VIDEO_CHANNEL_EDGE_WORDS_MAX
+				|| request.getCountries().size() > WealthConstants.VIDEO_CHANNEL_EDGE_LIST_MAX || request.getCountries().stream().anyMatch(code -> code == null || code.length() != 2)
 				|| request.getSearchWords().stream().anyMatch(word -> word == null || word.length() > WealthConstants.VIDEO_CHANNEL_EDGE_WORD_MAX)) {
 			throw new KarthiException(BaseError.INVALID_REQUEST);
 		}
