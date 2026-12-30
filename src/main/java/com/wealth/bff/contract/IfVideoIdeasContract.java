@@ -54,6 +54,10 @@ public interface IfVideoIdeasContract {
 	@PostMapping(WealthConstants.VIDEO_IDEAS_CHANNEL_YOUTUBE_FORGET)
 	ResponseEntity<ApiResponse<VideoChannelsDto, Void>> forgetChannelYoutube(@RequestHeader(WealthConstants.HEADER_AUTHORIZATION) String authorization, @RequestBody VideoChannelDto request) throws KarthiException;
 
+	// The id alone = what would go, nothing removed; the id and the channel's own title = the channel is removed for good.
+	@PostMapping(WealthConstants.VIDEO_IDEAS_CHANNEL_REMOVE)
+	ResponseEntity<ApiResponse<VideoChannelsDto, Void>> removeChannel(@RequestHeader(WealthConstants.HEADER_AUTHORIZATION) String authorization, @RequestBody VideoChannelDto request) throws KarthiException;
+
 	// Connect with Google for one channel: id and redirectUri in, Google's page out.
 	@PostMapping(WealthConstants.VIDEO_IDEAS_CHANNEL_YOUTUBE_CONNECT_URL)
 	ResponseEntity<ApiResponse<VideoChannelConnectDto, Void>> channelYoutubeConnectUrl(@RequestHeader(WealthConstants.HEADER_AUTHORIZATION) String authorization, @RequestBody VideoChannelConnectDto request) throws KarthiException;

@@ -107,6 +107,13 @@ public class VideoIdeasController extends WealthBaseController implements IfVide
 		return handleResponse(feignClient.videoChannelYoutubeForget(authorization, RequestHeaderUtil.getIp(), named(request)));
 	}
 
+	// Edge check only: an id of the right length. The BSS checks the channel and the name typed as the confirmation.
+	@Override
+	public ResponseEntity<ApiResponse<VideoChannelsDto, Void>> removeChannel(String authorization, VideoChannelDto request) throws KarthiException {
+		LOGGER.info("Entering video channel remove BFF");
+		return handleResponse(feignClient.videoChannelRemove(authorization, RequestHeaderUtil.getIp(), named(request)));
+	}
+
 	// Edge check only: an id of the right length and a return address of a sane length. The BSS checks the channel and the address itself.
 	@Override
 	public ResponseEntity<ApiResponse<VideoChannelConnectDto, Void>> channelYoutubeConnectUrl(String authorization, VideoChannelConnectDto request) throws KarthiException {

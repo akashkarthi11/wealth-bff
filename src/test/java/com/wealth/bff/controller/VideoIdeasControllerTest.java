@@ -147,6 +147,27 @@ class VideoIdeasControllerTest {
 	}
 
 	@Test
+	void aChannelRemoveIsPassedOnWithTheNameAndNeedsOneChannel() {
+		WealthFeignClient feign = mock(WealthFeignClient.class);
+		RequestHeaderUtil.setIp("203.0.113.5");
+		ApiResponse<VideoChannelsDto, Void> removed = new ApiResponse<>();
+		VideoChannelDto mine = new VideoChannelDto();
+		mine.setId(ID);
+		mine.setTitle("Tamil Kitchen");
+		when(feign.videoChannelRemove("Bearer t", "203.0.113.5", mine)).thenReturn(ResponseEntity.ok(removed));
+		VideoIdeasController controller = new VideoIdeasController(feign);
+		assertEquals(removed, controller.removeChannel("Bearer t", mine).getBody());
+		VideoChannelDto none = new VideoChannelDto();
+		none.setTitle("Tamil Kitchen");
+		VideoChannelDto badId = new VideoChannelDto();
+		badId.setId("short");
+		for (VideoChannelDto bad : java.util.Arrays.asList(null, none, badId)) {
+			assertThrows(KarthiException.class, () -> controller.removeChannel("Bearer t", bad));
+		}
+		org.mockito.Mockito.verify(feign, org.mockito.Mockito.times(1)).videoChannelRemove(org.mockito.ArgumentMatchers.any(), org.mockito.ArgumentMatchers.any(), org.mockito.ArgumentMatchers.any());
+	}
+
+	@Test
 	void aSigninCheckAndForgetNeedOneChannel() {
 		WealthFeignClient feign = mock(WealthFeignClient.class);
 		RequestHeaderUtil.setIp("203.0.113.5");
