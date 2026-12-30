@@ -221,6 +221,7 @@ public final class WealthConstants {
 	public static final String VIDEO_IDEAS_AI_KEYS = "/ai-keys";
 	public static final String VIDEO_IDEAS_AI_KEY_CREATE = "/ai-keys/create";
 	public static final String VIDEO_IDEAS_AI_KEY_REVOKE = "/ai-keys/revoke";
+	public static final String VIDEO_IDEAS_AI_KEY_REMOVE = "/ai-keys/remove";
 	public static final String VIDEO_IDEAS_AI_KEY_CALLS = "/ai-keys/calls";
 	public static final String VIDEO_IDEAS_GUIDES = "/guides";
 	public static final String VIDEO_IDEAS_GUIDE_SAVE = "/guides/save";

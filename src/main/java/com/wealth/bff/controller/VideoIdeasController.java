@@ -200,6 +200,16 @@ public class VideoIdeasController extends WealthBaseController implements IfVide
 		return handleResponse(feignClient.videoAiKeyRevoke(authorization, RequestHeaderUtil.getIp(), request));
 	}
 
+	// Edge check only: an id of the right length. The BSS checks that the key is the caller's.
+	@Override
+	public ResponseEntity<ApiResponse<AiKeysDto, Void>> removeAiKey(String authorization, AiKeyDto request) throws KarthiException {
+		LOGGER.info("Entering video AI key remove BFF");
+		if (request == null || request.getId() == null || request.getId().length() != WealthConstants.VIDEO_IDEAS_EDGE_ID_LENGTH) {
+			throw new KarthiException(BaseError.INVALID_REQUEST);
+		}
+		return handleResponse(feignClient.videoAiKeyRemove(authorization, RequestHeaderUtil.getIp(), request));
+	}
+
 	// Edge check only: no key (every key), or an id of the right length.
 	@Override
 	public ResponseEntity<ApiResponse<AiKeysDto, Void>> aiKeyCalls(String authorization, AiKeyDto request) throws KarthiException {

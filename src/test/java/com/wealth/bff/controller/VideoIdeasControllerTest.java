@@ -359,6 +359,23 @@ class VideoIdeasControllerTest {
 	}
 
 	@Test
+	void removingAKeyNeedsItsId() {
+		WealthFeignClient feign = mock(WealthFeignClient.class);
+		RequestHeaderUtil.setIp("203.0.113.5");
+		ApiResponse<AiKeysDto, Void> removed = new ApiResponse<>();
+		AiKeyDto mine = key(ID, null);
+		when(feign.videoAiKeyRemove("Bearer t", "203.0.113.5", mine)).thenReturn(ResponseEntity.ok(removed));
+
+		VideoIdeasController controller = new VideoIdeasController(feign);
+		assertEquals(removed, controller.removeAiKey("Bearer t", mine).getBody());
+		for (AiKeyDto bad : java.util.Arrays.asList(null, key(null, "Claude"), key("short", null), key(ID + "x", null))) {
+			assertThrows(KarthiException.class, () -> controller.removeAiKey("Bearer t", bad));
+		}
+		org.mockito.Mockito.verify(feign, org.mockito.Mockito.times(1)).videoAiKeyRemove(org.mockito.ArgumentMatchers.any(), org.mockito.ArgumentMatchers.any(), org.mockito.ArgumentMatchers.any());
+		org.mockito.Mockito.verify(feign, org.mockito.Mockito.never()).videoAiKeyRevoke(org.mockito.ArgumentMatchers.any(), org.mockito.ArgumentMatchers.any(), org.mockito.ArgumentMatchers.any());
+	}
+
+	@Test
 	void cuttingAKeyNeedsItsIdAndTheCallsTakeOneKeyOrNone() {
 		WealthFeignClient feign = mock(WealthFeignClient.class);
 		RequestHeaderUtil.setIp("203.0.113.5");
