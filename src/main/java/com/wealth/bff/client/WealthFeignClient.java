@@ -1062,6 +1062,10 @@ public interface WealthFeignClient {
 	ResponseEntity<ApiResponse<com.wealth.common.model.dto.videoideas.VideoChannelsDto, Void>> videoChannelBlogForget(@RequestHeader(WealthConstants.HEADER_AUTHORIZATION) String authorization,
 			@RequestHeader(value = WealthConstants.HEADER_FORWARDED_FOR, required = false) String ip, @RequestBody com.wealth.common.model.dto.videoideas.VideoChannelDto request);
 
+	@PostMapping(WealthConstants.BSS_VIDEO_IDEAS_BASE + WealthConstants.VIDEO_IDEAS_CHANNEL_BLOG_SEO)
+	ResponseEntity<ApiResponse<com.wealth.common.model.dto.videoideas.VideoChannelsDto, Void>> videoChannelBlogSeo(@RequestHeader(WealthConstants.HEADER_AUTHORIZATION) String authorization,
+			@RequestHeader(value = WealthConstants.HEADER_FORWARDED_FOR, required = false) String ip, @RequestBody com.wealth.common.model.dto.videoideas.VideoChannelDto request);
+
 	@PostMapping(WealthConstants.BSS_VIDEO_IDEAS_BASE + WealthConstants.VIDEO_IDEAS_AI_KEYS)
 	ResponseEntity<ApiResponse<com.wealth.common.model.dto.videoideas.AiKeysDto, Void>> videoAiKeys(@RequestHeader(WealthConstants.HEADER_AUTHORIZATION) String authorization,
 			@RequestHeader(value = WealthConstants.HEADER_FORWARDED_FOR, required = false) String ip);

@@ -90,6 +90,10 @@ public interface IfVideoIdeasContract {
 	@PostMapping(WealthConstants.VIDEO_IDEAS_CHANNEL_BLOG_FORGET)
 	ResponseEntity<ApiResponse<VideoChannelsDto, Void>> forgetChannelBlog(@RequestHeader(WealthConstants.HEADER_AUTHORIZATION) String authorization, @RequestBody VideoChannelDto request) throws KarthiException;
 
+	// Starts the app's own SEO run for the channel's blog now.
+	@PostMapping(WealthConstants.VIDEO_IDEAS_CHANNEL_BLOG_SEO)
+	ResponseEntity<ApiResponse<VideoChannelsDto, Void>> runChannelBlogSeo(@RequestHeader(WealthConstants.HEADER_AUTHORIZATION) String authorization, @RequestBody VideoChannelDto request) throws KarthiException;
+
 	// The AI keys of the caller. The key itself comes back once, in the answer to a create.
 	@PostMapping(WealthConstants.VIDEO_IDEAS_RENDER)
 	ResponseEntity<ApiResponse<AiCallResultDto, Void>> renderLaptops(@RequestHeader(WealthConstants.HEADER_AUTHORIZATION) String authorization) throws KarthiException;

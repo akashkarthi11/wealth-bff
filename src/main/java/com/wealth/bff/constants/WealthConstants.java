@@ -223,6 +223,7 @@ public final class WealthConstants {
 	public static final String VIDEO_IDEAS_CHANNEL_BLOG_POSTS = "/channels/blog/posts";
 	public static final String VIDEO_IDEAS_CHANNEL_BLOG_CHECK = "/channels/blog/check";
 	public static final String VIDEO_IDEAS_CHANNEL_BLOG_FORGET = "/channels/blog/forget";
+	public static final String VIDEO_IDEAS_CHANNEL_BLOG_SEO = "/channels/blog/seo";
 	public static final int VIDEO_IDEAS_EDGE_BLOG_ID_MAX = 30;
 	public static final int VIDEO_IDEAS_EDGE_REDIRECT_MAX = 300;
 	public static final int VIDEO_IDEAS_EDGE_CODE_MAX = 2000;

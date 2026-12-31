@@ -177,6 +177,12 @@ public class VideoIdeasController extends WealthBaseController implements IfVide
 	}
 
 	@Override
+	public ResponseEntity<ApiResponse<VideoChannelsDto, Void>> runChannelBlogSeo(String authorization, VideoChannelDto request) throws KarthiException {
+		LOGGER.info("Entering video channel blog SEO run BFF");
+		return handleResponse(feignClient.videoChannelBlogSeo(authorization, RequestHeaderUtil.getIp(), named(request)));
+	}
+
+	@Override
 	public ResponseEntity<ApiResponse<AiKeysDto, Void>> aiKeys(String authorization) throws KarthiException {
 		LOGGER.info("Entering video AI keys list BFF");
 		return handleResponse(feignClient.videoAiKeys(authorization, RequestHeaderUtil.getIp()));

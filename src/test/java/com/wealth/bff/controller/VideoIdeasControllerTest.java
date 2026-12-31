@@ -210,6 +210,7 @@ class VideoIdeasControllerTest {
 		when(feign.videoChannelBlogPosts("Bearer t", "203.0.113.5", mine)).thenReturn(ResponseEntity.ok(list));
 		when(feign.videoChannelBlogCheck("Bearer t", "203.0.113.5", mine)).thenReturn(ResponseEntity.ok(list));
 		when(feign.videoChannelBlogForget("Bearer t", "203.0.113.5", mine)).thenReturn(ResponseEntity.ok(list));
+		when(feign.videoChannelBlogSeo("Bearer t", "203.0.113.5", mine)).thenReturn(ResponseEntity.ok(list));
 		VideoIdeasController controller = new VideoIdeasController(feign);
 		assertEquals(page, controller.channelBlogConnectUrl("Bearer t", start).getBody());
 		assertEquals(list, controller.channelBlogConnectFinish("Bearer t", back).getBody());
@@ -218,6 +219,7 @@ class VideoIdeasControllerTest {
 		assertEquals(list, controller.channelBlogPosts("Bearer t", mine).getBody());
 		assertEquals(list, controller.checkChannelBlog("Bearer t", mine).getBody());
 		assertEquals(list, controller.forgetChannelBlog("Bearer t", mine).getBody());
+		assertEquals(list, controller.runChannelBlogSeo("Bearer t", mine).getBody());
 		VideoChannelDto badId = new VideoChannelDto();
 		badId.setId("short");
 		VideoChannelDto longBlog = new VideoChannelDto();
@@ -229,6 +231,7 @@ class VideoIdeasControllerTest {
 			assertThrows(KarthiException.class, () -> controller.channelBlogPosts("Bearer t", bad));
 			assertThrows(KarthiException.class, () -> controller.checkChannelBlog("Bearer t", bad));
 			assertThrows(KarthiException.class, () -> controller.forgetChannelBlog("Bearer t", bad));
+			assertThrows(KarthiException.class, () -> controller.runChannelBlogSeo("Bearer t", bad));
 		}
 		assertThrows(KarthiException.class, () -> controller.setChannelBlog("Bearer t", longBlog));
 		assertThrows(KarthiException.class, () -> controller.channelBlogConnectUrl("Bearer t", connect(ID, null, null, null)));
