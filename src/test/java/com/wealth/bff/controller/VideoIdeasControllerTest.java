@@ -497,4 +497,23 @@ class VideoIdeasControllerTest {
 		org.mockito.Mockito.verify(feign, org.mockito.Mockito.times(1)).videoGuideSave(org.mockito.ArgumentMatchers.any(), org.mockito.ArgumentMatchers.any(), org.mockito.ArgumentMatchers.any());
 		org.mockito.Mockito.verify(feign, org.mockito.Mockito.times(1)).videoGuideRestore(org.mockito.ArgumentMatchers.any(), org.mockito.ArgumentMatchers.any(), org.mockito.ArgumentMatchers.any());
 	}
+
+	@Test
+	void anOnlineGraphicsCallGoesOnAndAMisshapenCallNameIsRefused() {
+		WealthFeignClient feign = mock(WealthFeignClient.class);
+		RequestHeaderUtil.setIp("203.0.113.5");
+		ApiResponse<com.wealth.common.model.dto.videoideas.AiCallResultDto, Void> body = new ApiResponse<>();
+		com.wealth.common.model.dto.videoideas.AiCallRequestDto view = new com.wealth.common.model.dto.videoideas.AiCallRequestDto();
+		view.setCall("view");
+		when(feign.renderCloud("Bearer t", "203.0.113.5", view)).thenReturn(ResponseEntity.ok(body));
+
+		VideoIdeasController controller = new VideoIdeasController(feign);
+		assertEquals(body, controller.renderCloud("Bearer t", view).getBody());
+		com.wealth.common.model.dto.videoideas.AiCallRequestDto bad = new com.wealth.common.model.dto.videoideas.AiCallRequestDto();
+		assertThrows(KarthiException.class, () -> controller.renderCloud("Bearer t", null));
+		assertThrows(KarthiException.class, () -> controller.renderCloud("Bearer t", bad));
+		bad.setCall("View Now");
+		assertThrows(KarthiException.class, () -> controller.renderCloud("Bearer t", bad));
+		org.mockito.Mockito.verify(feign, org.mockito.Mockito.times(1)).renderCloud(org.mockito.ArgumentMatchers.any(), org.mockito.ArgumentMatchers.any(), org.mockito.ArgumentMatchers.any());
+	}
 }

@@ -247,6 +247,7 @@ public final class WealthConstants {
 	public static final String VIDEO_IDEAS_RENDER_CREATE = "/render-laptops/create";
 	public static final String VIDEO_IDEAS_RENDER_REVOKE = "/render-laptops/revoke";
 	public static final String VIDEO_IDEAS_RENDER_REMOVE = "/render-laptops/remove";
+	public static final String VIDEO_IDEAS_RENDER_CLOUD = "/render-laptops/cloud";
 	public static final String VIDEO_IDEAS_CHARACTERS = "/characters";
 	public static final String RENDER_KEY_CALL = API_BASE + "/ai-key/render";
 	public static final String BSS_RENDER_KEY_CALL = "/wealth-service/api/v1/ai-key/render";

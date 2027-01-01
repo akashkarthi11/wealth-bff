@@ -108,6 +108,10 @@ public interface IfVideoIdeasContract {
 	@PostMapping(WealthConstants.VIDEO_IDEAS_CHARACTERS)
 	ResponseEntity<ApiResponse<AiCallResultDto, Void>> characters(@RequestHeader(WealthConstants.HEADER_AUTHORIZATION) String authorization, @RequestBody(required = false) com.wealth.common.model.dto.videoideas.AiCallRequestDto request) throws KarthiException;
 
+	// call: view, save, settings, test, stop or remove; the BSS checks each.
+	@PostMapping(WealthConstants.VIDEO_IDEAS_RENDER_CLOUD)
+	ResponseEntity<ApiResponse<AiCallResultDto, Void>> renderCloud(@RequestHeader(WealthConstants.HEADER_AUTHORIZATION) String authorization, @RequestBody(required = false) com.wealth.common.model.dto.videoideas.AiCallRequestDto request) throws KarthiException;
+
 	@PostMapping(WealthConstants.VIDEO_IDEAS_RENDER_REMOVE)
 	ResponseEntity<ApiResponse<AiCallResultDto, Void>> removeRenderLaptop(@RequestHeader(WealthConstants.HEADER_AUTHORIZATION) String authorization, @RequestBody(required = false) AiKeyDto request) throws KarthiException;
 
